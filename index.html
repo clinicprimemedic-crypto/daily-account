@@ -883,6 +883,12 @@
           <button type="button" class="btn btn-soft btn-sm quick-login-btn" data-id="navin" data-pin="8888" style="justify-content: space-between;">
             <span><strong>Dr. Navin</strong> (Admin Viewer)</span><span>ID: navin</span>
           </button>
+          <button type="button" class="btn btn-secondary btn-sm quick-login-btn" data-id="ahmad" data-pin="2001" style="justify-content: space-between;">
+            <span><strong>Dr. Ahmad</strong> (Collector Read-Only)</span><span>ID: ahmad</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm quick-login-btn" data-id="azieha" data-pin="2002" style="justify-content: space-between;">
+            <span><strong>Dr. Azieha</strong> (Collector Read-Only)</span><span>ID: azieha</span>
+          </button>
           <button type="button" class="btn btn-secondary btn-sm quick-login-btn" data-id="amirah" data-pin="1001" style="justify-content: space-between;">
             <span><strong>Amirah</strong> (Staff)</span><span>ID: amirah</span>
           </button>
@@ -1082,6 +1088,10 @@
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
         <h2 id="adminDailyHeading" style="margin:0; font-size:1.2rem; font-weight:800; color:var(--text-main);"></h2>
         <span id="adminDailyCountBadge" class="tag tag-teal">0 Entries</span>
+      </div>
+
+      <div id="collectorReadonlyBanner" class="card hidden" style="padding:12px 14px; background:#f0fdfa; border-color:#99f6e4; color:var(--primary); font-size:0.84rem; font-weight:600;">
+        Read-Only Collector View: You can inspect daily reports and the master sheet. Editing, deleting, and team settings are restricted to Admin.
       </div>
 
       <!-- Selected Day KPI Cards -->
@@ -1715,6 +1725,8 @@
       collectors: ["DR AZIEHA", "DR AHMAD", "DR NAVIN"],
       accounts: [
         { id: "acc_navin", name: "Dr. Navin", loginId: "navin", pin: "8888", role: "admin", active: true },
+        { id: "acc_ahmad", name: "Dr. Ahmad", loginId: "ahmad", pin: "2001", role: "viewer", active: true },
+        { id: "acc_azieha", name: "Dr. Azieha", loginId: "azieha", pin: "2002", role: "viewer", active: true },
         { id: "acc_amirah", name: "Amirah", loginId: "amirah", pin: "1001", role: "staff", active: true },
         { id: "acc_dayana", name: "Dayana", loginId: "dayana", pin: "1002", role: "staff", active: true },
         { id: "acc_qistina", name: "Qistina", loginId: "qistina", pin: "1003", role: "staff", active: true }
@@ -1827,6 +1839,28 @@
         if (key && !dedupedAccountsMap.has(key)) {
           dedupedAccountsMap.set(key, acc);
         }
+      }
+
+      // Ensure Dr. Ahmad and Dr. Azieha read-only viewer accounts exist after migration
+      if (!dedupedAccountsMap.has("ahmad")) {
+        dedupedAccountsMap.set("ahmad", {
+          id: "acc_ahmad",
+          name: "Dr. Ahmad",
+          loginId: "ahmad",
+          pin: "2001",
+          role: "viewer",
+          active: true
+        });
+      }
+      if (!dedupedAccountsMap.has("azieha")) {
+        dedupedAccountsMap.set("azieha", {
+          id: "acc_azieha",
+          name: "Dr. Azieha",
+          loginId: "azieha",
+          pin: "2002",
+          role: "viewer",
+          active: true
+        });
       }
 
       return {
@@ -2666,13 +2700,22 @@
       }
 
       loginView.classList.add("hidden");
-      badge.textContent = `${state.activeUser.name} (${state.activeUser.role === "admin" ? "Doctor / Admin" : "Staff"})`;
+      const roleLabel =
+        state.activeUser.role === "admin"
+          ? "Doctor / Admin"
+          : state.activeUser.role === "viewer"
+            ? "Collector Read-Only"
+            : "Staff";
+      badge.textContent = `${state.activeUser.name} (${roleLabel})`;
       badge.classList.remove("hidden");
       logoutBtn.classList.remove("hidden");
 
-      if (state.activeUser.role === "admin") {
+      if (state.activeUser.role === "admin" || state.activeUser.role === "viewer") {
         staffView.classList.add("hidden");
         adminView.classList.remove("hidden");
+        if (state.activeUser.role === "viewer" && state.adminTab === "team") {
+          state.adminTab = "daily";
+        }
         renderAdminInterface();
       } else {
         adminView.classList.add("hidden");
@@ -2792,6 +2835,13 @@
 
     /* -------------------- ADMIN INTERFACE -------------------- */
     function renderAdminInterface() {
+      const isAdmin = state.activeUser && state.activeUser.role === "admin";
+      const teamTabBtn = document.querySelector('.tab-btn[data-tab="team"]');
+      if (teamTabBtn) teamTabBtn.classList.toggle("hidden", !isAdmin);
+
+      document.getElementById("adminNewEntryBtn")?.classList.toggle("hidden", !isAdmin);
+      document.getElementById("collectorReadonlyBanner")?.classList.toggle("hidden", isAdmin);
+
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === state.adminTab);
       });
@@ -2903,6 +2953,11 @@
           const timeStamp = rec.updatedAt
             ? new Date(rec.updatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
             : "";
+          const canManage = state.activeUser && state.activeUser.role === "admin";
+          const actionButtons = canManage
+            ? `<button type="button" class="btn btn-secondary btn-sm" data-action="admin-edit" data-id="${escHtml(rec.id)}">Edit</button>
+               <button type="button" class="btn btn-danger btn-sm" data-action="admin-delete" data-id="${escHtml(rec.id)}">Delete</button>`
+            : "";
           return `
             <div class="card">
               <div class="meta-row" style="margin-bottom:8px;">
@@ -2911,8 +2966,7 @@
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <button type="button" class="btn btn-soft btn-sm" data-action="copy-report" data-id="${escHtml(rec.id)}">Copy Report Text</button>
-                  <button type="button" class="btn btn-secondary btn-sm" data-action="admin-edit" data-id="${escHtml(rec.id)}">Edit</button>
-                  <button type="button" class="btn btn-danger btn-sm" data-action="admin-delete" data-id="${escHtml(rec.id)}">Delete</button>
+                  ${actionButtons}
                 </div>
               </div>
               <pre class="report-pre">${escHtml(reportText)}</pre>
@@ -3024,7 +3078,7 @@
               <td>${escHtml(r.staffName)}</td>
               <td>
                 <div style="display:flex; gap:5px;">
-                  <button type="button" class="btn btn-secondary btn-sm" style="min-height:28px; padding:2px 8px;" data-action="admin-edit" data-id="${escHtml(r.id)}">Edit</button>
+                  ${state.activeUser && state.activeUser.role === "admin" ? `<button type="button" class="btn btn-secondary btn-sm" style="min-height:28px; padding:2px 8px;" data-action="admin-edit" data-id="${escHtml(r.id)}">Edit</button>` : ""}
                   <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:2px 8px;" data-action="copy-report" data-id="${escHtml(r.id)}">Copy</button>
                 </div>
               </td>
