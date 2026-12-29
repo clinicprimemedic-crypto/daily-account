@@ -1,0 +1,3858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Prime Medic" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link id="pwaFavicon" rel="icon" type="image/png" />
+  <link id="pwaAppleIcon" rel="apple-touch-icon" />
+  <title>Klinik Prime Medic &mdash; Daily Sales &amp; Collection</title>
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-primary-soft: #ccfbf1;
+      --bg-warning-soft: #fef3c7;
+      --bg-danger-soft: #fee2e2;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --text-danger: #b91c1c;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top App Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      padding: 4px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg,
+    .login-logo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .login-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .login-logo {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+      padding: 9px;
+      margin-bottom: 10px;
+    }
+
+    .login-clinic-name {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .login-clinic-sub {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .sync-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .sync-dot.offline {
+      background: #f59e0b;
+    }
+
+    .code-preview {
+      margin: 8px 0 0;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      max-height: 210px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+
+    .subtab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .sync-dot.offline {
+      background: #f59e0b;
+    }
+
+    /* Layout Containers */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .container-narrow {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .login-wrap {
+      max-width: 420px;
+      margin: 34px auto;
+      padding: 0 14px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .card-subtitle {
+      margin: 3px 0 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .currency-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .currency-prefix {
+      position: absolute;
+      left: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .currency-wrap .input {
+      padding-left: 42px;
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-soft {
+      background: var(--bg-primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-soft:hover {
+      background: #99f6e4;
+    }
+
+    .btn-danger {
+      background: var(--bg-danger-soft);
+      color: var(--text-danger);
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    /* Chips & Collector Pills */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .collector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 440px) {
+      .collector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .collector-btn {
+      min-height: 44px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .collector-btn.active {
+      border-color: var(--primary);
+      background: var(--bg-primary-soft);
+      color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
+    }
+
+    /* Total Sales Banner */
+    .total-banner {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .total-banner-label {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    .total-banner-formula {
+      font-size: 0.73rem;
+      opacity: 0.8;
+    }
+
+    .total-banner-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Report Formatted Pre Block */
+    .report-pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .tag-teal {
+      background: var(--bg-primary-soft);
+      color: var(--primary);
+    }
+
+    .tag-slate {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Admin Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 120px;
+      min-height: 40px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      padding: 8px 12px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Master Sheet Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 820px;
+      background: #fff;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    tfoot td {
+      background: #f0fdfa;
+      font-weight: 800;
+      color: var(--primary);
+      border-top: 2px solid #99f6e4;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 18px;
+      color: var(--text-muted);
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      max-width: 92vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top App Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M 18 52 L 57 52 L 61 44 L 64 57 L 70 33 L 75 62 L 80 49 L 106 49"
+              fill="none"
+              stroke="#e31e24"
+              stroke-width="4.6"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+            />
+            <path
+              d="M 60 37 C 56 22, 43 13, 29 14 C 14 15, 5 29, 7 46 C 9 64, 38 74, 56 89 C 41 72, 16 62, 15 45 C 14 31, 23 22, 35 22 C 46 22, 55 28, 60 37 Z"
+              fill="#117a72"
+            />
+            <path
+              d="M 58 27 C 66 15, 81 11, 95 15 C 111 20, 117 38, 113 56 C 108 76, 72 84, 53 100 C 67 82, 98 73, 103 54 C 107 38, 100 24, 86 21 C 74 19, 64 22, 58 27 Z"
+              fill="#e31e24"
+            />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Klinik Prime Medic</h1>
+          <p class="brand-sub">Daily Sales &amp; Collection</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" id="openCloudSyncTopBtn" class="sync-pill" title="Configure Cloud Sync or Google Sheet Backend">
+          <span id="syncDot" class="sync-dot"></span>
+          <span id="syncLabel">Local Ready</span>
+        </button>
+        <button type="button" id="manualSyncNowBtn" class="btn btn-secondary btn-sm hidden" title="Pull latest records from Cloud">
+          Sync Now
+        </button>
+        <button type="button" id="installAppBtn" class="btn btn-soft btn-sm">Install App</button>
+        <span id="activeUserBadge" class="tag tag-teal hidden"></span>
+        <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm hidden">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       LOGIN SCREEN
+       ======================================================================== -->
+  <section id="loginView" class="login-wrap">
+    <div class="card">
+      <div class="login-brand">
+        <div class="login-logo" aria-hidden="true">
+          <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M 18 52 L 57 52 L 61 44 L 64 57 L 70 33 L 75 62 L 80 49 L 106 49"
+              fill="none"
+              stroke="#e31e24"
+              stroke-width="4.6"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+            />
+            <path
+              d="M 60 37 C 56 22, 43 13, 29 14 C 14 15, 5 29, 7 46 C 9 64, 38 74, 56 89 C 41 72, 16 62, 15 45 C 14 31, 23 22, 35 22 C 46 22, 55 28, 60 37 Z"
+              fill="#117a72"
+            />
+            <path
+              d="M 58 27 C 66 15, 81 11, 95 15 C 111 20, 117 38, 113 56 C 108 76, 72 84, 53 100 C 67 82, 98 73, 103 54 C 107 38, 100 24, 86 21 C 74 19, 64 22, 58 27 Z"
+              fill="#e31e24"
+            />
+          </svg>
+        </div>
+        <h2 class="login-clinic-name">Klinik Prime Medic</h2>
+        <p class="login-clinic-sub">Daily Shift Sales &amp; Doctor Collection Portal</p>
+      </div>
+
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Staff &amp; Doctor Sign In</h3>
+          <p class="card-subtitle">Sign in with your ID &amp; PIN so submissions record your name automatically.</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="form-grid">
+        <div class="field">
+          <label for="loginIdInput">Login ID</label>
+          <input
+            id="loginIdInput"
+            class="input"
+            type="text"
+            autocomplete="username"
+            placeholder="e.g. amirah, dayana, qistina, navin"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="loginPinInput">PIN / Password</label>
+            <button
+              type="button"
+              id="togglePinBtn"
+              class="btn btn-sm"
+              style="min-height:28px; padding:2px 8px; font-size:0.78rem; color:var(--primary); background:transparent;"
+            >
+              Show
+            </button>
+          </div>
+          <input
+            id="loginPinInput"
+            class="input"
+            type="password"
+            inputmode="numeric"
+            placeholder="Enter PIN or Password"
+            required
+          />
+        </div>
+
+        <div
+          id="loginErrorMsg"
+          class="hidden"
+          style="background:var(--bg-danger-soft); color:var(--text-danger); padding:10px 12px; border-radius:var(--radius-sm); font-size:0.86rem; font-weight:600;"
+        ></div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <details style="margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; font-size: 0.82rem; color: var(--text-muted);">
+        <summary style="cursor: pointer; font-weight: 600; color: var(--text-secondary); user-select: none;">
+          Account Reference / Quick-Fill
+        </summary>
+        <div style="margin-top: 10px; display: grid; gap: 6px;">
+          <button type="button" class="btn btn-soft btn-sm quick-login-btn" data-id="navin" data-pin="8888" style="justify-content: space-between;">
+            <span><strong>Dr. Navin</strong> (Admin Viewer)</span><span>ID: navin</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm quick-login-btn" data-id="amirah" data-pin="1001" style="justify-content: space-between;">
+            <span><strong>Amirah</strong> (Staff)</span><span>ID: amirah</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm quick-login-btn" data-id="dayana" data-pin="1002" style="justify-content: space-between;">
+            <span><strong>Dayana</strong> (Staff)</span><span>ID: dayana</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm quick-login-btn" data-id="qistina" data-pin="1003" style="justify-content: space-between;">
+            <span><strong>Qistina</strong> (Staff)</span><span>ID: qistina</span>
+          </button>
+        </div>
+      </details>
+
+      <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted);">
+        <span>Hosted externally for multiple phones?</span>
+        <button type="button" id="loginCloudSetupBtn" class="btn btn-soft btn-sm" style="min-height: 30px; padding: 4px 10px; font-size: 0.78rem;">
+          Cloud Sync Setup
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       INTERFACE 1: STAFF MOBILE ENTRY VIEW (role === 'staff')
+       ======================================================================== -->
+  <main id="staffView" class="container-narrow hidden">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 id="staffFormHeading" class="card-title">Key In Daily Sales</h2>
+          <p class="card-subtitle">
+            Klinik Prime Medic &bull; Recording as <strong id="staffIdentityLabel" style="color:var(--primary);"></strong>
+          </p>
+        </div>
+        <button type="button" id="staffCancelEditBtn" class="btn btn-secondary btn-sm hidden">Cancel Edit</button>
+      </div>
+
+      <form id="staffEntryForm" class="form-grid">
+        <input type="hidden" id="staffEditingRecordId" value="" />
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="staffDate">Date</label>
+            <input id="staffDate" type="date" class="input" required />
+          </div>
+
+          <div class="field">
+            <label for="staffShift">Operating Hours / Shift</label>
+            <input id="staffShift" type="text" class="input" value="9:00AM - 9:30PM" placeholder="9:00AM - 9:30PM" required />
+          </div>
+        </div>
+
+        <div class="chip-row">
+          <button type="button" class="chip shift-preset-btn" data-shift="9:00AM - 9:30PM">9:00AM - 9:30PM</button>
+          <button type="button" class="chip shift-preset-btn" data-shift="9:00AM - 5:00PM">9:00AM - 5:00PM</button>
+          <button type="button" class="chip shift-preset-btn" data-shift="5:00PM - 9:30PM">5:00PM - 9:30PM</button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:2px 0;" />
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="staffKumoSales">Kumo Sales (RM)</label>
+            <div class="currency-wrap">
+              <span class="currency-prefix">RM</span>
+              <input id="staffKumoSales" type="number" inputmode="decimal" step="0.01" min="0" class="input" placeholder="0" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="staffPanelSales">Panel Sales (RM)</label>
+            <div class="currency-wrap">
+              <span class="currency-prefix">RM</span>
+              <input id="staffPanelSales" type="number" inputmode="decimal" step="0.01" min="0" class="input" placeholder="0" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="staffKumoPatient">Kumo Patient Count</label>
+          <input id="staffKumoPatient" type="number" inputmode="numeric" step="1" min="0" class="input" placeholder="0" required />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="staffUnifiedSales">Unified / GPIS Sales (RM)</label>
+            <div class="currency-wrap">
+              <span class="currency-prefix">RM</span>
+              <input id="staffUnifiedSales" type="number" inputmode="decimal" step="0.01" min="0" class="input" placeholder="0" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="staffUnifiedPatient">Unified / GPIS Patient Count</label>
+            <input id="staffUnifiedPatient" type="number" inputmode="numeric" step="1" min="0" class="input" placeholder="0" required />
+          </div>
+        </div>
+
+        <!-- Auto-Calculated Total Sales Banner -->
+        <div class="total-banner">
+          <div>
+            <div class="total-banner-label">TOTAL SALES (AUTO)</div>
+            <div class="total-banner-formula">Kumo Sales + Unified/GPIS Sales</div>
+          </div>
+          <div id="staffTotalSalesDisplay" class="total-banner-value">RM 0</div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:2px 0;" />
+
+        <!-- Collected By Doctor Selector -->
+        <div class="field">
+          <label>Collected By (Doctor)</label>
+          <div id="staffCollectorButtons" class="collector-grid"></div>
+          <input type="hidden" id="staffCollectedBy" required />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="staffCollectedAmount">Collected Amount (RM)</label>
+            <div style="display:flex; gap:6px;">
+              <button
+                type="button"
+                id="staffMatchUnifiedBtn"
+                class="btn btn-soft btn-sm"
+                style="min-height:30px; padding:3px 9px; font-size:0.78rem;"
+              >
+                Match Unified/GPIS
+              </button>
+              <button
+                type="button"
+                id="staffFocusAmountBtn"
+                class="btn btn-secondary btn-sm"
+                style="min-height:30px; padding:3px 9px; font-size:0.78rem;"
+              >
+                Enter Amount
+              </button>
+            </div>
+          </div>
+          <div class="currency-wrap">
+            <span class="currency-prefix">RM</span>
+            <input id="staffCollectedAmount" type="number" inputmode="decimal" step="0.01" min="0" class="input" placeholder="0" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="staffRemarks">Remarks (Optional)</label>
+          <input id="staffRemarks" type="text" class="input" placeholder="Optional note (e.g. petty cash, QR split)" />
+        </div>
+
+        <button type="submit" id="staffSubmitBtn" class="btn btn-primary btn-block">
+          Submit Daily Report
+        </button>
+      </form>
+    </div>
+
+    <!-- Staff Today's Submission Confirmation Card -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Today's Submitted Entry</h3>
+          <p class="card-subtitle">Verify figures or copy formatted text for WhatsApp backup.</p>
+        </div>
+      </div>
+      <div id="staffTodayList"></div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       INTERFACE 2: DOCTOR / ADMIN VIEWER (role === 'admin')
+       ======================================================================== -->
+  <main id="adminView" class="container hidden">
+    <!-- Admin Navigation Tabs -->
+    <nav class="tabs-bar" aria-label="Admin sections">
+      <button type="button" class="tab-btn active" data-tab="daily">Daily View</button>
+      <button type="button" class="tab-btn" data-tab="sheet">Master Sheet &amp; Backup</button>
+      <button type="button" class="tab-btn" data-tab="team">Team &amp; Settings</button>
+    </nav>
+
+    <!-- TAB 1: PARTICULAR DAY VIEW -->
+    <section id="adminTabDaily">
+      <div class="card" style="padding: 14px 16px;">
+        <div class="meta-row">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="adminPrevDayBtn" class="btn btn-secondary btn-sm">&larr; Prev</button>
+            <input id="adminDatePicker" type="date" class="input" style="width:auto; min-height:38px; padding:6px 10px; font-weight:700;" />
+            <button type="button" id="adminNextDayBtn" class="btn btn-secondary btn-sm">Next &rarr;</button>
+            <button type="button" id="adminTodayBtn" class="btn btn-soft btn-sm">Today</button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="adminJumpLatestBtn" class="btn btn-secondary btn-sm hidden"></button>
+            <button type="button" id="adminNewEntryBtn" class="btn btn-primary btn-sm">+ Add Entry</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Day Title Banner -->
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <h2 id="adminDailyHeading" style="margin:0; font-size:1.2rem; font-weight:800; color:var(--text-main);"></h2>
+        <span id="adminDailyCountBadge" class="tag tag-teal">0 Entries</span>
+      </div>
+
+      <!-- Selected Day KPI Cards -->
+      <div id="adminDailyKpis" class="kpi-grid"></div>
+
+      <!-- Selected Day Formatted Report Cards -->
+      <div id="adminDailyCardsContainer"></div>
+    </section>
+
+    <!-- TAB 2: MASTER SHEET & BACKUP -->
+    <section id="adminTabSheet" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Klinik Prime Medic &mdash; Master Sales &amp; Collection Sheet</h2>
+            <p class="card-subtitle">View all recorded days in spreadsheet layout, filter by month/doctor/staff, or export to Excel &amp; Google Sheets.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="copySheetTsvBtn" class="btn btn-soft btn-sm">Copy Rows for Google Sheets</button>
+            <button type="button" id="exportCsvBtn" class="btn btn-primary btn-sm">Download Excel / CSV</button>
+          </div>
+        </div>
+
+        <!-- Master Sheet Filters -->
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid var(--border);">
+          <div class="field" style="min-width:155px;">
+            <label for="sheetFilterMonth">Filter Month</label>
+            <input id="sheetFilterMonth" type="month" class="input" style="min-height:38px; padding:6px 10px;" />
+          </div>
+
+          <div class="field" style="min-width:165px;">
+            <label for="sheetFilterCollector">Collected By (Doctor)</label>
+            <select id="sheetFilterCollector" style="min-height:38px; padding:6px 10px;">
+              <option value="ALL">All Doctors</option>
+            </select>
+          </div>
+
+          <div class="field" style="min-width:155px;">
+            <label for="sheetFilterStaff">Keyed In By (Staff)</label>
+            <select id="sheetFilterStaff" style="min-height:38px; padding:6px 10px;">
+              <option value="ALL">All Staff</option>
+            </select>
+          </div>
+
+          <button type="button" id="sheetClearFiltersBtn" class="btn btn-secondary btn-sm" style="min-height:38px;">Clear Filters</button>
+        </div>
+
+        <!-- Master Spreadsheet Ledger Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Day &amp; Shift</th>
+                <th class="num">Kumo (RM)</th>
+                <th class="num">Panel (RM)</th>
+                <th class="num">Kumo Pt</th>
+                <th class="num">Unified/GPIS (RM)</th>
+                <th class="num">Unified Pt</th>
+                <th class="num">Total Sales (RM)</th>
+                <th>Collected By</th>
+                <th class="num">Collected (RM)</th>
+                <th>Keyed By</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="masterSheetBody"></tbody>
+            <tfoot id="masterSheetFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Full Database JSON Backup & Cloud Sync / Google Sheet Backend -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Full Database Backup File</h3>
+              <p class="card-subtitle">Save or restore a complete offline backup snapshot (all records &amp; accounts).</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="downloadJsonBackupBtn" class="btn btn-secondary btn-sm">Download Backup (.json)</button>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              Restore Backup (.json)
+              <input id="restoreJsonInput" type="file" accept="application/json,.json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Cloud Sync &amp; Google Sheet Backend</h3>
+              <p class="card-subtitle">Sync staff phones with your phone and maintain an automatic live Google Sheet on any external host (Netlify, GitHub Pages, etc.).</p>
+            </div>
+            <span id="sheetSyncModeBadge" class="tag tag-teal">Local Mode</span>
+          </div>
+          <p id="sheetSyncStatusSummary" style="margin: 0 0 12px; font-size: 0.83rem; color: var(--text-secondary);">
+            Connect a free Google Sheet Web App script (2-way sync + live spreadsheet) or custom Firebase project so all phones share one live database.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="openCloudSyncAdminBtn" class="btn btn-primary btn-sm">Open Cloud Sync &amp; Script Setup</button>
+            <button type="button" id="adminCopyStaffSyncLinkBtn" class="btn btn-soft btn-sm hidden">Copy Pre-Connected Staff Link</button>
+            <button type="button" id="adminPushAllCloudBtn" class="btn btn-secondary btn-sm hidden">Push All Records to Sheet</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TEAM & SETTINGS -->
+    <section id="adminTabTeam" class="hidden">
+      <div class="grid-2">
+        <!-- Staff Accounts Management -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Staff Login Accounts</h3>
+              <p class="card-subtitle">Manage staff IDs &amp; PINs used on mobile entry devices.</p>
+            </div>
+          </div>
+
+          <div id="teamStaffList" style="display:grid; gap:8px; margin-bottom:16px;"></div>
+
+          <form id="addStaffForm" class="form-grid" style="border-top:1px solid var(--border); padding-top:14px;">
+            <div style="font-size:0.84rem; font-weight:800; color:var(--text-secondary);">Add New Staff Account</div>
+            <div class="field">
+              <label for="newStaffName">Staff Display Name</label>
+              <input id="newStaffName" type="text" class="input" placeholder="e.g. Siti" required />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="newStaffLoginId">Login ID</label>
+                <input id="newStaffLoginId" type="text" class="input" placeholder="e.g. siti" required />
+              </div>
+              <div class="field">
+                <label for="newStaffPin">PIN / Password</label>
+                <input id="newStaffPin" type="text" inputmode="numeric" class="input" placeholder="e.g. 1004" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Add Staff Account</button>
+          </form>
+        </div>
+
+        <!-- Doctor Collectors & Admin Credentials -->
+        <div style="display:grid; gap:16px; align-content:start;">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Collector Doctors List</h3>
+                <p class="card-subtitle">Options shown under &ldquo;Collected By&rdquo; on the staff entry screen.</p>
+              </div>
+            </div>
+
+            <div id="teamCollectorsList" class="chip-row" style="margin-bottom:14px;"></div>
+
+            <form id="addCollectorForm" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input
+                id="newCollectorName"
+                type="text"
+                class="input"
+                style="flex:1; min-width:170px; min-height:38px;"
+                placeholder="e.g. DR SARAH"
+                required
+              />
+              <button type="submit" class="btn btn-soft btn-sm">+ Add Doctor</button>
+            </form>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Admin Viewer Security</h3>
+                <p class="card-subtitle">
+                  Update display name or PIN for Login ID: <strong id="adminCurrentLoginLabel" style="color:var(--primary);">navin</strong>
+                </p>
+              </div>
+            </div>
+
+            <form id="adminSecurityForm" class="form-grid">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="adminProfileName">Admin Name</label>
+                  <input id="adminProfileName" type="text" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="adminProfilePin">Admin PIN / Password</label>
+                  <input id="adminProfilePin" type="text" class="input" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Update Admin Credentials</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       ADMIN ADD / EDIT RECORD MODAL
+       ======================================================================== -->
+  <div id="adminRecordModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="card-header">
+        <div>
+          <h3 id="adminModalTitle" class="card-title">Edit Daily Record</h3>
+          <p id="adminModalSub" class="card-subtitle">Modify sales figures or add an entry directly.</p>
+        </div>
+        <button type="button" id="adminModalCloseBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+
+      <form id="adminRecordForm" class="form-grid">
+        <input type="hidden" id="adminModalRecordId" value="" />
+        <div class="grid-2">
+          <div class="field">
+            <label for="adminModalDate">Date</label>
+            <input id="adminModalDate" type="date" class="input" required />
+          </div>
+          <div class="field">
+            <label for="adminModalShift">Operating Hours / Shift</label>
+            <input id="adminModalShift" type="text" class="input" value="9:00AM - 9:30PM" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="adminModalKumoSales">Kumo Sales (RM)</label>
+            <input id="adminModalKumoSales" type="number" step="0.01" min="0" class="input" required />
+          </div>
+          <div class="field">
+            <label for="adminModalPanelSales">Panel Sales (RM)</label>
+            <input id="adminModalPanelSales" type="number" step="0.01" min="0" class="input" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="adminModalKumoPatient">Kumo Patient Count</label>
+            <input id="adminModalKumoPatient" type="number" step="1" min="0" class="input" required />
+          </div>
+          <div class="field">
+            <label for="adminModalUnifiedPatient">Unified / GPIS Patient Count</label>
+            <input id="adminModalUnifiedPatient" type="number" step="1" min="0" class="input" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="adminModalUnifiedSales">Unified / GPIS Sales (RM)</label>
+            <input id="adminModalUnifiedSales" type="number" step="0.01" min="0" class="input" required />
+          </div>
+          <div class="field">
+            <label for="adminModalTotalSales">Total Sales (RM) [Auto]</label>
+            <input id="adminModalTotalSales" type="number" step="0.01" min="0" class="input" readonly style="background:var(--bg-subtle); font-weight:800;" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="adminModalCollectedBy">Collected By</label>
+            <select id="adminModalCollectedBy" required></select>
+          </div>
+          <div class="field">
+            <label for="adminModalCollectedAmount">Collected Amount (RM)</label>
+            <input id="adminModalCollectedAmount" type="number" step="0.01" min="0" class="input" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="adminModalRemarks">Remarks (Optional)</label>
+          <input id="adminModalRemarks" type="text" class="input" placeholder="Optional note" />
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+          <button type="button" id="adminModalCancelBtn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CUSTOM CONFIRMATION MODAL (No window.confirm / window.alert)
+       ======================================================================== -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 400px;">
+      <h3 id="confirmModalTitle" class="card-title" style="margin-bottom:6px;">Confirm Action</h3>
+      <p id="confirmModalMessage" class="card-subtitle" style="font-size:0.9rem; margin-bottom:18px;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" id="confirmCancelBtn" class="btn btn-secondary btn-sm">Cancel</button>
+        <button type="button" id="confirmProceedBtn" class="btn btn-danger btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INSTALL AS MOBILE APP MODAL (PWA + APK GUIDE)
+       ======================================================================== -->
+  <div id="installAppModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Install Klinik Prime Medic App</h3>
+          <p class="card-subtitle">Run full-screen on Android &amp; iPhone with your clinic home-screen icon.</p>
+        </div>
+        <button type="button" id="installModalCloseBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+
+      <div id="nativeInstallPromptBox" class="hidden" style="background:var(--bg-primary-soft); border:1px solid #99f6e4; border-radius:var(--radius-md); padding:14px; margin-bottom:14px;">
+        <div style="font-weight:800; color:var(--primary); margin-bottom:4px;">1-Tap Install Ready</div>
+        <p style="margin:0 0 10px; font-size:0.84rem; color:var(--text-secondary);">Your browser supports direct app installation on this device.</p>
+        <button type="button" id="triggerNativeInstallBtn" class="btn btn-primary btn-sm btn-block">Install Klinik Prime Medic Now</button>
+      </div>
+
+      <div style="display:grid; gap:12px; font-size:0.86rem; color:var(--text-secondary);">
+        <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px; background:var(--bg-subtle);">
+          <div style="font-weight:800; color:var(--text-main); margin-bottom:4px;">Step 1 &mdash; Publish Your Single HTML File (Free)</div>
+          <p style="margin:0;">Save this <code>index.html</code> file and upload it to a free HTTPS host such as <strong>Netlify Drop</strong> (<code>app.netlify.com/drop</code>) or <strong>Firebase Hosting</strong> to get your clinic link (e.g. <code>primemedic.netlify.app</code>).</p>
+        </div>
+
+        <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px;">
+          <div style="font-weight:800; color:var(--primary); margin-bottom:4px;">Android Phones (Google Chrome)</div>
+          <ol style="margin:0; padding-left:18px; display:grid; gap:4px;">
+            <li>Open your hosted clinic link in <strong>Chrome</strong>.</li>
+            <li>Tap <strong>Install App</strong> at the top, or tap the Chrome menu <strong>(&#8942;) &rarr; Add to Home screen / Install app</strong>.</li>
+            <li><em>Optional APK file:</em> Paste your hosted link into <strong>PWABuilder.com</strong> to generate a downloadable <code>.apk</code> file you can send via WhatsApp.</li>
+          </ol>
+        </div>
+
+        <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px;">
+          <div style="font-weight:800; color:#e31e24; margin-bottom:4px;">Apple iPhone &amp; iPad (Safari)</div>
+          <ol style="margin:0; padding-left:18px; display:grid; gap:4px;">
+            <li>Open your hosted clinic link in <strong>Safari</strong> (Apple requires Safari for home-screen apps).</li>
+            <li>Tap the <strong>Share</strong> icon at the bottom of Safari.</li>
+            <li>Scroll down and tap <strong>Add to Home Screen &rarr; Add</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DEDICATED CLOUD SYNC & GOOGLE SHEET BACKEND SETUP MODAL
+       ======================================================================== -->
+  <div id="cloudSyncModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 600px;">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Cloud Sync &amp; External Backend Setup</h3>
+          <p class="card-subtitle">Connect all staff phones + your admin viewer + a live Google Sheet.</p>
+        </div>
+        <button type="button" id="cloudSyncCloseBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" data-synctab="gsheet">1. Google Sheet 2-Way Sync (Recommended)</button>
+        <button type="button" class="subtab-btn" data-synctab="firebase">2. Custom Firebase Project</button>
+      </div>
+
+      <!-- OPTION 1: GOOGLE SHEETS 2-WAY CLOUD BACKEND -->
+      <div id="syncPaneGsheet">
+        <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px; margin-bottom:14px; font-size:0.83rem; color:var(--text-secondary);">
+          <div style="font-weight:800; color:var(--text-main); margin-bottom:6px;">60-Second Google Sheet Backend Setup (100% Free)</div>
+          <ol style="margin:0; padding-left:18px; display:grid; gap:4px;">
+            <li>Open <a href="https://sheets.new" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700;">sheets.new</a> to create a blank Google Sheet for <strong>Klinik Prime Medic</strong>.</li>
+            <li>In Google Sheets, click <strong>Extensions &rarr; Apps Script</strong>, erase everything in <code>Code.gs</code>, and paste the script below.</li>
+            <li>Click <strong>Deploy &rarr; New deployment</strong> &rarr; select type <strong>Web app</strong>.</li>
+            <li>Set <em>Execute as:</em> <strong>Me</strong> and <em>Who has access:</em> <strong>Anyone</strong> &rarr; click <strong>Deploy</strong>, authorize, and paste the <strong>Web app URL</strong> below.</li>
+          </ol>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" id="copyAppsScriptBtn" class="btn btn-soft btn-sm">Copy Google Apps Script (Code.gs)</button>
+          </div>
+
+          <details style="margin-top:8px;">
+            <summary style="cursor:pointer; font-weight:700; font-size:0.79rem; color:var(--primary);">Preview Apps Script Code (Code.gs)</summary>
+            <pre id="appsScriptPreviewBox" class="code-preview"></pre>
+          </details>
+        </div>
+
+        <form id="gsheetSyncForm" class="form-grid">
+          <div class="field">
+            <label for="gsheetWebAppUrlInput">Google Apps Script Web App URL</label>
+            <input
+              id="gsheetWebAppUrlInput"
+              type="url"
+              class="input"
+              placeholder="https://script.google.com/macros/s/.../exec"
+              required
+            />
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" id="gsheetConnectBtn" class="btn btn-primary btn-sm">Save &amp; Connect Google Sheet</button>
+            <button type="button" id="gsheetPushAllBtn" class="btn btn-secondary btn-sm">Push Local Records to Sheet</button>
+            <button type="button" id="gsheetDisconnectBtn" class="btn btn-danger btn-sm hidden">Disconnect</button>
+          </div>
+        </form>
+
+        <div id="gsheetShareLinkBox" class="hidden" style="margin-top:14px; background:var(--bg-primary-soft); border:1px solid #99f6e4; border-radius:var(--radius-md); padding:12px 14px;">
+          <div style="font-weight:800; font-size:0.85rem; color:var(--primary); margin-bottom:4px;">Send Pre-Connected Link to Staff (WhatsApp)</div>
+          <p style="margin:0 0 10px; font-size:0.8rem; color:var(--text-secondary);">
+            When Amirah, Dayana, or Qistina open this link on their phone, their app automatically links to your Google Sheet without pasting anything:
+          </p>
+          <button type="button" id="copyGsheetStaffLinkBtn" class="btn btn-primary btn-sm btn-block">Copy Staff Auto-Connect App Link</button>
+        </div>
+      </div>
+
+      <!-- OPTION 2: EXTERNAL FIREBASE FIRESTORE CONFIG -->
+      <div id="syncPaneFirebase" class="hidden">
+        <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px; margin-bottom:14px; font-size:0.83rem; color:var(--text-secondary);">
+          <div style="font-weight:800; color:var(--text-main); margin-bottom:4px;">Real-Time Firebase Firestore (Optional)</div>
+          <p style="margin:0;">
+            If you created a free project at <strong>console.firebase.google.com</strong> (with <em>Firestore Database</em> + <em>Anonymous Authentication</em> enabled), paste your Web App <code>firebaseConfig</code> snippet or JSON below for instant live push updates.
+          </p>
+        </div>
+
+        <form id="customFirebaseForm" class="form-grid">
+          <div class="field">
+            <label for="customFirebaseAppIdInput">Clinic Workspace ID</label>
+            <input id="customFirebaseAppIdInput" type="text" class="input" value="klinik-prime-medic" required />
+          </div>
+
+          <div class="field">
+            <label for="customFirebaseConfigInput">Firebase Config (JSON or JS Snippet from Firebase Console)</label>
+            <textarea
+              id="customFirebaseConfigInput"
+              placeholder='{"apiKey":"AIza...","authDomain":"...","projectId":"...","appId":"..."}'
+              style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; min-height: 115px;"
+              required
+            ></textarea>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary btn-sm">Save &amp; Connect Firebase</button>
+            <button type="button" id="copyFirebaseStaffLinkBtn" class="btn btn-soft btn-sm hidden">Copy Staff Auto-Connect Link</button>
+            <button type="button" id="clearCustomFirebaseBtn" class="btn btn-danger btn-sm hidden">Disconnect Firebase</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ========================================================================
+       1. CONSTANTS, SEED DEFAULTS, GOOGLE APPS SCRIPT & FORMATTING HELPERS
+       ======================================================================== */
+    const IDB_NAME = "clinic_sales_store_v1";
+    const SCHEMA_VERSION = 3;
+    const SESSION_KEY = "clinic_active_user_session_v1";
+    const CLOUD_CONN_ID = "cloud_connection_v1";
+
+    const DEFAULT_CLOUD_CONNECTION = {
+      id: CLOUD_CONN_ID,
+      mode: "none",
+      gsheetUrl: "",
+      firebaseAppId: "klinik-prime-medic",
+      firebaseConfig: null
+    };
+
+    const GOOGLE_APPS_SCRIPT_CODE = [
+      "/**",
+      " * KLINIK PRIME MEDIC — 2-Way Google Sheet Backend & Live Ledger",
+      " * Paste into Extensions > Apps Script, then Deploy > New deployment > Web app (Access: Anyone)",
+      " */",
+      "const LEDGER_SHEET = 'Daily_Sales_Sheet';",
+      "const DB_SHEET = '_App_Database';",
+      "",
+      "function ensureSheets() {",
+      "  const ss = SpreadsheetApp.getActiveSpreadsheet();",
+      "  let ledger = ss.getSheetByName(LEDGER_SHEET);",
+      "  if (!ledger) {",
+      "    ledger = ss.insertSheet(LEDGER_SHEET);",
+      "    const headers = [",
+      "      'Date', 'ISO Date', 'Day', 'Shift', 'Kumo Sales (RM)', 'Panel Sales (RM)',",
+      "      'Kumo Patient', 'Unified/GPIS Sales (RM)', 'Unified/GPIS Patient', 'Total Sales (RM)',",
+      "      'Collected By', 'Collected Amount (RM)', 'Keyed In By', 'Remarks', 'Updated At', 'Record ID'",
+      "    ];",
+      "    ledger.appendRow(headers);",
+      "    ledger.setFrozenRows(1);",
+      "    ledger.getRange(1, 1, 1, headers.length).setBackground('#0f766e').setFontColor('#ffffff').setFontWeight('bold');",
+      "  }",
+      "  let db = ss.getSheetByName(DB_SHEET);",
+      "  if (!db) {",
+      "    db = ss.insertSheet(DB_SHEET);",
+      "    db.appendRow(['Type', 'ID', 'PayloadJSON', 'UpdatedAt']);",
+      "    db.hideSheet();",
+      "  }",
+      "  return { ledger, db };",
+      "}",
+      "",
+      "function formatDayParts(iso) {",
+      "  if (!iso || iso.indexOf('-') === -1) return { ddmmyyyy: iso || '', dayName: '' };",
+      "  const p = iso.split('-').map(Number);",
+      "  const dt = new Date(p[0], p[1] - 1, p[2]);",
+      "  const days = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];",
+      "  const dd = ('0' + p[2]).slice(-2);",
+      "  const mm = ('0' + p[1]).slice(-2);",
+      "  return { ddmmyyyy: dd + '/' + mm + '/' + p[0], dayName: days[dt.getDay()] || '' };",
+      "}",
+      "",
+      "function upsertDbRow(db, type, id, payload) {",
+      "  const last = db.getLastRow();",
+      "  const now = new Date().toISOString();",
+      "  const jsonStr = JSON.stringify(payload);",
+      "  if (last >= 2) {",
+      "    const vals = db.getRange(2, 1, last - 1, 2).getValues();",
+      "    for (let i = 0; i < vals.length; i++) {",
+      "      if (String(vals[i][0]) === type && String(vals[i][1]) === String(id)) {",
+      "        db.getRange(i + 2, 3, 1, 2).setValues([[jsonStr, now]]);",
+      "        return;",
+      "      }",
+      "    }",
+      "  }",
+      "  db.appendRow([type, String(id), jsonStr, now]);",
+      "}",
+      "",
+      "function deleteDbRow(db, type, id) {",
+      "  const last = db.getLastRow();",
+      "  if (last < 2) return;",
+      "  const vals = db.getRange(2, 1, last - 1, 2).getValues();",
+      "  for (let i = vals.length - 1; i >= 0; i--) {",
+      "    if (String(vals[i][0]) === type && String(vals[i][1]) === String(id)) {",
+      "      db.deleteRow(i + 2);",
+      "    }",
+      "  }",
+      "}",
+      "",
+      "function upsertLedgerRow(ledger, rec) {",
+      "  const parts = formatDayParts(rec.date);",
+      "  const rowData = [",
+      "    parts.ddmmyyyy, rec.date || '', parts.dayName, rec.shift || '',",
+      "    Number(rec.kumoSales) || 0, Number(rec.panelSales) || 0, Number(rec.kumoPatient) || 0,",
+      "    Number(rec.unifiedSales) || 0, Number(rec.unifiedPatient) || 0, Number(rec.totalSales) || 0,",
+      "    rec.collectedBy || '', Number(rec.collectedAmount) || 0, rec.staffName || '',",
+      "    rec.remarks || '', rec.updatedAt || '', String(rec.id)",
+      "  ];",
+      "  const last = ledger.getLastRow();",
+      "  let updated = false;",
+      "  if (last >= 2) {",
+      "    const ids = ledger.getRange(2, 16, last - 1, 1).getValues();",
+      "    for (let i = 0; i < ids.length; i++) {",
+      "      if (String(ids[i][0]) === String(rec.id)) {",
+      "        ledger.getRange(i + 2, 1, 1, rowData.length).setValues([rowData]);",
+      "        updated = true;",
+      "        break;",
+      "      }",
+      "    }",
+      "  }",
+      "  if (!updated) ledger.appendRow(rowData);",
+      "  const newLast = ledger.getLastRow();",
+      "  if (newLast > 2) {",
+      "    ledger.getRange(2, 1, newLast - 1, rowData.length).sort({ column: 2, ascending: false });",
+      "  }",
+      "}",
+      "",
+      "function deleteLedgerRow(ledger, id) {",
+      "  const last = ledger.getLastRow();",
+      "  if (last < 2) return;",
+      "  const ids = ledger.getRange(2, 16, last - 1, 1).getValues();",
+      "  for (let i = ids.length - 1; i >= 0; i--) {",
+      "    if (String(ids[i][0]) === String(id)) ledger.deleteRow(i + 2);",
+      "  }",
+      "}",
+      "",
+      "function doGet() {",
+      "  const { db } = ensureSheets();",
+      "  const last = db.getLastRow();",
+      "  let settings = null;",
+      "  const reports = [];",
+      "  if (last >= 2) {",
+      "    const rows = db.getRange(2, 1, last - 1, 3).getValues();",
+      "    for (let i = 0; i < rows.length; i++) {",
+      "      try {",
+      "        const obj = JSON.parse(rows[i][2]);",
+      "        if (rows[i][0] === 'settings') settings = obj;",
+      "        if (rows[i][0] === 'report') reports.push(obj);",
+      "      } catch (err) {}",
+      "    }",
+      "  }",
+      "  return ContentService.createTextOutput(JSON.stringify({ ok: true, settings, reports }))",
+      "    .setMimeType(ContentService.MimeType.JSON);",
+      "}",
+      "",
+      "function doPost(e) {",
+      "  const lock = LockService.getScriptLock();",
+      "  lock.waitLock(15000);",
+      "  try {",
+      "    const { ledger, db } = ensureSheets();",
+      "    const body = JSON.parse(e.postData.contents || '{}');",
+      "    const action = body.action || 'upsert_report';",
+      "    if (action === 'upsert_report' && body.record) {",
+      "      upsertDbRow(db, 'report', body.record.id, body.record);",
+      "      upsertLedgerRow(ledger, body.record);",
+      "    } else if (action === 'delete_report' && body.id) {",
+      "      deleteDbRow(db, 'report', body.id);",
+      "      deleteLedgerRow(ledger, body.id);",
+      "    } else if (action === 'save_settings' && body.settings) {",
+      "      upsertDbRow(db, 'settings', 'team_config', body.settings);",
+      "    } else if (action === 'bulk_push') {",
+      "      if (body.settings) upsertDbRow(db, 'settings', 'team_config', body.settings);",
+      "      if (Array.isArray(body.reports)) {",
+      "        for (let i = 0; i < body.reports.length; i++) {",
+      "          const r = body.reports[i];",
+      "          if (r && r.id) {",
+      "            upsertDbRow(db, 'report', r.id, r);",
+      "            upsertLedgerRow(ledger, r);",
+      "          }",
+      "        }",
+      "      }",
+      "    }",
+      "    return ContentService.createTextOutput(JSON.stringify({ ok: true }))",
+      "      .setMimeType(ContentService.MimeType.JSON);",
+      "  } finally {",
+      "    lock.releaseLock();",
+      "  }",
+      "}"
+    ].join("\n");
+
+    const DEFAULT_SETTINGS = {
+      id: "team_config",
+      schemaVersion: SCHEMA_VERSION,
+      webhookUrl: "",
+      collectors: ["DR AZIEHA", "DR AHMAD", "DR NAVIN"],
+      accounts: [
+        { id: "acc_navin", name: "Dr. Navin", loginId: "navin", pin: "8888", role: "admin", active: true },
+        { id: "acc_amirah", name: "Amirah", loginId: "amirah", pin: "1001", role: "staff", active: true },
+        { id: "acc_dayana", name: "Dayana", loginId: "dayana", pin: "1002", role: "staff", active: true },
+        { id: "acc_qistina", name: "Qistina", loginId: "qistina", pin: "1003", role: "staff", active: true }
+      ]
+    };
+
+    const SAMPLE_RECORD = {
+      id: "sample_2026-12-28",
+      date: "2026-12-28",
+      shift: "9:00AM - 9:30PM",
+      kumoSales: 1138,
+      panelSales: 748,
+      kumoPatient: 13,
+      unifiedSales: 117,
+      unifiedPatient: 2,
+      totalSales: 1255,
+      collectedBy: "DR AZIEHA",
+      collectedAmount: 117,
+      remarks: "",
+      staffId: "amirah",
+      staffName: "Amirah",
+      createdAt: "2026-12-28T21:32:00.000Z",
+      updatedAt: "2026-12-28T21:32:00.000Z"
+    };
+
+    function parseFlexibleFirebaseConfig(rawText) {
+      const trimmed = String(rawText || "").trim();
+      if (!trimmed) throw new Error("Empty Firebase config.");
+      try {
+        const direct = JSON.parse(trimmed);
+        if (direct && direct.apiKey && direct.projectId) return direct;
+      } catch (_) {}
+
+      const extracted = {};
+      const allowedKeys = [
+        "apiKey",
+        "authDomain",
+        "projectId",
+        "storageBucket",
+        "messagingSenderId",
+        "appId",
+        "measurementId",
+        "databaseURL"
+      ];
+      const pairRegex = /([a-zA-Z0-9_]+)\s*:\s*["']([^"']+)["']/g;
+      let match;
+      while ((match = pairRegex.exec(trimmed)) !== null) {
+        if (allowedKeys.includes(match[1])) {
+          extracted[match[1]] = match[2];
+        }
+      }
+      if (!extracted.apiKey || !extracted.projectId) {
+        throw new Error("Config must contain at least apiKey and projectId.");
+      }
+      return extracted;
+    }
+
+    function migrateSettingsToLatest(rawSettings) {
+      if (!rawSettings || typeof rawSettings !== "object") {
+        return { migrated: true, data: structuredClone(DEFAULT_SETTINGS) };
+      }
+
+      let changed = (Number(rawSettings.schemaVersion) || 1) < SCHEMA_VERSION;
+
+      const rawCollectors = Array.isArray(rawSettings.collectors) && rawSettings.collectors.length > 0
+        ? rawSettings.collectors
+        : DEFAULT_SETTINGS.collectors;
+
+      const updatedCollectors = [];
+      for (const col of rawCollectors) {
+        let normalized = String(col || "").trim().toUpperCase();
+        if (normalized === "DR NABIN") {
+          normalized = "DR NAVIN";
+          changed = true;
+        } else if (normalized === "DR AZIHA") {
+          normalized = "DR AZIEHA";
+          changed = true;
+        }
+        if (normalized && !updatedCollectors.includes(normalized)) {
+          updatedCollectors.push(normalized);
+        }
+      }
+
+      const rawAccounts = Array.isArray(rawSettings.accounts) && rawSettings.accounts.length > 0
+        ? rawSettings.accounts
+        : DEFAULT_SETTINGS.accounts;
+
+      const updatedAccounts = rawAccounts.map((acc) => {
+        const copy = { ...acc };
+        const loginLower = String(copy.loginId || "").toLowerCase();
+        if (loginLower === "nabin" || copy.id === "acc_nabin") {
+          copy.id = "acc_navin";
+          copy.loginId = "navin";
+          if (!copy.name || copy.name.toLowerCase().includes("nabin")) {
+            copy.name = "Dr. Navin";
+          }
+          changed = true;
+        } else if (loginLower === "alisa" || copy.id === "acc_alisa") {
+          copy.id = "acc_qistina";
+          copy.loginId = "qistina";
+          copy.name = "Qistina";
+          changed = true;
+        }
+        return copy;
+      });
+
+      const dedupedAccountsMap = new Map();
+      for (const acc of updatedAccounts) {
+        const key = String(acc.loginId || "").toLowerCase();
+        if (key && !dedupedAccountsMap.has(key)) {
+          dedupedAccountsMap.set(key, acc);
+        }
+      }
+
+      return {
+        migrated: changed,
+        data: {
+          ...rawSettings,
+          id: "team_config",
+          schemaVersion: SCHEMA_VERSION,
+          collectors: updatedCollectors,
+          accounts: Array.from(dedupedAccountsMap.values())
+        }
+      };
+    }
+
+    function getLocalTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function shiftISOByDays(isoDate, deltaDays) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + deltaDays);
+      const ny = dt.getFullYear();
+      const nm = String(dt.getMonth() + 1).padStart(2, "0");
+      const nd = String(dt.getDate()).padStart(2, "0");
+      return `${ny}-${nm}-${nd}`;
+    }
+
+    function parseDateParts(isoDate) {
+      if (!isoDate || !isoDate.includes("-")) {
+        return { dayName: "", ddmmyyyy: isoDate || "" };
+      }
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      const days = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
+      const dayName = days[dt.getDay()] || "";
+      const dd = String(d).padStart(2, "0");
+      const mm = String(m).padStart(2, "0");
+      return { dayName, ddmmyyyy: `${dd}/${mm}/${y}` };
+    }
+
+    function fmtRM(val) {
+      const num = Number(val) || 0;
+      return Number.isInteger(num) ? String(num) : num.toFixed(2);
+    }
+
+    function buildClinicReportText(rec) {
+      const { dayName, ddmmyyyy } = parseDateParts(rec.date);
+      const lines = [
+        `${dayName} ${ddmmyyyy} (${rec.shift})`,
+        ``,
+        `KUMO SALES - RM${fmtRM(rec.kumoSales)}`,
+        `PANEL SALES - RM ${fmtRM(rec.panelSales)}`,
+        `KUMO PATIENT - ${Number(rec.kumoPatient) || 0}`,
+        ``,
+        `UNIFIED/GPIS SALES - ${fmtRM(rec.unifiedSales)}`,
+        `UNIFIED/GPIS PATIENT - ${Number(rec.unifiedPatient) || 0}`,
+        `TOTAL SALES - RM${fmtRM(rec.totalSales)}`,
+        ``,
+        `COLLECTED BY :${rec.collectedBy} : RM${fmtRM(rec.collectedAmount)}`
+      ];
+      if (rec.remarks && rec.remarks.trim()) {
+        lines.push(`REMARKS : ${rec.remarks.trim()}`);
+      }
+      return lines.join("\n");
+    }
+
+    function escHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* ========================================================================
+       2. NON-DESTRUCTIVE PERSISTENCE MODULE (IndexedDB + Google Sheet 2-Way + Firestore)
+       ======================================================================== */
+    const dbModule = (() => {
+      let idb = null;
+      let firestore = null;
+      let currentUser = null;
+      let appId = "clinic-sales-default";
+      let settingsData = structuredClone(DEFAULT_SETTINGS);
+      let cloudConn = structuredClone(DEFAULT_CLOUD_CONNECTION);
+      const reportsMap = new Map();
+      let onStateChangeCallback = null;
+      let gsheetPollTimer = null;
+      let unsubscribeFirestoreSettings = null;
+      let unsubscribeFirestoreReports = null;
+
+      function openIDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(IDB_NAME, SCHEMA_VERSION);
+          req.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains("settings")) {
+              database.createObjectStore("settings", { keyPath: "id" });
+            }
+            if (!database.objectStoreNames.contains("reports")) {
+              database.createObjectStore("reports", { keyPath: "id" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function idbGetAll(storeName) {
+        return new Promise((resolve, reject) => {
+          if (!idb) return resolve([]);
+          const tx = idb.transaction(storeName, "readonly");
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function idbPut(storeName, record) {
+        return new Promise((resolve, reject) => {
+          if (!idb) return resolve();
+          const tx = idb.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function idbDelete(storeName, key) {
+        return new Promise((resolve, reject) => {
+          if (!idb) return resolve();
+          const tx = idb.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function notifyListeners() {
+        if (typeof onStateChangeCallback === "function") {
+          onStateChangeCallback();
+        }
+      }
+
+      function detachCloudTimersAndListeners() {
+        if (gsheetPollTimer) {
+          clearInterval(gsheetPollTimer);
+          gsheetPollTimer = null;
+        }
+        if (typeof unsubscribeFirestoreSettings === "function") {
+          unsubscribeFirestoreSettings();
+          unsubscribeFirestoreSettings = null;
+        }
+        if (typeof unsubscribeFirestoreReports === "function") {
+          unsubscribeFirestoreReports();
+          unsubscribeFirestoreReports = null;
+        }
+      }
+
+      async function gsheetPost(url, payload) {
+        const res = await fetch(url, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      }
+
+      async function pullFromGoogleSheet(silent = false) {
+        const url = cloudConn.gsheetUrl;
+        if (!url || !url.startsWith("https://")) return false;
+        try {
+          const sep = url.includes("?") ? "&" : "?";
+          const res = await fetch(`${url}${sep}t=${Date.now()}`, {
+            method: "GET",
+            redirect: "follow"
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (!data || data.ok !== true) throw new Error("Unexpected response from Google Sheet.");
+
+          if (data.settings && typeof data.settings === "object") {
+            const mig = migrateSettingsToLatest(data.settings);
+            settingsData = mig.data;
+            await idbPut("settings", settingsData);
+          } else {
+            await gsheetPost(url, { action: "save_settings", settings: settingsData });
+          }
+
+          if (Array.isArray(data.reports) && data.reports.length > 0) {
+            for (const rec of data.reports) {
+              if (rec && rec.id && rec.date) {
+                const localExisting = reportsMap.get(rec.id);
+                if (!localExisting || String(rec.updatedAt || "") >= String(localExisting.updatedAt || "")) {
+                  reportsMap.set(rec.id, rec);
+                  await idbPut("reports", rec);
+                }
+              }
+            }
+          } else if (reportsMap.size > 0) {
+            await gsheetPost(url, {
+              action: "bulk_push",
+              settings: settingsData,
+              reports: Array.from(reportsMap.values())
+            });
+          }
+
+          updateSyncIndicator(true, "Google Sheet Live");
+          notifyListeners();
+          return true;
+        } catch (err) {
+          console.warn("Google Sheet sync warning:", err);
+          updateSyncIndicator(false, "Sheet Offline (Cached)");
+          if (!silent) throw err;
+          return false;
+        }
+      }
+
+      async function pushAllToGoogleSheet() {
+        const url = cloudConn.gsheetUrl;
+        if (!url || !url.startsWith("https://")) {
+          throw new Error("Connect a Google Apps Script Web App URL first.");
+        }
+        await gsheetPost(url, {
+          action: "bulk_push",
+          settings: settingsData,
+          reports: Array.from(reportsMap.values())
+        });
+        updateSyncIndicator(true, "Google Sheet Live");
+        notifyListeners();
+      }
+
+      function startGoogleSheetSyncLoop() {
+        detachCloudTimersAndListeners();
+        pullFromGoogleSheet(true);
+        gsheetPollTimer = setInterval(() => {
+          if (document.visibilityState === "visible") {
+            pullFromGoogleSheet(true);
+          }
+        }, 45000);
+      }
+
+      async function seedCloudIfNeeded() {
+        if (!currentUser || !firestore) return;
+
+        const configRef = doc(firestore, "artifacts", appId, "public", "data", "clinic_settings", "team_config");
+        const configSnap = await getDoc(configRef);
+        if (!configSnap.exists()) {
+          await setDoc(configRef, settingsData);
+        } else {
+          const mig = migrateSettingsToLatest(configSnap.data());
+          if (mig.migrated) {
+            await setDoc(configRef, mig.data);
+          }
+        }
+
+        const reportsCol = collection(firestore, "artifacts", appId, "public", "data", "clinic_reports");
+        const reportsSnap = await getDocs(reportsCol);
+        if (reportsSnap.empty) {
+          const initialRecords = reportsMap.size > 0 ? Array.from(reportsMap.values()) : [SAMPLE_RECORD];
+          for (const rec of initialRecords) {
+            const rRef = doc(firestore, "artifacts", appId, "public", "data", "clinic_reports", rec.id);
+            await setDoc(rRef, rec);
+          }
+        }
+      }
+
+      async function seedLocalFallbackIfNeeded() {
+        const storedSettings = await idbGetAll("settings");
+        const teamDoc = storedSettings.find((s) => s.id === "team_config");
+        if (!teamDoc) {
+          settingsData = structuredClone(DEFAULT_SETTINGS);
+          await idbPut("settings", settingsData);
+        } else {
+          const mig = migrateSettingsToLatest(teamDoc);
+          settingsData = mig.data;
+          if (mig.migrated) {
+            await idbPut("settings", settingsData);
+          }
+        }
+
+        const storedReports = await idbGetAll("reports");
+        if (storedReports.length === 0 && reportsMap.size === 0) {
+          reportsMap.set(SAMPLE_RECORD.id, structuredClone(SAMPLE_RECORD));
+          await idbPut("reports", SAMPLE_RECORD);
+        }
+      }
+
+      function attachRealtimeListeners(syncLabelText) {
+        if (!currentUser || !firestore) return;
+        detachCloudTimersAndListeners();
+
+        const settingsCol = collection(firestore, "artifacts", appId, "public", "data", "clinic_settings");
+        unsubscribeFirestoreSettings = onSnapshot(
+          settingsCol,
+          (snapshot) => {
+            snapshot.forEach((docSnap) => {
+              if (docSnap.id === "team_config") {
+                const mig = migrateSettingsToLatest(docSnap.data());
+                settingsData = mig.data;
+                idbPut("settings", settingsData).catch(() => {});
+              }
+            });
+            notifyListeners();
+          },
+          (err) => {
+            console.error("Settings listener error:", err);
+            updateSyncIndicator(false, "Sync Interrupted");
+          }
+        );
+
+        const reportsCol = collection(firestore, "artifacts", appId, "public", "data", "clinic_reports");
+        unsubscribeFirestoreReports = onSnapshot(
+          reportsCol,
+          (snapshot) => {
+            snapshot.docChanges().forEach((change) => {
+              const rec = change.doc.data();
+              if (change.type === "removed") {
+                reportsMap.delete(change.doc.id);
+                idbDelete("reports", change.doc.id).catch(() => {});
+              } else {
+                reportsMap.set(change.doc.id, rec);
+                idbPut("reports", rec).catch(() => {});
+              }
+            });
+            updateSyncIndicator(true, syncLabelText);
+            notifyListeners();
+          },
+          (err) => {
+            console.error("Reports listener error:", err);
+            updateSyncIndicator(false, "Local Mode");
+          }
+        );
+      }
+
+      async function connectFirebaseInstance(fbConfig, targetAppId, appInstanceName, useEnvToken) {
+        appId = targetAppId || "klinik-prime-medic";
+        const existingApp = getApps().find((a) => a.name === appInstanceName);
+        const app = existingApp || initializeApp(fbConfig, appInstanceName);
+        const auth = getAuth(app);
+        firestore = getFirestore(app);
+
+        if (useEnvToken && typeof window.__initial_auth_token === "string" && window.__initial_auth_token.trim()) {
+          const cred = await signInWithCustomToken(auth, window.__initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        await seedCloudIfNeeded();
+        const label = appInstanceName === "custom-ext-fb" ? "Firebase Live" : "Cloud Live Sync";
+        attachRealtimeListeners(label);
+        updateSyncIndicator(true, label);
+      }
+
+      async function checkUrlAutoConnectParams() {
+        try {
+          const urlObj = new URL(window.location.href);
+          const gsyncParam = urlObj.searchParams.get("gsync");
+          const fbsyncParam = urlObj.searchParams.get("fbsync");
+
+          if (gsyncParam && gsyncParam.startsWith("https://script.google.com/")) {
+            cloudConn = {
+              id: CLOUD_CONN_ID,
+              mode: "gsheet",
+              gsheetUrl: gsyncParam.trim(),
+              firebaseAppId: "klinik-prime-medic",
+              firebaseConfig: null
+            };
+            await idbPut("settings", cloudConn);
+            urlObj.searchParams.delete("gsync");
+            window.history.replaceState({}, document.title, urlObj.toString());
+            setTimeout(() => showToast("Auto-connected to Klinik Prime Medic Google Sheet!"), 400);
+          } else if (fbsyncParam) {
+            const decoded = JSON.parse(atob(fbsyncParam));
+            if (decoded && decoded.config && decoded.config.apiKey) {
+              cloudConn = {
+                id: CLOUD_CONN_ID,
+                mode: "firebase",
+                gsheetUrl: "",
+                firebaseAppId: decoded.appId || "klinik-prime-medic",
+                firebaseConfig: decoded.config
+              };
+              await idbPut("settings", cloudConn);
+              urlObj.searchParams.delete("fbsync");
+              window.history.replaceState({}, document.title, urlObj.toString());
+              setTimeout(() => showToast("Auto-connected to Klinik Prime Medic Cloud DB!"), 400);
+            }
+          }
+        } catch (err) {
+          console.warn("Auto-connect URL param parse skipped:", err);
+        }
+      }
+
+      async function init(onChange) {
+        onStateChangeCallback = onChange;
+        try {
+          idb = await openIDB();
+          const cachedSettings = await idbGetAll("settings");
+          const foundTeam = cachedSettings.find((s) => s.id === "team_config");
+          if (foundTeam) {
+            const mig = migrateSettingsToLatest(foundTeam);
+            settingsData = mig.data;
+            if (mig.migrated) await idbPut("settings", settingsData);
+          }
+          const foundConn = cachedSettings.find((s) => s.id === CLOUD_CONN_ID);
+          if (foundConn) {
+            cloudConn = { ...structuredClone(DEFAULT_CLOUD_CONNECTION), ...foundConn };
+          } else if (settingsData.webhookUrl && settingsData.webhookUrl.startsWith("https://script.google.com/")) {
+            cloudConn = {
+              ...structuredClone(DEFAULT_CLOUD_CONNECTION),
+              mode: "gsheet",
+              gsheetUrl: settingsData.webhookUrl
+            };
+          }
+
+          const cachedReports = await idbGetAll("reports");
+          cachedReports.forEach((r) => reportsMap.set(r.id, r));
+          await checkUrlAutoConnectParams();
+          notifyListeners();
+        } catch (err) {
+          console.warn("IndexedDB mirror unavailable:", err);
+        }
+
+        await seedLocalFallbackIfNeeded();
+
+        // Priority 1: User-configured Google Sheet 2-Way Cloud Sync
+        if (cloudConn.mode === "gsheet" && cloudConn.gsheetUrl) {
+          startGoogleSheetSyncLoop();
+          notifyListeners();
+          return;
+        }
+
+        // Priority 2: User-configured External Firebase Project
+        if (cloudConn.mode === "firebase" && cloudConn.firebaseConfig) {
+          try {
+            await connectFirebaseInstance(
+              cloudConn.firebaseConfig,
+              cloudConn.firebaseAppId || "klinik-prime-medic",
+              "custom-ext-fb",
+              false
+            );
+            notifyListeners();
+            return;
+          } catch (customFbErr) {
+            console.warn("Custom Firebase connection failed:", customFbErr);
+            updateSyncIndicator(false, "Firebase Error");
+          }
+        }
+
+        // Priority 3: Built-in Environment Cloud Sync (Preview Workspace)
+        const hasEnvFirebase = typeof window.__firebase_config === "string" && window.__firebase_config.trim().length > 2;
+        if (hasEnvFirebase) {
+          try {
+            const fbConfig = JSON.parse(window.__firebase_config);
+            const envAppId = typeof window.__app_id === "string" && window.__app_id.trim() ? window.__app_id.trim() : "clinic-sales-default";
+            await connectFirebaseInstance(fbConfig, envAppId, "[DEFAULT]", true);
+            notifyListeners();
+            return;
+          } catch (cloudErr) {
+            console.warn("Environment cloud unavailable, using Local DB:", cloudErr);
+          }
+        }
+
+        updateSyncIndicator(false, "Local DB • Setup Sync");
+        notifyListeners();
+      }
+
+      async function configureGoogleSheetSync(webAppUrl) {
+        const cleanUrl = String(webAppUrl || "").trim();
+        cloudConn = {
+          id: CLOUD_CONN_ID,
+          mode: cleanUrl ? "gsheet" : "none",
+          gsheetUrl: cleanUrl,
+          firebaseAppId: cloudConn.firebaseAppId || "klinik-prime-medic",
+          firebaseConfig: null
+        };
+        firestore = null;
+        currentUser = null;
+        await idbPut("settings", cloudConn);
+
+        if (cleanUrl) {
+          startGoogleSheetSyncLoop();
+          await pullFromGoogleSheet(false);
+        } else {
+          detachCloudTimersAndListeners();
+          updateSyncIndicator(false, "Local DB • Setup Sync");
+        }
+        notifyListeners();
+      }
+
+      async function configureCustomFirebase(rawConfigText, workspaceAppId) {
+        const parsedConfig = parseFlexibleFirebaseConfig(rawConfigText);
+        const cleanAppId = String(workspaceAppId || "klinik-prime-medic").trim() || "klinik-prime-medic";
+        cloudConn = {
+          id: CLOUD_CONN_ID,
+          mode: "firebase",
+          gsheetUrl: "",
+          firebaseAppId: cleanAppId,
+          firebaseConfig: parsedConfig
+        };
+        await idbPut("settings", cloudConn);
+        await connectFirebaseInstance(parsedConfig, cleanAppId, `custom-fb-${Date.now()}`, false);
+        notifyListeners();
+      }
+
+      async function disconnectExternalCloud() {
+        detachCloudTimersAndListeners();
+        firestore = null;
+        currentUser = null;
+        cloudConn = structuredClone(DEFAULT_CLOUD_CONNECTION);
+        await idbPut("settings", cloudConn);
+        updateSyncIndicator(false, "Local DB • Setup Sync");
+        notifyListeners();
+      }
+
+      async function saveReport(record) {
+        reportsMap.set(record.id, record);
+        await idbPut("reports", record);
+        notifyListeners();
+
+        if (cloudConn.mode === "gsheet" && cloudConn.gsheetUrl) {
+          try {
+            await gsheetPost(cloudConn.gsheetUrl, { action: "upsert_report", record });
+            updateSyncIndicator(true, "Google Sheet Live");
+          } catch (err) {
+            console.warn("Google Sheet push queued locally:", err);
+            updateSyncIndicator(false, "Sheet Offline (Saved Locally)");
+          }
+          return;
+        }
+
+        if (currentUser && firestore) {
+          const ref = doc(firestore, "artifacts", appId, "public", "data", "clinic_reports", record.id);
+          await setDoc(ref, record);
+        }
+      }
+
+      async function removeReport(recordId) {
+        reportsMap.delete(recordId);
+        await idbDelete("reports", recordId);
+        notifyListeners();
+
+        if (cloudConn.mode === "gsheet" && cloudConn.gsheetUrl) {
+          try {
+            await gsheetPost(cloudConn.gsheetUrl, { action: "delete_report", id: recordId });
+          } catch (err) {
+            console.warn("Google Sheet delete failed:", err);
+          }
+          return;
+        }
+
+        if (currentUser && firestore) {
+          const ref = doc(firestore, "artifacts", appId, "public", "data", "clinic_reports", recordId);
+          await deleteDoc(ref);
+        }
+      }
+
+      async function saveSettings(updatedSettings) {
+        settingsData = {
+          ...updatedSettings,
+          id: "team_config",
+          schemaVersion: SCHEMA_VERSION
+        };
+        await idbPut("settings", settingsData);
+        notifyListeners();
+
+        if (cloudConn.mode === "gsheet" && cloudConn.gsheetUrl) {
+          try {
+            await gsheetPost(cloudConn.gsheetUrl, { action: "save_settings", settings: settingsData });
+          } catch (err) {
+            console.warn("Google Sheet settings save failed:", err);
+          }
+          return;
+        }
+
+        if (currentUser && firestore) {
+          const ref = doc(firestore, "artifacts", appId, "public", "data", "clinic_settings", "team_config");
+          await setDoc(ref, settingsData);
+        }
+      }
+
+      function getSettings() {
+        return settingsData;
+      }
+
+      function getCloudConnection() {
+        return cloudConn;
+      }
+
+      function getReports() {
+        return Array.from(reportsMap.values()).sort((a, b) => {
+          if (a.date !== b.date) return b.date.localeCompare(a.date);
+          return String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""));
+        });
+      }
+
+      function exportData() {
+        return JSON.stringify(
+          {
+            schemaVersion: SCHEMA_VERSION,
+            exportedAt: new Date().toISOString(),
+            settings: settingsData,
+            reports: getReports()
+          },
+          null,
+          2
+        );
+      }
+
+      async function importData(jsonInput) {
+        const parsed = typeof jsonInput === "string" ? JSON.parse(jsonInput) : jsonInput;
+        if (!parsed || typeof parsed !== "object") {
+          throw new Error("Invalid backup file format.");
+        }
+
+        if (parsed.settings) {
+          const mig = migrateSettingsToLatest(parsed.settings);
+          await saveSettings(mig.data);
+        }
+
+        if (Array.isArray(parsed.reports)) {
+          for (const rec of parsed.reports) {
+            if (rec && rec.id && rec.date) {
+              await saveReport(rec);
+            }
+          }
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && cloudConn.mode === "gsheet" && cloudConn.gsheetUrl) {
+          pullFromGoogleSheet(true);
+        }
+      });
+
+      return {
+        init,
+        getSettings,
+        getCloudConnection,
+        getReports,
+        saveReport,
+        removeReport,
+        saveSettings,
+        configureGoogleSheetSync,
+        configureCustomFirebase,
+        disconnectExternalCloud,
+        pullFromGoogleSheet,
+        pushAllToGoogleSheet,
+        exportData,
+        importData
+      };
+    })();
+
+    window.db = dbModule;
+    window.exportData = () => dbModule.exportData();
+    window.importData = (json) => dbModule.importData(json);
+
+    /* ========================================================================
+       3. UI STATE & HELPERS
+       ======================================================================== */
+    const state = {
+      activeUser: null,
+      adminTab: "daily",
+      cloudSyncTab: "gsheet",
+      adminSelectedDate: getLocalTodayISO(),
+      confirmActionCallback: null,
+      toastTimer: null
+    };
+
+    function buildStaffAutoConnectLink() {
+      const conn = dbModule.getCloudConnection();
+      const baseUrl = window.location.href.split("?")[0].split("#")[0];
+      if (conn.mode === "gsheet" && conn.gsheetUrl) {
+        return `${baseUrl}?gsync=${encodeURIComponent(conn.gsheetUrl)}`;
+      }
+      if (conn.mode === "firebase" && conn.firebaseConfig) {
+        const payload = btoa(JSON.stringify({ appId: conn.firebaseAppId || "klinik-prime-medic", config: conn.firebaseConfig }));
+        return `${baseUrl}?fbsync=${encodeURIComponent(payload)}`;
+      }
+      return "";
+    }
+
+    function updateSyncIndicator(isOnline, text) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncLabel");
+      const manualBtn = document.getElementById("manualSyncNowBtn");
+      if (!dot || !label) return;
+      dot.classList.toggle("offline", !isOnline);
+      label.textContent = text;
+      if (manualBtn) {
+        const conn = dbModule.getCloudConnection();
+        manualBtn.classList.toggle("hidden", conn.mode !== "gsheet" || !conn.gsheetUrl);
+      }
+    }
+
+    function openCloudSyncModal() {
+      const conn = dbModule.getCloudConnection();
+      if (conn.mode === "firebase") {
+        state.cloudSyncTab = "firebase";
+      } else if (conn.mode === "gsheet") {
+        state.cloudSyncTab = "gsheet";
+      }
+      renderCloudSyncModal();
+      document.getElementById("cloudSyncModal").classList.remove("hidden");
+    }
+
+    function closeCloudSyncModal() {
+      document.getElementById("cloudSyncModal").classList.add("hidden");
+    }
+
+    function renderCloudSyncModal() {
+      const conn = dbModule.getCloudConnection();
+      document.querySelectorAll("[data-synctab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.synctab === state.cloudSyncTab);
+      });
+      document.getElementById("syncPaneGsheet").classList.toggle("hidden", state.cloudSyncTab !== "gsheet");
+      document.getElementById("syncPaneFirebase").classList.toggle("hidden", state.cloudSyncTab !== "firebase");
+
+      document.getElementById("appsScriptPreviewBox").textContent = GOOGLE_APPS_SCRIPT_CODE;
+      document.getElementById("gsheetWebAppUrlInput").value = conn.gsheetUrl || "";
+
+      const isGsheetConnected = conn.mode === "gsheet" && Boolean(conn.gsheetUrl);
+      document.getElementById("gsheetDisconnectBtn").classList.toggle("hidden", !isGsheetConnected);
+      document.getElementById("gsheetShareLinkBox").classList.toggle("hidden", !isGsheetConnected);
+
+      document.getElementById("customFirebaseAppIdInput").value = conn.firebaseAppId || "klinik-prime-medic";
+      document.getElementById("customFirebaseConfigInput").value = conn.firebaseConfig
+        ? JSON.stringify(conn.firebaseConfig, null, 2)
+        : "";
+      const isFbConnected = conn.mode === "firebase" && Boolean(conn.firebaseConfig);
+      document.getElementById("clearCustomFirebaseBtn").classList.toggle("hidden", !isFbConnected);
+      document.getElementById("copyFirebaseStaffLinkBtn").classList.toggle("hidden", !isFbConnected);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      if (state.toastTimer) clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 3100);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("confirmModalTitle").textContent = title;
+      document.getElementById("confirmModalMessage").textContent = message;
+      state.confirmActionCallback = onConfirm;
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      state.confirmActionCallback = null;
+      document.getElementById("confirmModal").classList.add("hidden");
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg || "Copied to clipboard!");
+      } catch (_) {
+        showToast("Unable to copy automatically.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function loadSavedSession() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && String(parsed.loginId).toLowerCase() === "nabin") {
+            parsed.id = "acc_navin";
+            parsed.loginId = "navin";
+            parsed.name = "Dr. Navin";
+          } else if (parsed && String(parsed.loginId).toLowerCase() === "alisa") {
+            parsed.id = "acc_qistina";
+            parsed.loginId = "qistina";
+            parsed.name = "Qistina";
+          }
+          state.activeUser = parsed;
+        }
+      } catch (_) {
+        state.activeUser = null;
+      }
+    }
+
+    function saveSession(userObj) {
+      state.activeUser = userObj;
+      try {
+        if (userObj) {
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(userObj));
+        } else {
+          sessionStorage.removeItem(SESSION_KEY);
+        }
+      } catch (_) {}
+    }
+
+    /* ========================================================================
+       4. RENDERING LOGIC (STAFF & ADMIN INTERFACES)
+       ======================================================================== */
+    function renderAppShell() {
+      const loginView = document.getElementById("loginView");
+      const staffView = document.getElementById("staffView");
+      const adminView = document.getElementById("adminView");
+      const badge = document.getElementById("activeUserBadge");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const manualBtn = document.getElementById("manualSyncNowBtn");
+      const conn = dbModule.getCloudConnection();
+      if (manualBtn) {
+        manualBtn.classList.toggle("hidden", conn.mode !== "gsheet" || !conn.gsheetUrl);
+      }
+
+      if (!state.activeUser) {
+        loginView.classList.remove("hidden");
+        staffView.classList.add("hidden");
+        adminView.classList.add("hidden");
+        badge.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        return;
+      }
+
+      loginView.classList.add("hidden");
+      badge.textContent = `${state.activeUser.name} (${state.activeUser.role === "admin" ? "Doctor / Admin" : "Staff"})`;
+      badge.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+
+      if (state.activeUser.role === "admin") {
+        staffView.classList.add("hidden");
+        adminView.classList.remove("hidden");
+        renderAdminInterface();
+      } else {
+        adminView.classList.add("hidden");
+        staffView.classList.remove("hidden");
+        renderStaffInterface();
+      }
+    }
+
+    /* -------------------- STAFF INTERFACE -------------------- */
+    function renderStaffCollectorButtons() {
+      const settings = dbModule.getSettings();
+      const container = document.getElementById("staffCollectorButtons");
+      const hiddenInput = document.getElementById("staffCollectedBy");
+      const collectors = settings.collectors || DEFAULT_SETTINGS.collectors;
+
+      if (!hiddenInput.value || !collectors.includes(hiddenInput.value)) {
+        hiddenInput.value = collectors[0] || "DR AZIEHA";
+      }
+
+      container.innerHTML = collectors
+        .map((docName) => {
+          const isActive = hiddenInput.value === docName;
+          return `<button type="button" class="collector-btn ${isActive ? "active" : ""}" data-collector="${escHtml(docName)}">${escHtml(docName)}</button>`;
+        })
+        .join("");
+    }
+
+    function updateStaffTotalDisplay() {
+      const kumo = parseFloat(document.getElementById("staffKumoSales").value) || 0;
+      const unified = parseFloat(document.getElementById("staffUnifiedSales").value) || 0;
+      const total = kumo + unified;
+      document.getElementById("staffTotalSalesDisplay").textContent = `RM ${fmtRM(total)}`;
+    }
+
+    function resetStaffForm() {
+      document.getElementById("staffEditingRecordId").value = "";
+      document.getElementById("staffFormHeading").textContent = "Key In Daily Sales";
+      document.getElementById("staffSubmitBtn").textContent = "Submit Daily Report";
+      document.getElementById("staffCancelEditBtn").classList.add("hidden");
+
+      document.getElementById("staffDate").value = getLocalTodayISO();
+      document.getElementById("staffShift").value = "9:00AM - 9:30PM";
+      document.getElementById("staffKumoSales").value = "";
+      document.getElementById("staffPanelSales").value = "";
+      document.getElementById("staffKumoPatient").value = "";
+      document.getElementById("staffUnifiedSales").value = "";
+      document.getElementById("staffUnifiedPatient").value = "";
+      document.getElementById("staffCollectedAmount").value = "";
+      document.getElementById("staffRemarks").value = "";
+
+      const collectors = dbModule.getSettings().collectors || DEFAULT_SETTINGS.collectors;
+      document.getElementById("staffCollectedBy").value = collectors[0] || "DR AZIEHA";
+      renderStaffCollectorButtons();
+      updateStaffTotalDisplay();
+    }
+
+    function loadRecordIntoStaffForm(rec) {
+      document.getElementById("staffEditingRecordId").value = rec.id;
+      document.getElementById("staffFormHeading").textContent = "Edit Submitted Entry";
+      document.getElementById("staffSubmitBtn").textContent = "Update Daily Report";
+      document.getElementById("staffCancelEditBtn").classList.remove("hidden");
+
+      document.getElementById("staffDate").value = rec.date;
+      document.getElementById("staffShift").value = rec.shift;
+      document.getElementById("staffKumoSales").value = rec.kumoSales;
+      document.getElementById("staffPanelSales").value = rec.panelSales;
+      document.getElementById("staffKumoPatient").value = rec.kumoPatient;
+      document.getElementById("staffUnifiedSales").value = rec.unifiedSales;
+      document.getElementById("staffUnifiedPatient").value = rec.unifiedPatient;
+      document.getElementById("staffCollectedBy").value = rec.collectedBy;
+      document.getElementById("staffCollectedAmount").value = rec.collectedAmount;
+      document.getElementById("staffRemarks").value = rec.remarks || "";
+
+      renderStaffCollectorButtons();
+      updateStaffTotalDisplay();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderStaffInterface() {
+      document.getElementById("staffIdentityLabel").textContent = state.activeUser.name;
+      if (!document.getElementById("staffDate").value) {
+        document.getElementById("staffDate").value = getLocalTodayISO();
+      }
+      renderStaffCollectorButtons();
+      updateStaffTotalDisplay();
+
+      const todayISO = getLocalTodayISO();
+      const todaysEntries = dbModule.getReports().filter((r) => r.date === todayISO);
+      const listEl = document.getElementById("staffTodayList");
+
+      if (todaysEntries.length === 0) {
+        listEl.innerHTML = `<div class="empty-state" style="padding:18px 10px;">No report submitted for today (${parseDateParts(todayISO).ddmmyyyy}) yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = todaysEntries
+        .map((rec) => {
+          const textBlock = buildClinicReportText(rec);
+          const timeStamp = rec.updatedAt
+            ? new Date(rec.updatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+            : "";
+          return `
+            <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:12px; margin-bottom:10px;">
+              <div class="meta-row" style="margin-bottom:8px;">
+                <span class="tag tag-teal">Keyed by ${escHtml(rec.staffName)}${timeStamp ? ` at ${escHtml(timeStamp)}` : ""}</span>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-soft btn-sm" data-action="copy-report" data-id="${escHtml(rec.id)}">Copy WhatsApp Text</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="staff-edit" data-id="${escHtml(rec.id)}">Edit</button>
+                </div>
+              </div>
+              <pre class="report-pre">${escHtml(textBlock)}</pre>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    /* -------------------- ADMIN INTERFACE -------------------- */
+    function renderAdminInterface() {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.adminTab);
+      });
+
+      document.getElementById("adminTabDaily").classList.toggle("hidden", state.adminTab !== "daily");
+      document.getElementById("adminTabSheet").classList.toggle("hidden", state.adminTab !== "sheet");
+      document.getElementById("adminTabTeam").classList.toggle("hidden", state.adminTab !== "team");
+
+      if (state.adminTab === "daily") {
+        renderAdminDailyTab();
+      } else if (state.adminTab === "sheet") {
+        renderAdminSheetTab();
+      } else if (state.adminTab === "team") {
+        renderAdminTeamTab();
+      }
+    }
+
+    function renderAdminDailyTab() {
+      const selDate = state.adminSelectedDate;
+      document.getElementById("adminDatePicker").value = selDate;
+
+      const { dayName, ddmmyyyy } = parseDateParts(selDate);
+      document.getElementById("adminDailyHeading").textContent = `${dayName} ${ddmmyyyy}`;
+
+      const allReports = dbModule.getReports();
+      const dayReports = allReports.filter((r) => r.date === selDate);
+
+      document.getElementById("adminDailyCountBadge").textContent =
+        `${dayReports.length} ${dayReports.length === 1 ? "Entry" : "Entries"}`;
+
+      const jumpBtn = document.getElementById("adminJumpLatestBtn");
+      const sortedDates = Array.from(new Set(allReports.map((r) => r.date))).sort().reverse();
+      if (dayReports.length === 0 && sortedDates.length > 0 && sortedDates[0] !== selDate) {
+        const latestParts = parseDateParts(sortedDates[0]);
+        jumpBtn.textContent = `Jump to Latest Recorded Day (${latestParts.ddmmyyyy})`;
+        jumpBtn.dataset.latest = sortedDates[0];
+        jumpBtn.classList.remove("hidden");
+      } else {
+        jumpBtn.classList.add("hidden");
+      }
+
+      const sums = dayReports.reduce(
+        (acc, r) => {
+          acc.totalSales += Number(r.totalSales) || 0;
+          acc.kumoSales += Number(r.kumoSales) || 0;
+          acc.panelSales += Number(r.panelSales) || 0;
+          acc.unifiedSales += Number(r.unifiedSales) || 0;
+          acc.kumoPt += Number(r.kumoPatient) || 0;
+          acc.unifiedPt += Number(r.unifiedPatient) || 0;
+          acc.collected += Number(r.collectedAmount) || 0;
+          return acc;
+        },
+        { totalSales: 0, kumoSales: 0, panelSales: 0, unifiedSales: 0, kumoPt: 0, unifiedPt: 0, collected: 0 }
+      );
+
+      document.getElementById("adminDailyKpis").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Total Sales</div>
+          <div class="kpi-value" style="color:var(--primary);">RM ${fmtRM(sums.totalSales)}</div>
+          <div class="kpi-sub">Kumo + Unified/GPIS</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Kumo Sales</div>
+          <div class="kpi-value">RM ${fmtRM(sums.kumoSales)}</div>
+          <div class="kpi-sub">${sums.kumoPt} Kumo Patients</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Panel Sales</div>
+          <div class="kpi-value">RM ${fmtRM(sums.panelSales)}</div>
+          <div class="kpi-sub">Panel Billing</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Unified / GPIS</div>
+          <div class="kpi-value">RM ${fmtRM(sums.unifiedSales)}</div>
+          <div class="kpi-sub">${sums.unifiedPt} Unified Patients</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Doctor Collected</div>
+          <div class="kpi-value">RM ${fmtRM(sums.collected)}</div>
+          <div class="kpi-sub">${dayReports.map((r) => r.collectedBy).filter(Boolean).join(", ") || "No collection"}</div>
+        </div>
+      `;
+
+      const container = document.getElementById("adminDailyCardsContainer");
+      if (dayReports.length === 0) {
+        const jumpInlineHtml =
+          sortedDates.length > 0 && sortedDates[0] !== selDate
+            ? `<div style="margin-top:14px;">
+                 <button type="button" class="btn btn-primary btn-sm" data-action="jump-date" data-date="${escHtml(sortedDates[0])}">
+                   Jump to Latest Recorded Day (${escHtml(parseDateParts(sortedDates[0]).ddmmyyyy)})
+                 </button>
+               </div>`
+            : "";
+        container.innerHTML = `
+          <div class="card empty-state">
+            <p style="font-weight:600; font-size:1rem; color:var(--text-secondary); margin:0 0 6px;">
+              No sales record keyed in for ${dayName} ${ddmmyyyy}.
+            </p>
+            <p style="font-size:0.86rem; margin:0;">Use the date arrows above to view another day, or tap "+ Add Entry".</p>
+            ${jumpInlineHtml}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = dayReports
+        .map((rec) => {
+          const reportText = buildClinicReportText(rec);
+          const timeStamp = rec.updatedAt
+            ? new Date(rec.updatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+            : "";
+          return `
+            <div class="card">
+              <div class="meta-row" style="margin-bottom:8px;">
+                <div>
+                  <span class="tag tag-teal">Keyed in by ${escHtml(rec.staffName)}${timeStamp ? ` at ${escHtml(timeStamp)}` : ""}</span>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-soft btn-sm" data-action="copy-report" data-id="${escHtml(rec.id)}">Copy Report Text</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="admin-edit" data-id="${escHtml(rec.id)}">Edit</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-action="admin-delete" data-id="${escHtml(rec.id)}">Delete</button>
+                </div>
+              </div>
+              <pre class="report-pre">${escHtml(reportText)}</pre>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function getFilteredSheetReports() {
+      const monthVal = document.getElementById("sheetFilterMonth").value;
+      const colVal = document.getElementById("sheetFilterCollector").value;
+      const staffVal = document.getElementById("sheetFilterStaff").value;
+
+      return dbModule.getReports().filter((rec) => {
+        if (monthVal && !String(rec.date || "").startsWith(monthVal)) return false;
+        if (colVal && colVal !== "ALL" && rec.collectedBy !== colVal) return false;
+        if (staffVal && staffVal !== "ALL" && rec.staffName !== staffVal) return false;
+        return true;
+      });
+    }
+
+    function renderAdminSheetTab() {
+      const settings = dbModule.getSettings();
+      const conn = dbModule.getCloudConnection();
+      const allReports = dbModule.getReports();
+
+      const colSelect = document.getElementById("sheetFilterCollector");
+      const prevCol = colSelect.value || "ALL";
+      const colOptions = Array.from(new Set([...(settings.collectors || []), ...allReports.map((r) => r.collectedBy).filter(Boolean)]));
+      colSelect.innerHTML = `<option value="ALL">All Doctors</option>` +
+        colOptions.map((c) => `<option value="${escHtml(c)}">${escHtml(c)}</option>`).join("");
+      colSelect.value = colOptions.includes(prevCol) ? prevCol : "ALL";
+
+      const staffSelect = document.getElementById("sheetFilterStaff");
+      const prevStaff = staffSelect.value || "ALL";
+      const staffOptions = Array.from(
+        new Set([
+          ...(settings.accounts || []).filter((a) => a.role === "staff").map((a) => a.name),
+          ...allReports.map((r) => r.staffName).filter(Boolean)
+        ])
+      );
+      staffSelect.innerHTML = `<option value="ALL">All Staff</option>` +
+        staffOptions.map((s) => `<option value="${escHtml(s)}">${escHtml(s)}</option>`).join("");
+      staffSelect.value = staffOptions.includes(prevStaff) ? prevStaff : "ALL";
+
+      // Update Cloud Sync status card on Master Sheet tab
+      const modeBadge = document.getElementById("sheetSyncModeBadge");
+      const summaryEl = document.getElementById("sheetSyncStatusSummary");
+      const shareBtn = document.getElementById("adminCopyStaffSyncLinkBtn");
+      const pushBtn = document.getElementById("adminPushAllCloudBtn");
+
+      if (conn.mode === "gsheet" && conn.gsheetUrl) {
+        modeBadge.textContent = "Google Sheet 2-Way Active";
+        summaryEl.textContent = "Connected to your live Google Sheet backend. Every submission from staff phones updates your spreadsheet and syncs to your viewer.";
+        shareBtn.classList.remove("hidden");
+        pushBtn.classList.remove("hidden");
+      } else if (conn.mode === "firebase" && conn.firebaseConfig) {
+        modeBadge.textContent = `Firebase Live (${conn.firebaseAppId})`;
+        summaryEl.textContent = `Connected to external Firebase project "${conn.firebaseConfig.projectId}". Real-time sync is active across all connected devices.`;
+        shareBtn.classList.remove("hidden");
+        pushBtn.classList.add("hidden");
+      } else {
+        modeBadge.textContent = "Setup External Sync";
+        summaryEl.textContent = "Hosting on Netlify or external link? Connect the built-in Google Sheet script (free 2-way database + live spreadsheet) or custom Firebase config.";
+        shareBtn.classList.add("hidden");
+        pushBtn.classList.add("hidden");
+      }
+
+      const rows = getFilteredSheetReports();
+      const tbody = document.getElementById("masterSheetBody");
+      const tfoot = document.getElementById("masterSheetFoot");
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" class="empty-state">No records match the current filter.</td></tr>`;
+        tfoot.innerHTML = "";
+        return;
+      }
+
+      const totals = { kumo: 0, panel: 0, kumoPt: 0, unified: 0, unifiedPt: 0, total: 0, collected: 0 };
+
+      tbody.innerHTML = rows
+        .map((r) => {
+          const { dayName, ddmmyyyy } = parseDateParts(r.date);
+          totals.kumo += Number(r.kumoSales) || 0;
+          totals.panel += Number(r.panelSales) || 0;
+          totals.kumoPt += Number(r.kumoPatient) || 0;
+          totals.unified += Number(r.unifiedSales) || 0;
+          totals.unifiedPt += Number(r.unifiedPatient) || 0;
+          totals.total += Number(r.totalSales) || 0;
+          totals.collected += Number(r.collectedAmount) || 0;
+
+          return `
+            <tr>
+              <td>
+                <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:2px 8px;" data-action="open-day" data-date="${escHtml(r.date)}">
+                  ${escHtml(ddmmyyyy)}
+                </button>
+              </td>
+              <td>${escHtml(dayName)} <span style="color:var(--text-muted); font-size:0.76rem;">(${escHtml(r.shift)})</span></td>
+              <td class="num">${fmtRM(r.kumoSales)}</td>
+              <td class="num">${fmtRM(r.panelSales)}</td>
+              <td class="num">${Number(r.kumoPatient) || 0}</td>
+              <td class="num">${fmtRM(r.unifiedSales)}</td>
+              <td class="num">${Number(r.unifiedPatient) || 0}</td>
+              <td class="num" style="font-weight:800; color:var(--primary);">${fmtRM(r.totalSales)}</td>
+              <td><span class="tag tag-slate">${escHtml(r.collectedBy)}</span></td>
+              <td class="num" style="font-weight:700;">${fmtRM(r.collectedAmount)}</td>
+              <td>${escHtml(r.staffName)}</td>
+              <td>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="btn btn-secondary btn-sm" style="min-height:28px; padding:2px 8px;" data-action="admin-edit" data-id="${escHtml(r.id)}">Edit</button>
+                  <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:2px 8px;" data-action="copy-report" data-id="${escHtml(r.id)}">Copy</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="2">TOTAL (${rows.length} ${rows.length === 1 ? "Record" : "Records"})</td>
+          <td class="num">RM ${fmtRM(totals.kumo)}</td>
+          <td class="num">RM ${fmtRM(totals.panel)}</td>
+          <td class="num">${totals.kumoPt}</td>
+          <td class="num">RM ${fmtRM(totals.unified)}</td>
+          <td class="num">${totals.unifiedPt}</td>
+          <td class="num">RM ${fmtRM(totals.total)}</td>
+          <td>—</td>
+          <td class="num">RM ${fmtRM(totals.collected)}</td>
+          <td colspan="2"></td>
+        </tr>
+      `;
+    }
+
+    function renderAdminTeamTab() {
+      const settings = dbModule.getSettings();
+      const staffAccounts = (settings.accounts || []).filter((a) => a.role === "staff");
+      const adminAccount = (settings.accounts || []).find((a) => a.role === "admin");
+
+      const staffListEl = document.getElementById("teamStaffList");
+      staffListEl.innerHTML = staffAccounts
+        .map((acc) => {
+          return `
+            <div style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:800;">
+                  ${escHtml(acc.name)}
+                  ${acc.active === false ? `<span class="tag" style="background:var(--bg-danger-soft); color:var(--text-danger);">Disabled</span>` : `<span class="tag tag-teal">Active</span>`}
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">
+                  Login ID: <strong>${escHtml(acc.loginId)}</strong> &bull; PIN: <strong>${escHtml(acc.pin)}</strong>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-staff" data-id="${escHtml(acc.id)}">
+                  ${acc.active === false ? "Enable" : "Disable"}
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const colListEl = document.getElementById("teamCollectorsList");
+      colListEl.innerHTML = (settings.collectors || [])
+        .map((c) => {
+          return `
+            <span class="tag tag-slate" style="padding:6px 11px; font-size:0.82rem;">
+              ${escHtml(c)}
+              <button type="button" data-action="remove-collector" data-name="${escHtml(c)}" style="border:none; background:transparent; color:var(--text-danger); font-weight:800; cursor:pointer; margin-left:4px;">&times;</button>
+            </span>
+          `;
+        })
+        .join("");
+
+      if (adminAccount) {
+        document.getElementById("adminCurrentLoginLabel").textContent = adminAccount.loginId;
+        document.getElementById("adminProfileName").value = adminAccount.name;
+        document.getElementById("adminProfilePin").value = adminAccount.pin;
+      }
+    }
+
+    /* -------------------- ADMIN ADD/EDIT MODAL -------------------- */
+    function updateAdminModalTotal() {
+      const kumo = parseFloat(document.getElementById("adminModalKumoSales").value) || 0;
+      const unified = parseFloat(document.getElementById("adminModalUnifiedSales").value) || 0;
+      document.getElementById("adminModalTotalSales").value = fmtRM(kumo + unified);
+    }
+
+    function openAdminRecordModal(existingRecord = null) {
+      const collectors = dbModule.getSettings().collectors || DEFAULT_SETTINGS.collectors;
+      const selectEl = document.getElementById("adminModalCollectedBy");
+      selectEl.innerHTML = collectors.map((c) => `<option value="${escHtml(c)}">${escHtml(c)}</option>`).join("");
+
+      if (existingRecord) {
+        document.getElementById("adminModalTitle").textContent = "Edit Daily Sales Record";
+        document.getElementById("adminModalSub").textContent = `Originally keyed in by ${existingRecord.staffName}`;
+        document.getElementById("adminModalRecordId").value = existingRecord.id;
+        document.getElementById("adminModalDate").value = existingRecord.date;
+        document.getElementById("adminModalShift").value = existingRecord.shift;
+        document.getElementById("adminModalKumoSales").value = existingRecord.kumoSales;
+        document.getElementById("adminModalPanelSales").value = existingRecord.panelSales;
+        document.getElementById("adminModalKumoPatient").value = existingRecord.kumoPatient;
+        document.getElementById("adminModalUnifiedSales").value = existingRecord.unifiedSales;
+        document.getElementById("adminModalUnifiedPatient").value = existingRecord.unifiedPatient;
+        document.getElementById("adminModalTotalSales").value = existingRecord.totalSales;
+        if (!collectors.includes(existingRecord.collectedBy)) {
+          selectEl.innerHTML += `<option value="${escHtml(existingRecord.collectedBy)}">${escHtml(existingRecord.collectedBy)}</option>`;
+        }
+        selectEl.value = existingRecord.collectedBy;
+        document.getElementById("adminModalCollectedAmount").value = existingRecord.collectedAmount;
+        document.getElementById("adminModalRemarks").value = existingRecord.remarks || "";
+      } else {
+        document.getElementById("adminModalTitle").textContent = "Add Daily Sales Record";
+        document.getElementById("adminModalSub").textContent = `Recording as ${state.activeUser.name}`;
+        document.getElementById("adminModalRecordId").value = "";
+        document.getElementById("adminModalDate").value = state.adminSelectedDate || getLocalTodayISO();
+        document.getElementById("adminModalShift").value = "9:00AM - 9:30PM";
+        document.getElementById("adminModalKumoSales").value = "";
+        document.getElementById("adminModalPanelSales").value = "";
+        document.getElementById("adminModalKumoPatient").value = "";
+        document.getElementById("adminModalUnifiedSales").value = "";
+        document.getElementById("adminModalUnifiedPatient").value = "";
+        document.getElementById("adminModalTotalSales").value = "0";
+        selectEl.value = collectors[0] || "DR AZIEHA";
+        document.getElementById("adminModalCollectedAmount").value = "";
+        document.getElementById("adminModalRemarks").value = "";
+      }
+
+      document.getElementById("adminRecordModal").classList.remove("hidden");
+    }
+
+    function closeAdminRecordModal() {
+      document.getElementById("adminRecordModal").classList.add("hidden");
+    }
+
+    /* ========================================================================
+       5. EXPORT & SPREADSHEET HELPERS
+       ======================================================================== */
+    function buildSpreadsheetMatrix(rows) {
+      const headers = [
+        "Date",
+        "Day",
+        "Shift",
+        "Kumo Sales (RM)",
+        "Panel Sales (RM)",
+        "Kumo Patient",
+        "Unified/GPIS Sales (RM)",
+        "Unified/GPIS Patient",
+        "Total Sales (RM)",
+        "Collected By",
+        "Collected Amount (RM)",
+        "Keyed In By",
+        "Remarks",
+        "Updated At"
+      ];
+
+      const dataRows = rows.map((r) => {
+        const { dayName, ddmmyyyy } = parseDateParts(r.date);
+        return [
+          ddmmyyyy,
+          dayName,
+          r.shift || "",
+          fmtRM(r.kumoSales),
+          fmtRM(r.panelSales),
+          String(Number(r.kumoPatient) || 0),
+          fmtRM(r.unifiedSales),
+          String(Number(r.unifiedPatient) || 0),
+          fmtRM(r.totalSales),
+          r.collectedBy || "",
+          fmtRM(r.collectedAmount),
+          r.staffName || "",
+          r.remarks || "",
+          r.updatedAt || ""
+        ];
+      });
+
+      return [headers, ...dataRows];
+    }
+
+    function downloadCsvSheet() {
+      const rows = getFilteredSheetReports();
+      const matrix = buildSpreadsheetMatrix(rows);
+      const csvContent = matrix
+        .map((row) =>
+          row
+            .map((cell) => {
+              const str = String(cell ?? "");
+              return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+            })
+            .join(",")
+        )
+        .join("\r\n");
+
+      const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `clinic_sales_sheet_${getLocalTodayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV downloaded — ready for Excel or Google Sheets!");
+    }
+
+    function copyTsvForGoogleSheets() {
+      const rows = getFilteredSheetReports();
+      const matrix = buildSpreadsheetMatrix(rows);
+      const tsv = matrix.map((r) => r.map((c) => String(c ?? "").replace(/\t|\n/g, " ")).join("\t")).join("\n");
+      copyTextToClipboard(tsv, "Rows copied! Open Google Sheets and press Ctrl+V / Paste.");
+    }
+
+    /* ========================================================================
+       6. EVENT LISTENERS
+       ======================================================================== */
+    function bindEvents() {
+      // Cloud Sync & External Backend Setup Modal Triggers
+      document.getElementById("openCloudSyncTopBtn").addEventListener("click", openCloudSyncModal);
+      document.getElementById("loginCloudSetupBtn").addEventListener("click", openCloudSyncModal);
+      document.getElementById("openCloudSyncAdminBtn").addEventListener("click", openCloudSyncModal);
+      document.getElementById("cloudSyncCloseBtn").addEventListener("click", closeCloudSyncModal);
+
+      document.getElementById("manualSyncNowBtn").addEventListener("click", async () => {
+        showToast("Syncing with Google Sheet...");
+        try {
+          await dbModule.pullFromGoogleSheet(false);
+          showToast("Synced latest data from Google Sheet!");
+        } catch (_) {
+          showToast("Could not reach Google Sheet. Check URL or connection.");
+        }
+      });
+
+      document.querySelectorAll("[data-synctab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.cloudSyncTab = btn.dataset.synctab;
+          renderCloudSyncModal();
+        });
+      });
+
+      document.getElementById("copyAppsScriptBtn").addEventListener("click", () => {
+        copyTextToClipboard(
+          GOOGLE_APPS_SCRIPT_CODE,
+          "Apps Script copied! Paste into Extensions > Apps Script in Google Sheets."
+        );
+      });
+
+      document.getElementById("gsheetSyncForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const url = document.getElementById("gsheetWebAppUrlInput").value.trim();
+        if (!url.startsWith("https://script.google.com/")) {
+          showToast("Please paste a valid https://script.google.com/macros/s/.../exec URL.");
+          return;
+        }
+        const btn = document.getElementById("gsheetConnectBtn");
+        const prevLabel = btn.textContent;
+        btn.textContent = "Connecting...";
+        btn.disabled = true;
+        try {
+          await dbModule.configureGoogleSheetSync(url);
+          renderCloudSyncModal();
+          renderAppShell();
+          showToast("Connected to Google Sheet 2-Way Backend!");
+        } catch (err) {
+          renderCloudSyncModal();
+          showToast("Saved URL, but test pull failed — ensure Web App access is set to 'Anyone'.");
+        } finally {
+          btn.textContent = prevLabel;
+          btn.disabled = false;
+        }
+      });
+
+      async function handlePushAllRecordsToSheet() {
+        try {
+          showToast("Pushing all records to Google Sheet...");
+          await dbModule.pushAllToGoogleSheet();
+          showToast("All records pushed to Daily_Sales_Sheet!");
+        } catch (err) {
+          showToast(err.message || "Push failed — check Google Apps Script deployment.");
+        }
+      }
+
+      document.getElementById("gsheetPushAllBtn").addEventListener("click", handlePushAllRecordsToSheet);
+      document.getElementById("adminPushAllCloudBtn").addEventListener("click", handlePushAllRecordsToSheet);
+
+      document.getElementById("gsheetDisconnectBtn").addEventListener("click", async () => {
+        await dbModule.disconnectExternalCloud();
+        renderCloudSyncModal();
+        renderAppShell();
+        showToast("Disconnected Google Sheet sync (local data preserved).");
+      });
+
+      function handleCopyStaffLink() {
+        const link = buildStaffAutoConnectLink();
+        if (!link) {
+          showToast("Connect Google Sheet or Firebase first.");
+          return;
+        }
+        copyTextToClipboard(link, "Pre-connected Staff App Link copied! Share on WhatsApp.");
+      }
+
+      document.getElementById("copyGsheetStaffLinkBtn").addEventListener("click", handleCopyStaffLink);
+      document.getElementById("copyFirebaseStaffLinkBtn").addEventListener("click", handleCopyStaffLink);
+      document.getElementById("adminCopyStaffSyncLinkBtn").addEventListener("click", handleCopyStaffLink);
+
+      document.getElementById("customFirebaseForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const rawConfig = document.getElementById("customFirebaseConfigInput").value;
+        const customAppId = document.getElementById("customFirebaseAppIdInput").value;
+        try {
+          await dbModule.configureCustomFirebase(rawConfig, customAppId);
+          renderCloudSyncModal();
+          renderAppShell();
+          showToast("Connected to Custom Firebase Cloud DB!");
+        } catch (err) {
+          showToast(err.message || "Invalid Firebase config — ensure Anonymous Auth & Firestore are enabled.");
+        }
+      });
+
+      document.getElementById("clearCustomFirebaseBtn").addEventListener("click", async () => {
+        await dbModule.disconnectExternalCloud();
+        renderCloudSyncModal();
+        renderAppShell();
+        showToast("Disconnected custom Firebase (local data preserved).");
+      });
+
+      document.getElementById("togglePinBtn").addEventListener("click", (e) => {
+        const pinIn = document.getElementById("loginPinInput");
+        const isPw = pinIn.type === "password";
+        pinIn.type = isPw ? "text" : "password";
+        pinIn.inputMode = isPw ? "text" : "numeric";
+        e.currentTarget.textContent = isPw ? "Hide" : "Show";
+      });
+
+      document.querySelectorAll(".quick-login-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("loginIdInput").value = btn.dataset.id || "";
+          document.getElementById("loginPinInput").value = btn.dataset.pin || "";
+          document.getElementById("loginPinInput").focus();
+        });
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("loginErrorMsg");
+        errEl.classList.add("hidden");
+
+        const rawId = document.getElementById("loginIdInput").value.trim().toLowerCase();
+        const rawPin = document.getElementById("loginPinInput").value.trim();
+
+        const accounts = dbModule.getSettings().accounts || DEFAULT_SETTINGS.accounts;
+        const match = accounts.find(
+          (acc) => String(acc.loginId).toLowerCase() === rawId && String(acc.pin) === rawPin
+        );
+
+        if (!match) {
+          errEl.textContent = "Invalid Login ID or PIN. Please check and try again.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        if (match.active === false) {
+          errEl.textContent = "This account has been disabled by Admin.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        saveSession({
+          id: match.id,
+          name: match.name,
+          loginId: match.loginId,
+          role: match.role
+        });
+
+        document.getElementById("loginPinInput").value = "";
+        if (match.role === "staff") {
+          resetStaffForm();
+        }
+        renderAppShell();
+        showToast(`Signed in as ${match.name}`);
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        saveSession(null);
+        renderAppShell();
+      });
+
+      document.querySelectorAll(".shift-preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("staffShift").value = btn.dataset.shift;
+        });
+      });
+
+      document.getElementById("staffKumoSales").addEventListener("input", updateStaffTotalDisplay);
+      document.getElementById("staffUnifiedSales").addEventListener("input", updateStaffTotalDisplay);
+
+      document.getElementById("staffCollectorButtons").addEventListener("click", (e) => {
+        const btn = e.target.closest(".collector-btn");
+        if (!btn) return;
+        document.getElementById("staffCollectedBy").value = btn.dataset.collector;
+        renderStaffCollectorButtons();
+      });
+
+      document.getElementById("staffMatchUnifiedBtn").addEventListener("click", () => {
+        const uVal = document.getElementById("staffUnifiedSales").value;
+        document.getElementById("staffCollectedAmount").value = uVal || "0";
+      });
+
+      document.getElementById("staffFocusAmountBtn").addEventListener("click", () => {
+        const amtInput = document.getElementById("staffCollectedAmount");
+        amtInput.value = "";
+        amtInput.focus();
+      });
+
+      document.getElementById("staffCancelEditBtn").addEventListener("click", resetStaffForm);
+
+      document.getElementById("staffEntryForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!state.activeUser) return;
+
+        const editingId = document.getElementById("staffEditingRecordId").value;
+        const date = document.getElementById("staffDate").value;
+        const shift = document.getElementById("staffShift").value.trim() || "9:00AM - 9:30PM";
+        const kumoSales = parseFloat(document.getElementById("staffKumoSales").value) || 0;
+        const panelSales = parseFloat(document.getElementById("staffPanelSales").value) || 0;
+        const kumoPatient = parseInt(document.getElementById("staffKumoPatient").value, 10) || 0;
+        const unifiedSales = parseFloat(document.getElementById("staffUnifiedSales").value) || 0;
+        const unifiedPatient = parseInt(document.getElementById("staffUnifiedPatient").value, 10) || 0;
+        const totalSales = Number((kumoSales + unifiedSales).toFixed(2));
+        const collectedBy = document.getElementById("staffCollectedBy").value || "DR AZIEHA";
+        const collectedAmount = parseFloat(document.getElementById("staffCollectedAmount").value) || 0;
+        const remarks = document.getElementById("staffRemarks").value.trim();
+
+        const nowISO = new Date().toISOString();
+        const existing = editingId ? dbModule.getReports().find((r) => r.id === editingId) : null;
+
+        const record = {
+          id: editingId || `rep_${date}_${Date.now()}`,
+          date,
+          shift,
+          kumoSales,
+          panelSales,
+          kumoPatient,
+          unifiedSales,
+          unifiedPatient,
+          totalSales,
+          collectedBy,
+          collectedAmount,
+          remarks,
+          staffId: state.activeUser.loginId,
+          staffName: state.activeUser.name,
+          createdAt: existing ? existing.createdAt : nowISO,
+          updatedAt: nowISO
+        };
+
+        await dbModule.saveReport(record);
+        resetStaffForm();
+        renderStaffInterface();
+        showToast(editingId ? "Report updated!" : "Daily report submitted!");
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.adminTab = btn.dataset.tab;
+          renderAdminInterface();
+        });
+      });
+
+      document.getElementById("adminPrevDayBtn").addEventListener("click", () => {
+        state.adminSelectedDate = shiftISOByDays(state.adminSelectedDate, -1);
+        renderAdminDailyTab();
+      });
+
+      document.getElementById("adminNextDayBtn").addEventListener("click", () => {
+        state.adminSelectedDate = shiftISOByDays(state.adminSelectedDate, 1);
+        renderAdminDailyTab();
+      });
+
+      document.getElementById("adminTodayBtn").addEventListener("click", () => {
+        state.adminSelectedDate = getLocalTodayISO();
+        renderAdminDailyTab();
+      });
+
+      document.getElementById("adminDatePicker").addEventListener("change", (e) => {
+        if (e.target.value) {
+          state.adminSelectedDate = e.target.value;
+          renderAdminDailyTab();
+        }
+      });
+
+      document.getElementById("adminJumpLatestBtn").addEventListener("click", (e) => {
+        const latest = e.currentTarget.dataset.latest;
+        if (latest) {
+          state.adminSelectedDate = latest;
+          renderAdminDailyTab();
+        }
+      });
+
+      document.getElementById("adminNewEntryBtn").addEventListener("click", () => {
+        openAdminRecordModal(null);
+      });
+
+      document.getElementById("adminModalCloseBtn").addEventListener("click", closeAdminRecordModal);
+      document.getElementById("adminModalCancelBtn").addEventListener("click", closeAdminRecordModal);
+      document.getElementById("adminModalKumoSales").addEventListener("input", updateAdminModalTotal);
+      document.getElementById("adminModalUnifiedSales").addEventListener("input", updateAdminModalTotal);
+
+      document.getElementById("adminRecordForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const editingId = document.getElementById("adminModalRecordId").value;
+        const existing = editingId ? dbModule.getReports().find((r) => r.id === editingId) : null;
+
+        const date = document.getElementById("adminModalDate").value;
+        const shift = document.getElementById("adminModalShift").value.trim() || "9:00AM - 9:30PM";
+        const kumoSales = parseFloat(document.getElementById("adminModalKumoSales").value) || 0;
+        const panelSales = parseFloat(document.getElementById("adminModalPanelSales").value) || 0;
+        const kumoPatient = parseInt(document.getElementById("adminModalKumoPatient").value, 10) || 0;
+        const unifiedSales = parseFloat(document.getElementById("adminModalUnifiedSales").value) || 0;
+        const unifiedPatient = parseInt(document.getElementById("adminModalUnifiedPatient").value, 10) || 0;
+        const totalSales = Number((kumoSales + unifiedSales).toFixed(2));
+        const collectedBy = document.getElementById("adminModalCollectedBy").value;
+        const collectedAmount = parseFloat(document.getElementById("adminModalCollectedAmount").value) || 0;
+        const remarks = document.getElementById("adminModalRemarks").value.trim();
+
+        const nowISO = new Date().toISOString();
+        const record = {
+          id: editingId || `rep_${date}_${Date.now()}`,
+          date,
+          shift,
+          kumoSales,
+          panelSales,
+          kumoPatient,
+          unifiedSales,
+          unifiedPatient,
+          totalSales,
+          collectedBy,
+          collectedAmount,
+          remarks,
+          staffId: existing ? existing.staffId : state.activeUser.loginId,
+          staffName: existing ? existing.staffName : state.activeUser.name,
+          createdAt: existing ? existing.createdAt : nowISO,
+          updatedAt: nowISO
+        };
+
+        await dbModule.saveReport(record);
+        state.adminSelectedDate = date;
+        closeAdminRecordModal();
+        renderAdminInterface();
+        showToast("Sales record saved!");
+      });
+
+      ["sheetFilterMonth", "sheetFilterCollector", "sheetFilterStaff"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", renderAdminSheetTab);
+      });
+
+      document.getElementById("sheetClearFiltersBtn").addEventListener("click", () => {
+        document.getElementById("sheetFilterMonth").value = "";
+        document.getElementById("sheetFilterCollector").value = "ALL";
+        document.getElementById("sheetFilterStaff").value = "ALL";
+        renderAdminSheetTab();
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", downloadCsvSheet);
+      document.getElementById("copySheetTsvBtn").addEventListener("click", copyTsvForGoogleSheets);
+
+      document.getElementById("downloadJsonBackupBtn").addEventListener("click", () => {
+        const jsonStr = dbModule.exportData();
+        const blob = new Blob([jsonStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `clinic_sales_backup_${getLocalTodayISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Full JSON backup downloaded!");
+      });
+
+      document.getElementById("restoreJsonInput").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          await dbModule.importData(text);
+          renderAdminInterface();
+          showToast("Backup restored cleanly!");
+        } catch (err) {
+          showToast("Restore failed: invalid backup JSON file.");
+        }
+        e.target.value = "";
+      });
+
+      document.getElementById("addStaffForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("newStaffName").value.trim();
+        const loginId = document.getElementById("newStaffLoginId").value.trim().toLowerCase();
+        const pin = document.getElementById("newStaffPin").value.trim();
+        if (!name || !loginId || !pin) return;
+
+        const cur = dbModule.getSettings();
+        const exists = (cur.accounts || []).some((a) => String(a.loginId).toLowerCase() === loginId);
+        if (exists) {
+          showToast(`Login ID "${loginId}" already exists.`);
+          return;
+        }
+
+        const updatedAccounts = [
+          ...(cur.accounts || []),
+          { id: `acc_${loginId}_${Date.now()}`, name, loginId, pin, role: "staff", active: true }
+        ];
+
+        await dbModule.saveSettings({ ...cur, accounts: updatedAccounts });
+        document.getElementById("newStaffName").value = "";
+        document.getElementById("newStaffLoginId").value = "";
+        document.getElementById("newStaffPin").value = "";
+        showToast(`Added staff account for ${name}!`);
+      });
+
+      document.getElementById("addCollectorForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const raw = document.getElementById("newCollectorName").value.trim().toUpperCase();
+        if (!raw) return;
+        const cur = dbModule.getSettings();
+        if (!(cur.collectors || []).includes(raw)) {
+          await dbModule.saveSettings({ ...cur, collectors: [...(cur.collectors || []), raw] });
+        }
+        document.getElementById("newCollectorName").value = "";
+        showToast(`Added ${raw} to collector list!`);
+      });
+
+      document.getElementById("adminSecurityForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const newName = document.getElementById("adminProfileName").value.trim();
+        const newPin = document.getElementById("adminProfilePin").value.trim();
+        if (!newName || !newPin) return;
+
+        const cur = dbModule.getSettings();
+        const updatedAccounts = (cur.accounts || []).map((acc) =>
+          acc.role === "admin" ? { ...acc, name: newName, pin: newPin } : acc
+        );
+        await dbModule.saveSettings({ ...cur, accounts: updatedAccounts });
+        if (state.activeUser && state.activeUser.role === "admin") {
+          saveSession({ ...state.activeUser, name: newName });
+          renderAppShell();
+        }
+        showToast("Admin credentials updated!");
+      });
+
+      document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirmModal);
+      document.getElementById("confirmProceedBtn").addEventListener("click", async () => {
+        const fn = state.confirmActionCallback;
+        closeConfirmModal();
+        if (typeof fn === "function") await fn();
+      });
+
+      document.body.addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === "copy-report") {
+          const rec = dbModule.getReports().find((r) => r.id === id);
+          if (rec) copyTextToClipboard(buildClinicReportText(rec), "Clinic report copied for WhatsApp!");
+        } else if (action === "jump-date") {
+          const targetDate = btn.dataset.date;
+          if (targetDate) {
+            state.adminSelectedDate = targetDate;
+            renderAdminDailyTab();
+          }
+        } else if (action === "open-day") {
+          const targetDate = btn.dataset.date;
+          if (targetDate) {
+            state.adminSelectedDate = targetDate;
+            state.adminTab = "daily";
+            renderAdminInterface();
+          }
+        } else if (action === "staff-edit") {
+          const rec = dbModule.getReports().find((r) => r.id === id);
+          if (rec) loadRecordIntoStaffForm(rec);
+        } else if (action === "admin-edit") {
+          const rec = dbModule.getReports().find((r) => r.id === id);
+          if (rec) openAdminRecordModal(rec);
+        } else if (action === "admin-delete") {
+          const rec = dbModule.getReports().find((r) => r.id === id);
+          if (!rec) return;
+          const { ddmmyyyy } = parseDateParts(rec.date);
+          openConfirmModal(
+            "Delete Sales Record?",
+            `Remove the ${ddmmyyyy} entry (Total Sales RM ${fmtRM(rec.totalSales)}) keyed in by ${rec.staffName}?`,
+            async () => {
+              await dbModule.removeReport(rec.id);
+              showToast("Record deleted.");
+            }
+          );
+        } else if (action === "toggle-staff") {
+          const cur = dbModule.getSettings();
+          const updatedAccounts = (cur.accounts || []).map((acc) =>
+            acc.id === id ? { ...acc, active: acc.active === false } : acc
+          );
+          await dbModule.saveSettings({ ...cur, accounts: updatedAccounts });
+          showToast("Staff status updated.");
+        } else if (action === "remove-collector") {
+          const colName = btn.dataset.name;
+          const cur = dbModule.getSettings();
+          if ((cur.collectors || []).length <= 1) {
+            showToast("At least one collector doctor must remain.");
+            return;
+          }
+          const updated = (cur.collectors || []).filter((c) => c !== colName);
+          await dbModule.saveSettings({ ...cur, collectors: updated });
+          showToast(`Removed ${colName}.`);
+        }
+      });
+    }
+
+    /* ========================================================================
+       7. BOOTSTRAP
+       ======================================================================== */
+    loadSavedSession();
+    bindEvents();
+    dbModule.init(() => {
+      renderAppShell();
+    });
+  </script>
+
+  <script>
+    /* ========================================================================
+       8. PWA ICON, MANIFEST & INSTALL PROMPT CONTROLLER
+       ======================================================================== */
+    (() => {
+      let deferredInstallPrompt = null;
+
+      function generateClinicIconDataUrl(size) {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return "";
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+
+        const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="-12 -14 144 138">
+          <rect x="-12" y="-14" width="144" height="138" rx="28" fill="#ffffff"/>
+          <path d="M 18 52 L 57 52 L 61 44 L 64 57 L 70 33 L 75 62 L 80 49 L 106 49" fill="none" stroke="#e31e24" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="10"/>
+          <path d="M 60 37 C 56 22, 43 13, 29 14 C 14 15, 5 29, 7 46 C 9 64, 38 74, 56 89 C 41 72, 16 62, 15 45 C 14 31, 23 22, 35 22 C 46 22, 55 28, 60 37 Z" fill="#117a72"/>
+          <path d="M 58 27 C 66 15, 81 11, 95 15 C 111 20, 117 38, 113 56 C 108 76, 72 84, 53 100 C 67 82, 98 73, 103 54 C 107 38, 100 24, 86 21 C 74 19, 64 22, 58 27 Z" fill="#e31e24"/>
+        </svg>`;
+
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/png"));
+          };
+          img.onerror = () => resolve("");
+          img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
+        });
+      }
+
+      async function setupPwaAssets() {
+        const icon192 = await generateClinicIconDataUrl(192);
+        const icon512 = await generateClinicIconDataUrl(512);
+        if (!icon192) return;
+
+        const fav = document.getElementById("pwaFavicon");
+        const apple = document.getElementById("pwaAppleIcon");
+        if (fav) fav.href = icon192;
+        if (apple) apple.href = icon192;
+
+        const startUrl = window.location.href.split("#")[0];
+        const manifest = {
+          name: "Klinik Prime Medic — Daily Sales & Collection",
+          short_name: "Prime Medic",
+          description: "Daily Shift Sales & Doctor Collection Portal for Klinik Prime Medic",
+          start_url: startUrl,
+          display: "standalone",
+          orientation: "portrait",
+          background_color: "#f1f5f9",
+          theme_color: "#0f766e",
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: icon512 || icon192, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const box = document.getElementById("nativeInstallPromptBox");
+        if (box) box.classList.remove("hidden");
+      });
+
+      const installBtn = document.getElementById("installAppBtn");
+      const modal = document.getElementById("installAppModal");
+      const closeBtn = document.getElementById("installModalCloseBtn");
+      const nativeBtn = document.getElementById("triggerNativeInstallBtn");
+
+      if (installBtn && modal) {
+        installBtn.addEventListener("click", async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            document.getElementById("nativeInstallPromptBox")?.classList.add("hidden");
+            return;
+          }
+          modal.classList.remove("hidden");
+        });
+      }
+
+      if (nativeBtn) {
+        nativeBtn.addEventListener("click", async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          document.getElementById("nativeInstallPromptBox")?.classList.add("hidden");
+          modal.classList.add("hidden");
+        });
+      }
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+      }
+
+      setupPwaAssets();
+    })();
+  </script>
+</body>
+</html>
