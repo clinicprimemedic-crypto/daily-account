@@ -166,15 +166,7 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border-strong);
       color: var(--text-secondary);
-      cursor: pointer;
       font-family: inherit;
-      transition: all 0.15s ease;
-    }
-
-    .sync-pill:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: #f0fdfa;
     }
 
     .sync-dot {
@@ -200,45 +192,6 @@
       max-height: 210px;
       overflow: auto;
       white-space: pre;
-    }
-
-    .subtabs {
-      display: flex;
-      gap: 6px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: var(--radius-sm);
-      margin-bottom: 14px;
-    }
-
-    .subtab-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.81rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .subtab-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .sync-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-    }
-
-    .sync-dot.offline {
-      background: #f59e0b;
     }
 
     /* Layout Containers */
@@ -535,21 +488,6 @@
       letter-spacing: -0.02em;
     }
 
-    /* Report Formatted Pre Block */
-    .report-pre {
-      margin: 0;
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background: #0f172a;
-      color: #f8fafc;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.85rem;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      word-break: break-word;
-      overflow-x: auto;
-    }
-
     /* Tags */
     .tag {
       display: inline-flex;
@@ -780,14 +718,13 @@
       </div>
 
       <div class="topbar-right">
-        <button type="button" id="openCloudSyncTopBtn" class="sync-pill" title="Configure Cloud Sync or Google Sheet Backend">
+        <div class="sync-pill" title="Database Status">
           <span id="syncDot" class="sync-dot"></span>
-          <span id="syncLabel">Local Ready</span>
+          <span id="syncLabel">Local</span>
+        </div>
+        <button type="button" id="manualSyncNowBtn" class="btn btn-secondary btn-sm hidden" title="Refresh latest data from Google Sheet">
+          &#8635; Sync
         </button>
-        <button type="button" id="manualSyncNowBtn" class="btn btn-secondary btn-sm hidden" title="Pull latest records from Cloud">
-          Sync Now
-        </button>
-        <button type="button" id="installAppBtn" class="btn btn-soft btn-sm">Install App</button>
         <span id="activeUserBadge" class="tag tag-teal hidden"></span>
         <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm hidden">Sign Out</button>
       </div>
@@ -826,8 +763,8 @@
 
       <div class="card-header">
         <div>
-          <h3 class="card-title">Staff &amp; Doctor Sign In</h3>
-          <p class="card-subtitle">Sign in with your ID &amp; PIN so submissions record your name automatically.</p>
+          <h3 class="card-title">Sign In</h3>
+          <p class="card-subtitle">Enter your Login ID &amp; PIN to continue.</p>
         </div>
       </div>
 
@@ -839,7 +776,7 @@
             class="input"
             type="text"
             autocomplete="username"
-            placeholder="e.g. amirah, dayana, qistina, navin"
+            placeholder="Enter your Login ID"
             required
           />
         </div>
@@ -874,140 +811,110 @@
 
         <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">Sign In</button>
       </form>
-
-      <details style="margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; font-size: 0.82rem; color: var(--text-muted);">
-        <summary style="cursor: pointer; font-weight: 600; color: var(--text-secondary); user-select: none;">
-          Account Reference / Quick-Fill
-        </summary>
-        <div style="margin-top: 10px; display: grid; gap: 6px;">
-          <button type="button" class="btn btn-soft btn-sm quick-login-btn" data-id="navin" data-pin="8888" style="justify-content: space-between;">
-            <span><strong>Dr. Navin</strong> (Admin Viewer)</span><span>ID: navin</span>
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm quick-login-btn" data-id="ahmad" data-pin="2001" style="justify-content: space-between;">
-            <span><strong>Dr. Ahmad</strong> (Collector Read-Only)</span><span>ID: ahmad</span>
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm quick-login-btn" data-id="azieha" data-pin="2002" style="justify-content: space-between;">
-            <span><strong>Dr. Azieha</strong> (Collector Read-Only)</span><span>ID: azieha</span>
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm quick-login-btn" data-id="amirah" data-pin="1001" style="justify-content: space-between;">
-            <span><strong>Amirah</strong> (Staff)</span><span>ID: amirah</span>
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm quick-login-btn" data-id="dayana" data-pin="1002" style="justify-content: space-between;">
-            <span><strong>Dayana</strong> (Staff)</span><span>ID: dayana</span>
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm quick-login-btn" data-id="qistina" data-pin="1003" style="justify-content: space-between;">
-            <span><strong>Qistina</strong> (Staff)</span><span>ID: qistina</span>
-          </button>
-        </div>
-      </details>
-
-      <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted);">
-        <span>Hosted externally for multiple phones?</span>
-        <button type="button" id="loginCloudSetupBtn" class="btn btn-soft btn-sm" style="min-height: 30px; padding: 4px 10px; font-size: 0.78rem;">
-          Cloud Sync Setup
-        </button>
-      </div>
     </div>
   </section>
 
   <!-- ========================================================================
-       INTERFACE 1: STAFF MOBILE ENTRY VIEW (role === 'staff')
+       INTERFACE 1: STAFF MOBILE VIEW (role === 'staff')
        ======================================================================== -->
   <main id="staffView" class="container-narrow hidden">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2 id="staffFormHeading" class="card-title">Key In Daily Sales</h2>
-          <p class="card-subtitle">
-            Klinik Prime Medic &bull; Recording as <strong id="staffIdentityLabel" style="color:var(--primary);"></strong>
-          </p>
-        </div>
-        <button type="button" id="staffCancelEditBtn" class="btn btn-secondary btn-sm hidden">Cancel Edit</button>
-      </div>
+    <nav class="tabs-bar" aria-label="Staff sections">
+      <button type="button" class="tab-btn active" data-stafftab="entry">Key In Sales</button>
+      <button type="button" class="tab-btn" data-stafftab="history">Daily View</button>
+    </nav>
 
-      <form id="staffEntryForm" class="form-grid">
-        <input type="hidden" id="staffEditingRecordId" value="" />
-
-        <div class="grid-2">
-          <div class="field">
-            <label for="staffDate">Date</label>
-            <input id="staffDate" type="date" class="input" required />
-          </div>
-
-          <div class="field">
-            <label for="staffShift">Operating Hours / Shift</label>
-            <input id="staffShift" type="text" class="input" value="9:00AM - 9:30PM" placeholder="9:00AM - 9:30PM" required />
-          </div>
-        </div>
-
-        <div class="chip-row">
-          <button type="button" class="chip shift-preset-btn" data-shift="9:00AM - 9:30PM">9:00AM - 9:30PM</button>
-          <button type="button" class="chip shift-preset-btn" data-shift="9:00AM - 5:00PM">9:00AM - 5:00PM</button>
-          <button type="button" class="chip shift-preset-btn" data-shift="5:00PM - 9:30PM">5:00PM - 9:30PM</button>
-        </div>
-
-        <hr style="border:none; border-top:1px solid var(--border); margin:2px 0;" />
-
-        <div class="grid-2">
-          <div class="field">
-            <label for="staffKumoSales">Kumo Sales (RM)</label>
-            <div class="currency-wrap">
-              <span class="currency-prefix">RM</span>
-              <input id="staffKumoSales" type="number" inputmode="decimal" step="0.01" min="0" class="input" placeholder="0" required />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="staffPanelSales">Panel Sales (RM)</label>
-            <div class="currency-wrap">
-              <span class="currency-prefix">RM</span>
-              <input id="staffPanelSales" type="number" inputmode="decimal" step="0.01" min="0" class="input" placeholder="0" required />
-            </div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="staffKumoPatient">Kumo Patient Count</label>
-          <input id="staffKumoPatient" type="number" inputmode="numeric" step="1" min="0" class="input" placeholder="0" required />
-        </div>
-
-        <div class="grid-2">
-          <div class="field">
-            <label for="staffUnifiedSales">Unified / GPIS Sales (RM)</label>
-            <div class="currency-wrap">
-              <span class="currency-prefix">RM</span>
-              <input id="staffUnifiedSales" type="number" inputmode="decimal" step="0.01" min="0" class="input" placeholder="0" required />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="staffUnifiedPatient">Unified / GPIS Patient Count</label>
-            <input id="staffUnifiedPatient" type="number" inputmode="numeric" step="1" min="0" class="input" placeholder="0" required />
-          </div>
-        </div>
-
-        <!-- Auto-Calculated Total Sales Banner -->
-        <div class="total-banner">
+    <!-- STAFF TAB 1: KEY IN SALES -->
+    <section id="staffPaneEntry">
+      <div class="card">
+        <div class="card-header">
           <div>
-            <div class="total-banner-label">TOTAL SALES (AUTO)</div>
-            <div class="total-banner-formula">Kumo Sales + Unified/GPIS Sales</div>
+            <h2 class="card-title">Key In Daily Sales</h2>
+            <p class="card-subtitle">
+              Klinik Prime Medic &bull; Recording as <strong id="staffIdentityLabel" style="color:var(--primary);"></strong>
+            </p>
           </div>
-          <div id="staffTotalSalesDisplay" class="total-banner-value">RM 0</div>
         </div>
 
-        <hr style="border:none; border-top:1px solid var(--border); margin:2px 0;" />
+        <form id="staffEntryForm" class="form-grid">
+          <div class="grid-2">
+            <div class="field">
+              <label for="staffDate">Date</label>
+              <input id="staffDate" type="date" class="input" required />
+            </div>
 
-        <!-- Collected By Doctor Selector -->
-        <div class="field">
-          <label>Collected By (Doctor)</label>
-          <div id="staffCollectorButtons" class="collector-grid"></div>
-          <input type="hidden" id="staffCollectedBy" required />
-        </div>
+            <div class="field">
+              <label for="staffShift">Operating Hours / Shift</label>
+              <input id="staffShift" type="text" class="input" value="9:00AM - 9:30PM" placeholder="9:00AM - 9:30PM" required />
+            </div>
+          </div>
 
-        <div class="field">
-          <div class="label-row">
-            <label for="staffCollectedAmount">Collected Amount (RM)</label>
-            <div style="display:flex; gap:6px;">
+          <div class="chip-row">
+            <button type="button" class="chip shift-preset-btn" data-shift="9:00AM - 9:30PM">9:00AM - 9:30PM</button>
+            <button type="button" class="chip shift-preset-btn" data-shift="9:00AM - 5:00PM">9:00AM - 5:00PM</button>
+            <button type="button" class="chip shift-preset-btn" data-shift="5:00PM - 9:30PM">5:00PM - 9:30PM</button>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:2px 0;" />
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="staffKumoSales">Kumo Sales (RM)</label>
+              <div class="currency-wrap">
+                <span class="currency-prefix">RM</span>
+                <input id="staffKumoSales" type="number" inputmode="decimal" step="0.01" min="0" class="input" placeholder="0" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="staffPanelSales">Panel Sales (RM)</label>
+              <div class="currency-wrap">
+                <span class="currency-prefix">RM</span>
+                <input id="staffPanelSales" type="number" inputmode="decimal" step="0.01" min="0" class="input" placeholder="0" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="staffKumoPatient">Kumo Patient Count</label>
+            <input id="staffKumoPatient" type="number" inputmode="numeric" step="1" min="0" class="input" placeholder="0" required />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="staffUnifiedSales">Unified / GPIS Sales (RM)</label>
+              <div class="currency-wrap">
+                <span class="currency-prefix">RM</span>
+                <input id="staffUnifiedSales" type="number" inputmode="decimal" step="0.01" min="0" class="input" placeholder="0" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="staffUnifiedPatient">Unified / GPIS Patient Count</label>
+              <input id="staffUnifiedPatient" type="number" inputmode="numeric" step="1" min="0" class="input" placeholder="0" required />
+            </div>
+          </div>
+
+          <!-- Auto-Calculated Total Sales Banner -->
+          <div class="total-banner">
+            <div>
+              <div class="total-banner-label">TOTAL SALES (AUTO)</div>
+              <div class="total-banner-formula">Kumo Sales + Unified/GPIS Sales</div>
+            </div>
+            <div id="staffTotalSalesDisplay" class="total-banner-value">RM 0</div>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:2px 0;" />
+
+          <!-- Collected By Doctor Selector -->
+          <div class="field">
+            <label>Collected By (Doctor)</label>
+            <div id="staffCollectorButtons" class="collector-grid"></div>
+            <input type="hidden" id="staffCollectedBy" required />
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="staffCollectedAmount">Collected Amount (RM)</label>
               <button
                 type="button"
                 id="staffMatchUnifiedBtn"
@@ -1016,53 +923,57 @@
               >
                 Match Unified/GPIS
               </button>
-              <button
-                type="button"
-                id="staffFocusAmountBtn"
-                class="btn btn-secondary btn-sm"
-                style="min-height:30px; padding:3px 9px; font-size:0.78rem;"
-              >
-                Enter Amount
-              </button>
+            </div>
+            <div class="currency-wrap">
+              <span class="currency-prefix">RM</span>
+              <input id="staffCollectedAmount" type="number" inputmode="decimal" step="0.01" min="0" class="input" placeholder="0" required />
             </div>
           </div>
-          <div class="currency-wrap">
-            <span class="currency-prefix">RM</span>
-            <input id="staffCollectedAmount" type="number" inputmode="decimal" step="0.01" min="0" class="input" placeholder="0" required />
+
+          <div class="field">
+            <label for="staffRemarks">Remarks (Optional)</label>
+            <input id="staffRemarks" type="text" class="input" placeholder="Optional note (e.g. petty cash, QR split)" />
           </div>
-        </div>
 
-        <div class="field">
-          <label for="staffRemarks">Remarks (Optional)</label>
-          <input id="staffRemarks" type="text" class="input" placeholder="Optional note (e.g. petty cash, QR split)" />
-        </div>
+          <button type="submit" id="staffSubmitBtn" class="btn btn-primary btn-block">
+            Submit Daily Report
+          </button>
+        </form>
+      </div>
+    </section>
 
-        <button type="submit" id="staffSubmitBtn" class="btn btn-primary btn-block">
-          Submit Daily Report
-        </button>
-      </form>
-    </div>
-
-    <!-- Staff Today's Submission Confirmation Card -->
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h3 class="card-title">Today's Submitted Entry</h3>
-          <p class="card-subtitle">Verify figures or copy formatted text for WhatsApp backup.</p>
+    <!-- STAFF TAB 2: DAILY VIEW (READ-ONLY PREVIOUS DAYS & TODAY) -->
+    <section id="staffPaneHistory" class="hidden">
+      <div class="card" style="padding: 14px 16px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="staffPrevDayBtn" class="btn btn-secondary btn-sm">&larr; Prev</button>
+            <input id="staffHistoryDatePicker" type="date" class="input" style="width:auto; min-height:38px; padding:6px 10px; font-weight:700;" />
+            <button type="button" id="staffNextDayBtn" class="btn btn-secondary btn-sm">Next &rarr;</button>
+            <button type="button" id="staffTodayBtn" class="btn btn-soft btn-sm">Today</button>
+          </div>
+          <button type="button" id="staffJumpLatestBtn" class="btn btn-secondary btn-sm hidden"></button>
         </div>
       </div>
-      <div id="staffTodayList"></div>
-    </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <h2 id="staffHistoryHeading" style="margin:0; font-size:1.12rem; font-weight:800; color:var(--text-main);"></h2>
+        <span id="staffHistoryShiftBadge" class="tag tag-teal"></span>
+      </div>
+
+      <div id="staffHistoryKpis" class="kpi-grid"></div>
+      <div id="staffHistoryRemarks"></div>
+    </section>
   </main>
 
   <!-- ========================================================================
-       INTERFACE 2: DOCTOR / ADMIN VIEWER (role === 'admin')
+       INTERFACE 2: DOCTOR / ADMIN & COLLECTOR VIEWER (role === 'admin' | 'viewer')
        ======================================================================== -->
   <main id="adminView" class="container hidden">
     <!-- Admin Navigation Tabs -->
     <nav class="tabs-bar" aria-label="Admin sections">
       <button type="button" class="tab-btn active" data-tab="daily">Daily View</button>
-      <button type="button" class="tab-btn" data-tab="sheet">Master Sheet &amp; Backup</button>
+      <button type="button" class="tab-btn" data-tab="sheet">Master View</button>
       <button type="button" class="tab-btn" data-tab="team">Team &amp; Settings</button>
     </nav>
 
@@ -1076,41 +987,30 @@
             <button type="button" id="adminNextDayBtn" class="btn btn-secondary btn-sm">Next &rarr;</button>
             <button type="button" id="adminTodayBtn" class="btn btn-soft btn-sm">Today</button>
           </div>
-
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="adminJumpLatestBtn" class="btn btn-secondary btn-sm hidden"></button>
-            <button type="button" id="adminNewEntryBtn" class="btn btn-primary btn-sm">+ Add Entry</button>
-          </div>
+          <button type="button" id="adminJumpLatestBtn" class="btn btn-secondary btn-sm hidden"></button>
         </div>
       </div>
 
       <!-- Selected Day Title Banner -->
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
         <h2 id="adminDailyHeading" style="margin:0; font-size:1.2rem; font-weight:800; color:var(--text-main);"></h2>
-        <span id="adminDailyCountBadge" class="tag tag-teal">0 Entries</span>
-      </div>
-
-      <div id="collectorReadonlyBanner" class="card hidden" style="padding:12px 14px; background:#f0fdfa; border-color:#99f6e4; color:var(--primary); font-size:0.84rem; font-weight:600;">
-        Read-Only Collector View: You can inspect daily reports and the master sheet. Editing, deleting, and team settings are restricted to Admin.
+        <span id="adminDailyCountBadge" class="tag tag-teal"></span>
       </div>
 
       <!-- Selected Day KPI Cards -->
       <div id="adminDailyKpis" class="kpi-grid"></div>
-
-      <!-- Selected Day Formatted Report Cards -->
-      <div id="adminDailyCardsContainer"></div>
+      <div id="adminDailyRemarks"></div>
     </section>
 
-    <!-- TAB 2: MASTER SHEET & BACKUP -->
+    <!-- TAB 2: MASTER VIEW -->
     <section id="adminTabSheet" class="hidden">
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Klinik Prime Medic &mdash; Master Sales &amp; Collection Sheet</h2>
-            <p class="card-subtitle">View all recorded days in spreadsheet layout, filter by month/doctor/staff, or export to Excel &amp; Google Sheets.</p>
+            <h2 class="card-title">Master Sales &amp; Collection Sheet</h2>
+            <p class="card-subtitle">Filter recorded days by month, doctor, or staff, or export to Excel / CSV.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="copySheetTsvBtn" class="btn btn-soft btn-sm">Copy Rows for Google Sheets</button>
             <button type="button" id="exportCsvBtn" class="btn btn-primary btn-sm">Download Excel / CSV</button>
           </div>
         </div>
@@ -1155,7 +1055,7 @@
                 <th>Collected By</th>
                 <th class="num">Collected (RM)</th>
                 <th>Keyed By</th>
-                <th>Actions</th>
+                <th id="masterActionsHeader">Actions</th>
               </tr>
             </thead>
             <tbody id="masterSheetBody"></tbody>
@@ -1163,64 +1063,36 @@
           </table>
         </div>
       </div>
-
-      <!-- Full Database JSON Backup & Cloud Sync / Google Sheet Backend -->
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Full Database Backup File</h3>
-              <p class="card-subtitle">Save or restore a complete offline backup snapshot (all records &amp; accounts).</p>
-            </div>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" id="downloadJsonBackupBtn" class="btn btn-secondary btn-sm">Download Backup (.json)</button>
-            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-              Restore Backup (.json)
-              <input id="restoreJsonInput" type="file" accept="application/json,.json" class="hidden" />
-            </label>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Cloud Sync &amp; Google Sheet Backend</h3>
-              <p class="card-subtitle">Sync staff phones with your phone and maintain an automatic live Google Sheet on any external host (Netlify, GitHub Pages, etc.).</p>
-            </div>
-            <span id="sheetSyncModeBadge" class="tag tag-teal">Local Mode</span>
-          </div>
-          <p id="sheetSyncStatusSummary" style="margin: 0 0 12px; font-size: 0.83rem; color: var(--text-secondary);">
-            Connect a free Google Sheet Web App script (2-way sync + live spreadsheet) or custom Firebase project so all phones share one live database.
-          </p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="openCloudSyncAdminBtn" class="btn btn-primary btn-sm">Open Cloud Sync &amp; Script Setup</button>
-            <button type="button" id="adminCopyStaffSyncLinkBtn" class="btn btn-soft btn-sm hidden">Copy Pre-Connected Staff Link</button>
-            <button type="button" id="adminPushAllCloudBtn" class="btn btn-secondary btn-sm hidden">Push All Records to Sheet</button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- TAB 3: TEAM & SETTINGS -->
     <section id="adminTabTeam" class="hidden">
       <div class="grid-2">
-        <!-- Staff Accounts Management -->
+        <!-- Staff & Collector Accounts Management -->
         <div class="card">
           <div class="card-header">
             <div>
-              <h3 class="card-title">Staff Login Accounts</h3>
-              <p class="card-subtitle">Manage staff IDs &amp; PINs used on mobile entry devices.</p>
+              <h3 class="card-title">Team Login Accounts</h3>
+              <p class="card-subtitle">Manage staff &amp; collector login IDs and PINs.</p>
             </div>
           </div>
 
           <div id="teamStaffList" style="display:grid; gap:8px; margin-bottom:16px;"></div>
 
           <form id="addStaffForm" class="form-grid" style="border-top:1px solid var(--border); padding-top:14px;">
-            <div style="font-size:0.84rem; font-weight:800; color:var(--text-secondary);">Add New Staff Account</div>
-            <div class="field">
-              <label for="newStaffName">Staff Display Name</label>
-              <input id="newStaffName" type="text" class="input" placeholder="e.g. Siti" required />
+            <div style="font-size:0.84rem; font-weight:800; color:var(--text-secondary);">Add New Team Account</div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="newStaffName">Display Name</label>
+                <input id="newStaffName" type="text" class="input" placeholder="e.g. Siti / Dr. Sarah" required />
+              </div>
+              <div class="field">
+                <label for="newStaffRole">Account Role</label>
+                <select id="newStaffRole">
+                  <option value="staff">Staff (Key In &amp; Daily View)</option>
+                  <option value="viewer">Collector (Read-Only View)</option>
+                </select>
+              </div>
             </div>
             <div class="grid-2">
               <div class="field">
@@ -1232,7 +1104,7 @@
                 <input id="newStaffPin" type="text" inputmode="numeric" class="input" placeholder="e.g. 1004" required />
               </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-sm">Add Staff Account</button>
+            <button type="submit" class="btn btn-primary btn-sm">Add Account</button>
           </form>
         </div>
 
@@ -1287,11 +1159,48 @@
           </div>
         </div>
       </div>
+
+      <!-- Google Sheet Sync & JSON Backup (Admin Only) -->
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Google Sheet Cloud Sync</h3>
+              <p class="card-subtitle">Manage your 2-way Google Sheet connection or copy the pre-connected link for new phones.</p>
+            </div>
+            <span id="sheetSyncModeBadge" class="tag tag-teal">Local Mode</span>
+          </div>
+          <p id="sheetSyncStatusSummary" style="margin: 0 0 12px; font-size: 0.83rem; color: var(--text-secondary);">
+            Connect your Google Sheet Web App script so all phones share one live database.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="openCloudSyncAdminBtn" class="btn btn-primary btn-sm">Google Sheet Sync Setup</button>
+            <button type="button" id="adminCopyStaffSyncLinkBtn" class="btn btn-soft btn-sm hidden">Copy Staff Auto-Connect Link</button>
+            <button type="button" id="adminPushAllCloudBtn" class="btn btn-secondary btn-sm hidden">Push All Records to Sheet</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Full Database Backup File</h3>
+              <p class="card-subtitle">Save or restore an offline JSON backup snapshot of all records and team accounts.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="downloadJsonBackupBtn" class="btn btn-secondary btn-sm">Download Backup (.json)</button>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              Restore Backup (.json)
+              <input id="restoreJsonInput" type="file" accept="application/json,.json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <!-- ========================================================================
-       ADMIN ADD / EDIT RECORD MODAL
+       ADMIN EDIT RECORD MODAL (Used from Master View)
        ======================================================================== -->
   <div id="adminRecordModal" class="modal-backdrop hidden">
     <div class="modal-box">
@@ -1388,78 +1297,25 @@
   </div>
 
   <!-- ========================================================================
-       INSTALL AS MOBILE APP MODAL (PWA + APK GUIDE)
-       ======================================================================== -->
-  <div id="installAppModal" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width: 520px;">
-      <div class="card-header">
-        <div>
-          <h3 class="card-title">Install Klinik Prime Medic App</h3>
-          <p class="card-subtitle">Run full-screen on Android &amp; iPhone with your clinic home-screen icon.</p>
-        </div>
-        <button type="button" id="installModalCloseBtn" class="btn btn-secondary btn-sm">Close</button>
-      </div>
-
-      <div id="nativeInstallPromptBox" class="hidden" style="background:var(--bg-primary-soft); border:1px solid #99f6e4; border-radius:var(--radius-md); padding:14px; margin-bottom:14px;">
-        <div style="font-weight:800; color:var(--primary); margin-bottom:4px;">1-Tap Install Ready</div>
-        <p style="margin:0 0 10px; font-size:0.84rem; color:var(--text-secondary);">Your browser supports direct app installation on this device.</p>
-        <button type="button" id="triggerNativeInstallBtn" class="btn btn-primary btn-sm btn-block">Install Klinik Prime Medic Now</button>
-      </div>
-
-      <div style="display:grid; gap:12px; font-size:0.86rem; color:var(--text-secondary);">
-        <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px; background:var(--bg-subtle);">
-          <div style="font-weight:800; color:var(--text-main); margin-bottom:4px;">Step 1 &mdash; Publish Your Single HTML File (Free)</div>
-          <p style="margin:0;">Save this <code>index.html</code> file and upload it to a free HTTPS host such as <strong>Netlify Drop</strong> (<code>app.netlify.com/drop</code>) or <strong>Firebase Hosting</strong> to get your clinic link (e.g. <code>primemedic.netlify.app</code>).</p>
-        </div>
-
-        <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px;">
-          <div style="font-weight:800; color:var(--primary); margin-bottom:4px;">Android Phones (Google Chrome)</div>
-          <ol style="margin:0; padding-left:18px; display:grid; gap:4px;">
-            <li>Open your hosted clinic link in <strong>Chrome</strong>.</li>
-            <li>Tap <strong>Install App</strong> at the top, or tap the Chrome menu <strong>(&#8942;) &rarr; Add to Home screen / Install app</strong>.</li>
-            <li><em>Optional APK file:</em> Paste your hosted link into <strong>PWABuilder.com</strong> to generate a downloadable <code>.apk</code> file you can send via WhatsApp.</li>
-          </ol>
-        </div>
-
-        <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px;">
-          <div style="font-weight:800; color:#e31e24; margin-bottom:4px;">Apple iPhone &amp; iPad (Safari)</div>
-          <ol style="margin:0; padding-left:18px; display:grid; gap:4px;">
-            <li>Open your hosted clinic link in <strong>Safari</strong> (Apple requires Safari for home-screen apps).</li>
-            <li>Tap the <strong>Share</strong> icon at the bottom of Safari.</li>
-            <li>Scroll down and tap <strong>Add to Home Screen &rarr; Add</strong>.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       DEDICATED CLOUD SYNC & GOOGLE SHEET BACKEND SETUP MODAL
+       ADMIN GOOGLE SHEET BACKEND SETUP MODAL
        ======================================================================== -->
   <div id="cloudSyncModal" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width: 600px;">
+    <div class="modal-box" style="max-width: 580px;">
       <div class="card-header">
         <div>
-          <h3 class="card-title">Cloud Sync &amp; External Backend Setup</h3>
-          <p class="card-subtitle">Connect all staff phones + your admin viewer + a live Google Sheet.</p>
+          <h3 class="card-title">Google Sheet 2-Way Sync Setup</h3>
+          <p class="card-subtitle">Connect all clinic phones to your live Google Sheet database.</p>
         </div>
         <button type="button" id="cloudSyncCloseBtn" class="btn btn-secondary btn-sm">Close</button>
       </div>
 
-      <div class="subtabs">
-        <button type="button" class="subtab-btn active" data-synctab="gsheet">1. Google Sheet 2-Way Sync (Recommended)</button>
-        <button type="button" class="subtab-btn" data-synctab="firebase">2. Custom Firebase Project</button>
-      </div>
-
-      <!-- OPTION 1: GOOGLE SHEETS 2-WAY CLOUD BACKEND -->
-      <div id="syncPaneGsheet">
+      <div>
         <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px; margin-bottom:14px; font-size:0.83rem; color:var(--text-secondary);">
-          <div style="font-weight:800; color:var(--text-main); margin-bottom:6px;">60-Second Google Sheet Backend Setup (100% Free)</div>
+          <div style="font-weight:800; color:var(--text-main); margin-bottom:6px;">Google Sheet Apps Script Setup</div>
           <ol style="margin:0; padding-left:18px; display:grid; gap:4px;">
-            <li>Open <a href="https://sheets.new" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700;">sheets.new</a> to create a blank Google Sheet for <strong>Klinik Prime Medic</strong>.</li>
-            <li>In Google Sheets, click <strong>Extensions &rarr; Apps Script</strong>, erase everything in <code>Code.gs</code>, and paste the script below.</li>
-            <li>Click <strong>Deploy &rarr; New deployment</strong> &rarr; select type <strong>Web app</strong>.</li>
-            <li>Set <em>Execute as:</em> <strong>Me</strong> and <em>Who has access:</em> <strong>Anyone</strong> &rarr; click <strong>Deploy</strong>, authorize, and paste the <strong>Web app URL</strong> below.</li>
+            <li>Open your Google Sheet and click <strong>Extensions &rarr; Apps Script</strong>.</li>
+            <li>Paste the copied script into <code>Code.gs</code> and click <strong>Deploy &rarr; New deployment &rarr; Web app</strong>.</li>
+            <li>Set <em>Execute as:</em> <strong>Me</strong> and <em>Who has access:</em> <strong>Anyone</strong>, then paste the <code>/exec</code> URL below.</li>
           </ol>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
@@ -1486,51 +1342,18 @@
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="submit" id="gsheetConnectBtn" class="btn btn-primary btn-sm">Save &amp; Connect Google Sheet</button>
-            <button type="button" id="gsheetPushAllBtn" class="btn btn-secondary btn-sm">Push Local Records to Sheet</button>
+            <button type="button" id="gsheetPushAllBtn" class="btn btn-secondary btn-sm">Push All Records to Sheet</button>
             <button type="button" id="gsheetDisconnectBtn" class="btn btn-danger btn-sm hidden">Disconnect</button>
           </div>
         </form>
 
         <div id="gsheetShareLinkBox" class="hidden" style="margin-top:14px; background:var(--bg-primary-soft); border:1px solid #99f6e4; border-radius:var(--radius-md); padding:12px 14px;">
-          <div style="font-weight:800; font-size:0.85rem; color:var(--primary); margin-bottom:4px;">Send Pre-Connected Link to Staff (WhatsApp)</div>
+          <div style="font-weight:800; font-size:0.85rem; color:var(--primary); margin-bottom:4px;">Pre-Connected Link for New Phones</div>
           <p style="margin:0 0 10px; font-size:0.8rem; color:var(--text-secondary);">
-            When Amirah, Dayana, or Qistina open this link on their phone, their app automatically links to your Google Sheet without pasting anything:
+            Opening this link on any new staff or doctor phone automatically links their app to your Google Sheet:
           </p>
-          <button type="button" id="copyGsheetStaffLinkBtn" class="btn btn-primary btn-sm btn-block">Copy Staff Auto-Connect App Link</button>
+          <button type="button" id="copyGsheetStaffLinkBtn" class="btn btn-primary btn-sm btn-block">Copy Auto-Connect App Link</button>
         </div>
-      </div>
-
-      <!-- OPTION 2: EXTERNAL FIREBASE FIRESTORE CONFIG -->
-      <div id="syncPaneFirebase" class="hidden">
-        <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px; margin-bottom:14px; font-size:0.83rem; color:var(--text-secondary);">
-          <div style="font-weight:800; color:var(--text-main); margin-bottom:4px;">Real-Time Firebase Firestore (Optional)</div>
-          <p style="margin:0;">
-            If you created a free project at <strong>console.firebase.google.com</strong> (with <em>Firestore Database</em> + <em>Anonymous Authentication</em> enabled), paste your Web App <code>firebaseConfig</code> snippet or JSON below for instant live push updates.
-          </p>
-        </div>
-
-        <form id="customFirebaseForm" class="form-grid">
-          <div class="field">
-            <label for="customFirebaseAppIdInput">Clinic Workspace ID</label>
-            <input id="customFirebaseAppIdInput" type="text" class="input" value="klinik-prime-medic" required />
-          </div>
-
-          <div class="field">
-            <label for="customFirebaseConfigInput">Firebase Config (JSON or JS Snippet from Firebase Console)</label>
-            <textarea
-              id="customFirebaseConfigInput"
-              placeholder='{"apiKey":"AIza...","authDomain":"...","projectId":"...","appId":"..."}'
-              style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; min-height: 115px;"
-              required
-            ></textarea>
-          </div>
-
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="submit" class="btn btn-primary btn-sm">Save &amp; Connect Firebase</button>
-            <button type="button" id="copyFirebaseStaffLinkBtn" class="btn btn-soft btn-sm hidden">Copy Staff Auto-Connect Link</button>
-            <button type="button" id="clearCustomFirebaseBtn" class="btn btn-danger btn-sm hidden">Disconnect Firebase</button>
-          </div>
-        </form>
       </div>
     </div>
   </div>
@@ -1538,11 +1361,7 @@
   <!-- Toast Banner -->
   <div id="toastBanner" class="toast hidden"></div>
 
-  <script type="module">
-    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+  <script>
     /* ========================================================================
        1. CONSTANTS, SEED DEFAULTS, GOOGLE APPS SCRIPT & FORMATTING HELPERS
        ======================================================================== */
@@ -1554,9 +1373,7 @@
     const DEFAULT_CLOUD_CONNECTION = {
       id: CLOUD_CONN_ID,
       mode: "none",
-      gsheetUrl: "",
-      firebaseAppId: "klinik-prime-medic",
-      firebaseConfig: null
+      gsheetUrl: ""
     };
 
     const GOOGLE_APPS_SCRIPT_CODE = [
@@ -1733,57 +1550,6 @@
       ]
     };
 
-    const SAMPLE_RECORD = {
-      id: "sample_2026-12-28",
-      date: "2026-12-28",
-      shift: "9:00AM - 9:30PM",
-      kumoSales: 1138,
-      panelSales: 748,
-      kumoPatient: 13,
-      unifiedSales: 117,
-      unifiedPatient: 2,
-      totalSales: 1255,
-      collectedBy: "DR AZIEHA",
-      collectedAmount: 117,
-      remarks: "",
-      staffId: "amirah",
-      staffName: "Amirah",
-      createdAt: "2026-12-28T21:32:00.000Z",
-      updatedAt: "2026-12-28T21:32:00.000Z"
-    };
-
-    function parseFlexibleFirebaseConfig(rawText) {
-      const trimmed = String(rawText || "").trim();
-      if (!trimmed) throw new Error("Empty Firebase config.");
-      try {
-        const direct = JSON.parse(trimmed);
-        if (direct && direct.apiKey && direct.projectId) return direct;
-      } catch (_) {}
-
-      const extracted = {};
-      const allowedKeys = [
-        "apiKey",
-        "authDomain",
-        "projectId",
-        "storageBucket",
-        "messagingSenderId",
-        "appId",
-        "measurementId",
-        "databaseURL"
-      ];
-      const pairRegex = /([a-zA-Z0-9_]+)\s*:\s*["']([^"']+)["']/g;
-      let match;
-      while ((match = pairRegex.exec(trimmed)) !== null) {
-        if (allowedKeys.includes(match[1])) {
-          extracted[match[1]] = match[2];
-        }
-      }
-      if (!extracted.apiKey || !extracted.projectId) {
-        throw new Error("Config must contain at least apiKey and projectId.");
-      }
-      return extracted;
-    }
-
     function migrateSettingsToLatest(rawSettings) {
       if (!rawSettings || typeof rawSettings !== "object") {
         return { migrated: true, data: structuredClone(DEFAULT_SETTINGS) };
@@ -1841,7 +1607,6 @@
         }
       }
 
-      // Ensure Dr. Ahmad and Dr. Azieha read-only viewer accounts exist after migration
       if (!dedupedAccountsMap.has("ahmad")) {
         dedupedAccountsMap.set("ahmad", {
           id: "acc_ahmad",
@@ -1911,27 +1676,6 @@
       return Number.isInteger(num) ? String(num) : num.toFixed(2);
     }
 
-    function buildClinicReportText(rec) {
-      const { dayName, ddmmyyyy } = parseDateParts(rec.date);
-      const lines = [
-        `${dayName} ${ddmmyyyy} (${rec.shift})`,
-        ``,
-        `KUMO SALES - RM${fmtRM(rec.kumoSales)}`,
-        `PANEL SALES - RM ${fmtRM(rec.panelSales)}`,
-        `KUMO PATIENT - ${Number(rec.kumoPatient) || 0}`,
-        ``,
-        `UNIFIED/GPIS SALES - ${fmtRM(rec.unifiedSales)}`,
-        `UNIFIED/GPIS PATIENT - ${Number(rec.unifiedPatient) || 0}`,
-        `TOTAL SALES - RM${fmtRM(rec.totalSales)}`,
-        ``,
-        `COLLECTED BY :${rec.collectedBy} : RM${fmtRM(rec.collectedAmount)}`
-      ];
-      if (rec.remarks && rec.remarks.trim()) {
-        lines.push(`REMARKS : ${rec.remarks.trim()}`);
-      }
-      return lines.join("\n");
-    }
-
     function escHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -1942,20 +1686,15 @@
     }
 
     /* ========================================================================
-       2. NON-DESTRUCTIVE PERSISTENCE MODULE (IndexedDB + Google Sheet 2-Way + Firestore)
+       2. PERSISTENCE MODULE (IndexedDB + Google Sheet 2-Way Live Sync)
        ======================================================================== */
     const dbModule = (() => {
       let idb = null;
-      let firestore = null;
-      let currentUser = null;
-      let appId = "clinic-sales-default";
       let settingsData = structuredClone(DEFAULT_SETTINGS);
       let cloudConn = structuredClone(DEFAULT_CLOUD_CONNECTION);
       const reportsMap = new Map();
       let onStateChangeCallback = null;
       let gsheetPollTimer = null;
-      let unsubscribeFirestoreSettings = null;
-      let unsubscribeFirestoreReports = null;
 
       function openIDB() {
         return new Promise((resolve, reject) => {
@@ -2010,18 +1749,10 @@
         }
       }
 
-      function detachCloudTimersAndListeners() {
+      function stopPollTimer() {
         if (gsheetPollTimer) {
           clearInterval(gsheetPollTimer);
           gsheetPollTimer = null;
-        }
-        if (typeof unsubscribeFirestoreSettings === "function") {
-          unsubscribeFirestoreSettings();
-          unsubscribeFirestoreSettings = null;
-        }
-        if (typeof unsubscribeFirestoreReports === "function") {
-          unsubscribeFirestoreReports();
-          unsubscribeFirestoreReports = null;
         }
       }
 
@@ -2058,8 +1789,10 @@
           }
 
           if (Array.isArray(data.reports) && data.reports.length > 0) {
+            const remoteIds = new Set();
             for (const rec of data.reports) {
               if (rec && rec.id && rec.date) {
+                remoteIds.add(rec.id);
                 const localExisting = reportsMap.get(rec.id);
                 if (!localExisting || String(rec.updatedAt || "") >= String(localExisting.updatedAt || "")) {
                   reportsMap.set(rec.id, rec);
@@ -2075,12 +1808,12 @@
             });
           }
 
-          updateSyncIndicator(true, "Google Sheet Live");
+          updateSyncIndicator(true, "Live");
           notifyListeners();
           return true;
         } catch (err) {
           console.warn("Google Sheet sync warning:", err);
-          updateSyncIndicator(false, "Sheet Offline (Cached)");
+          updateSyncIndicator(false, "Offline");
           if (!silent) throw err;
           return false;
         }
@@ -2096,12 +1829,12 @@
           settings: settingsData,
           reports: Array.from(reportsMap.values())
         });
-        updateSyncIndicator(true, "Google Sheet Live");
+        updateSyncIndicator(true, "Live");
         notifyListeners();
       }
 
       function startGoogleSheetSyncLoop() {
-        detachCloudTimersAndListeners();
+        stopPollTimer();
         pullFromGoogleSheet(true);
         gsheetPollTimer = setInterval(() => {
           if (document.visibilityState === "visible") {
@@ -2110,32 +1843,7 @@
         }, 45000);
       }
 
-      async function seedCloudIfNeeded() {
-        if (!currentUser || !firestore) return;
-
-        const configRef = doc(firestore, "artifacts", appId, "public", "data", "clinic_settings", "team_config");
-        const configSnap = await getDoc(configRef);
-        if (!configSnap.exists()) {
-          await setDoc(configRef, settingsData);
-        } else {
-          const mig = migrateSettingsToLatest(configSnap.data());
-          if (mig.migrated) {
-            await setDoc(configRef, mig.data);
-          }
-        }
-
-        const reportsCol = collection(firestore, "artifacts", appId, "public", "data", "clinic_reports");
-        const reportsSnap = await getDocs(reportsCol);
-        if (reportsSnap.empty) {
-          const initialRecords = reportsMap.size > 0 ? Array.from(reportsMap.values()) : [SAMPLE_RECORD];
-          for (const rec of initialRecords) {
-            const rRef = doc(firestore, "artifacts", appId, "public", "data", "clinic_reports", rec.id);
-            await setDoc(rRef, rec);
-          }
-        }
-      }
-
-      async function seedLocalFallbackIfNeeded() {
+      async function ensureSettingsInitialized() {
         const storedSettings = await idbGetAll("settings");
         const teamDoc = storedSettings.find((s) => s.id === "team_config");
         if (!teamDoc) {
@@ -2148,115 +1856,22 @@
             await idbPut("settings", settingsData);
           }
         }
-
-        const storedReports = await idbGetAll("reports");
-        if (storedReports.length === 0 && reportsMap.size === 0) {
-          reportsMap.set(SAMPLE_RECORD.id, structuredClone(SAMPLE_RECORD));
-          await idbPut("reports", SAMPLE_RECORD);
-        }
-      }
-
-      function attachRealtimeListeners(syncLabelText) {
-        if (!currentUser || !firestore) return;
-        detachCloudTimersAndListeners();
-
-        const settingsCol = collection(firestore, "artifacts", appId, "public", "data", "clinic_settings");
-        unsubscribeFirestoreSettings = onSnapshot(
-          settingsCol,
-          (snapshot) => {
-            snapshot.forEach((docSnap) => {
-              if (docSnap.id === "team_config") {
-                const mig = migrateSettingsToLatest(docSnap.data());
-                settingsData = mig.data;
-                idbPut("settings", settingsData).catch(() => {});
-              }
-            });
-            notifyListeners();
-          },
-          (err) => {
-            console.error("Settings listener error:", err);
-            updateSyncIndicator(false, "Sync Interrupted");
-          }
-        );
-
-        const reportsCol = collection(firestore, "artifacts", appId, "public", "data", "clinic_reports");
-        unsubscribeFirestoreReports = onSnapshot(
-          reportsCol,
-          (snapshot) => {
-            snapshot.docChanges().forEach((change) => {
-              const rec = change.doc.data();
-              if (change.type === "removed") {
-                reportsMap.delete(change.doc.id);
-                idbDelete("reports", change.doc.id).catch(() => {});
-              } else {
-                reportsMap.set(change.doc.id, rec);
-                idbPut("reports", rec).catch(() => {});
-              }
-            });
-            updateSyncIndicator(true, syncLabelText);
-            notifyListeners();
-          },
-          (err) => {
-            console.error("Reports listener error:", err);
-            updateSyncIndicator(false, "Local Mode");
-          }
-        );
-      }
-
-      async function connectFirebaseInstance(fbConfig, targetAppId, appInstanceName, useEnvToken) {
-        appId = targetAppId || "klinik-prime-medic";
-        const existingApp = getApps().find((a) => a.name === appInstanceName);
-        const app = existingApp || initializeApp(fbConfig, appInstanceName);
-        const auth = getAuth(app);
-        firestore = getFirestore(app);
-
-        if (useEnvToken && typeof window.__initial_auth_token === "string" && window.__initial_auth_token.trim()) {
-          const cred = await signInWithCustomToken(auth, window.__initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
-
-        await seedCloudIfNeeded();
-        const label = appInstanceName === "custom-ext-fb" ? "Firebase Live" : "Cloud Live Sync";
-        attachRealtimeListeners(label);
-        updateSyncIndicator(true, label);
       }
 
       async function checkUrlAutoConnectParams() {
         try {
           const urlObj = new URL(window.location.href);
           const gsyncParam = urlObj.searchParams.get("gsync");
-          const fbsyncParam = urlObj.searchParams.get("fbsync");
-
           if (gsyncParam && gsyncParam.startsWith("https://script.google.com/")) {
             cloudConn = {
               id: CLOUD_CONN_ID,
               mode: "gsheet",
-              gsheetUrl: gsyncParam.trim(),
-              firebaseAppId: "klinik-prime-medic",
-              firebaseConfig: null
+              gsheetUrl: gsyncParam.trim()
             };
             await idbPut("settings", cloudConn);
             urlObj.searchParams.delete("gsync");
             window.history.replaceState({}, document.title, urlObj.toString());
-            setTimeout(() => showToast("Auto-connected to Klinik Prime Medic Google Sheet!"), 400);
-          } else if (fbsyncParam) {
-            const decoded = JSON.parse(atob(fbsyncParam));
-            if (decoded && decoded.config && decoded.config.apiKey) {
-              cloudConn = {
-                id: CLOUD_CONN_ID,
-                mode: "firebase",
-                gsheetUrl: "",
-                firebaseAppId: decoded.appId || "klinik-prime-medic",
-                firebaseConfig: decoded.config
-              };
-              await idbPut("settings", cloudConn);
-              urlObj.searchParams.delete("fbsync");
-              window.history.replaceState({}, document.title, urlObj.toString());
-              setTimeout(() => showToast("Auto-connected to Klinik Prime Medic Cloud DB!"), 400);
-            }
+            setTimeout(() => showToast("Connected to Klinik Prime Medic Cloud!"), 400);
           }
         } catch (err) {
           console.warn("Auto-connect URL param parse skipped:", err);
@@ -2279,61 +1894,33 @@
             cloudConn = { ...structuredClone(DEFAULT_CLOUD_CONNECTION), ...foundConn };
           } else if (settingsData.webhookUrl && settingsData.webhookUrl.startsWith("https://script.google.com/")) {
             cloudConn = {
-              ...structuredClone(DEFAULT_CLOUD_CONNECTION),
+              id: CLOUD_CONN_ID,
               mode: "gsheet",
               gsheetUrl: settingsData.webhookUrl
             };
           }
 
           const cachedReports = await idbGetAll("reports");
-          cachedReports.forEach((r) => reportsMap.set(r.id, r));
+          cachedReports.forEach((r) => {
+            if (r && r.id !== "sample_2026-12-28") {
+              reportsMap.set(r.id, r);
+            }
+          });
           await checkUrlAutoConnectParams();
           notifyListeners();
         } catch (err) {
           console.warn("IndexedDB mirror unavailable:", err);
         }
 
-        await seedLocalFallbackIfNeeded();
+        await ensureSettingsInitialized();
 
-        // Priority 1: User-configured Google Sheet 2-Way Cloud Sync
         if (cloudConn.mode === "gsheet" && cloudConn.gsheetUrl) {
           startGoogleSheetSyncLoop();
           notifyListeners();
           return;
         }
 
-        // Priority 2: User-configured External Firebase Project
-        if (cloudConn.mode === "firebase" && cloudConn.firebaseConfig) {
-          try {
-            await connectFirebaseInstance(
-              cloudConn.firebaseConfig,
-              cloudConn.firebaseAppId || "klinik-prime-medic",
-              "custom-ext-fb",
-              false
-            );
-            notifyListeners();
-            return;
-          } catch (customFbErr) {
-            console.warn("Custom Firebase connection failed:", customFbErr);
-            updateSyncIndicator(false, "Firebase Error");
-          }
-        }
-
-        // Priority 3: Built-in Environment Cloud Sync (Preview Workspace)
-        const hasEnvFirebase = typeof window.__firebase_config === "string" && window.__firebase_config.trim().length > 2;
-        if (hasEnvFirebase) {
-          try {
-            const fbConfig = JSON.parse(window.__firebase_config);
-            const envAppId = typeof window.__app_id === "string" && window.__app_id.trim() ? window.__app_id.trim() : "clinic-sales-default";
-            await connectFirebaseInstance(fbConfig, envAppId, "[DEFAULT]", true);
-            notifyListeners();
-            return;
-          } catch (cloudErr) {
-            console.warn("Environment cloud unavailable, using Local DB:", cloudErr);
-          }
-        }
-
-        updateSyncIndicator(false, "Local DB • Setup Sync");
+        updateSyncIndicator(false, "Local");
         notifyListeners();
       }
 
@@ -2342,46 +1929,25 @@
         cloudConn = {
           id: CLOUD_CONN_ID,
           mode: cleanUrl ? "gsheet" : "none",
-          gsheetUrl: cleanUrl,
-          firebaseAppId: cloudConn.firebaseAppId || "klinik-prime-medic",
-          firebaseConfig: null
+          gsheetUrl: cleanUrl
         };
-        firestore = null;
-        currentUser = null;
         await idbPut("settings", cloudConn);
 
         if (cleanUrl) {
           startGoogleSheetSyncLoop();
           await pullFromGoogleSheet(false);
         } else {
-          detachCloudTimersAndListeners();
-          updateSyncIndicator(false, "Local DB • Setup Sync");
+          stopPollTimer();
+          updateSyncIndicator(false, "Local");
         }
         notifyListeners();
       }
 
-      async function configureCustomFirebase(rawConfigText, workspaceAppId) {
-        const parsedConfig = parseFlexibleFirebaseConfig(rawConfigText);
-        const cleanAppId = String(workspaceAppId || "klinik-prime-medic").trim() || "klinik-prime-medic";
-        cloudConn = {
-          id: CLOUD_CONN_ID,
-          mode: "firebase",
-          gsheetUrl: "",
-          firebaseAppId: cleanAppId,
-          firebaseConfig: parsedConfig
-        };
-        await idbPut("settings", cloudConn);
-        await connectFirebaseInstance(parsedConfig, cleanAppId, `custom-fb-${Date.now()}`, false);
-        notifyListeners();
-      }
-
       async function disconnectExternalCloud() {
-        detachCloudTimersAndListeners();
-        firestore = null;
-        currentUser = null;
+        stopPollTimer();
         cloudConn = structuredClone(DEFAULT_CLOUD_CONNECTION);
         await idbPut("settings", cloudConn);
-        updateSyncIndicator(false, "Local DB • Setup Sync");
+        updateSyncIndicator(false, "Local");
         notifyListeners();
       }
 
@@ -2393,17 +1959,11 @@
         if (cloudConn.mode === "gsheet" && cloudConn.gsheetUrl) {
           try {
             await gsheetPost(cloudConn.gsheetUrl, { action: "upsert_report", record });
-            updateSyncIndicator(true, "Google Sheet Live");
+            updateSyncIndicator(true, "Live");
           } catch (err) {
             console.warn("Google Sheet push queued locally:", err);
-            updateSyncIndicator(false, "Sheet Offline (Saved Locally)");
+            updateSyncIndicator(false, "Saved Locally");
           }
-          return;
-        }
-
-        if (currentUser && firestore) {
-          const ref = doc(firestore, "artifacts", appId, "public", "data", "clinic_reports", record.id);
-          await setDoc(ref, record);
         }
       }
 
@@ -2418,12 +1978,6 @@
           } catch (err) {
             console.warn("Google Sheet delete failed:", err);
           }
-          return;
-        }
-
-        if (currentUser && firestore) {
-          const ref = doc(firestore, "artifacts", appId, "public", "data", "clinic_reports", recordId);
-          await deleteDoc(ref);
         }
       }
 
@@ -2442,12 +1996,6 @@
           } catch (err) {
             console.warn("Google Sheet settings save failed:", err);
           }
-          return;
-        }
-
-        if (currentUser && firestore) {
-          const ref = doc(firestore, "artifacts", appId, "public", "data", "clinic_settings", "team_config");
-          await setDoc(ref, settingsData);
         }
       }
 
@@ -2514,7 +2062,6 @@
         removeReport,
         saveSettings,
         configureGoogleSheetSync,
-        configureCustomFirebase,
         disconnectExternalCloud,
         pullFromGoogleSheet,
         pushAllToGoogleSheet,
@@ -2524,16 +2071,15 @@
     })();
 
     window.db = dbModule;
-    window.exportData = () => dbModule.exportData();
-    window.importData = (json) => dbModule.importData(json);
 
     /* ========================================================================
        3. UI STATE & HELPERS
        ======================================================================== */
     const state = {
       activeUser: null,
+      staffTab: "entry",
+      staffSelectedDate: getLocalTodayISO(),
       adminTab: "daily",
-      cloudSyncTab: "gsheet",
       adminSelectedDate: getLocalTodayISO(),
       confirmActionCallback: null,
       toastTimer: null
@@ -2544,10 +2090,6 @@
       const baseUrl = window.location.href.split("?")[0].split("#")[0];
       if (conn.mode === "gsheet" && conn.gsheetUrl) {
         return `${baseUrl}?gsync=${encodeURIComponent(conn.gsheetUrl)}`;
-      }
-      if (conn.mode === "firebase" && conn.firebaseConfig) {
-        const payload = btoa(JSON.stringify({ appId: conn.firebaseAppId || "klinik-prime-medic", config: conn.firebaseConfig }));
-        return `${baseUrl}?fbsync=${encodeURIComponent(payload)}`;
       }
       return "";
     }
@@ -2566,12 +2108,7 @@
     }
 
     function openCloudSyncModal() {
-      const conn = dbModule.getCloudConnection();
-      if (conn.mode === "firebase") {
-        state.cloudSyncTab = "firebase";
-      } else if (conn.mode === "gsheet") {
-        state.cloudSyncTab = "gsheet";
-      }
+      if (!state.activeUser || state.activeUser.role !== "admin") return;
       renderCloudSyncModal();
       document.getElementById("cloudSyncModal").classList.remove("hidden");
     }
@@ -2582,26 +2119,12 @@
 
     function renderCloudSyncModal() {
       const conn = dbModule.getCloudConnection();
-      document.querySelectorAll("[data-synctab]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.synctab === state.cloudSyncTab);
-      });
-      document.getElementById("syncPaneGsheet").classList.toggle("hidden", state.cloudSyncTab !== "gsheet");
-      document.getElementById("syncPaneFirebase").classList.toggle("hidden", state.cloudSyncTab !== "firebase");
-
       document.getElementById("appsScriptPreviewBox").textContent = GOOGLE_APPS_SCRIPT_CODE;
       document.getElementById("gsheetWebAppUrlInput").value = conn.gsheetUrl || "";
 
       const isGsheetConnected = conn.mode === "gsheet" && Boolean(conn.gsheetUrl);
       document.getElementById("gsheetDisconnectBtn").classList.toggle("hidden", !isGsheetConnected);
       document.getElementById("gsheetShareLinkBox").classList.toggle("hidden", !isGsheetConnected);
-
-      document.getElementById("customFirebaseAppIdInput").value = conn.firebaseAppId || "klinik-prime-medic";
-      document.getElementById("customFirebaseConfigInput").value = conn.firebaseConfig
-        ? JSON.stringify(conn.firebaseConfig, null, 2)
-        : "";
-      const isFbConnected = conn.mode === "firebase" && Boolean(conn.firebaseConfig);
-      document.getElementById("clearCustomFirebaseBtn").classList.toggle("hidden", !isFbConnected);
-      document.getElementById("copyFirebaseStaffLinkBtn").classList.toggle("hidden", !isFbConnected);
     }
 
     function showToast(msg) {
@@ -2611,7 +2134,7 @@
       if (state.toastTimer) clearTimeout(state.toastTimer);
       state.toastTimer = setTimeout(() => {
         el.classList.add("hidden");
-      }, 3100);
+      }, 3000);
     }
 
     function openConfirmModal(title, message, onConfirm) {
@@ -2647,17 +2170,7 @@
       try {
         const raw = sessionStorage.getItem(SESSION_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && String(parsed.loginId).toLowerCase() === "nabin") {
-            parsed.id = "acc_navin";
-            parsed.loginId = "navin";
-            parsed.name = "Dr. Navin";
-          } else if (parsed && String(parsed.loginId).toLowerCase() === "alisa") {
-            parsed.id = "acc_qistina";
-            parsed.loginId = "qistina";
-            parsed.name = "Qistina";
-          }
-          state.activeUser = parsed;
+          state.activeUser = JSON.parse(raw);
         }
       } catch (_) {
         state.activeUser = null;
@@ -2676,7 +2189,124 @@
     }
 
     /* ========================================================================
-       4. RENDERING LOGIC (STAFF & ADMIN INTERFACES)
+       4. SHARED DAILY SUMMARY RENDERER (CLEAN KPI VIEW, NO BLACK SCREEN)
+       ======================================================================== */
+    function renderCleanDayView({
+      selectedDate,
+      datePickerId,
+      headingId,
+      badgeId,
+      jumpBtnId,
+      kpisId,
+      remarksId,
+      jumpActionName
+    }) {
+      document.getElementById(datePickerId).value = selectedDate;
+      const { dayName, ddmmyyyy } = parseDateParts(selectedDate);
+      document.getElementById(headingId).textContent = `${dayName} ${ddmmyyyy}`;
+
+      const allReports = dbModule.getReports();
+      const dayReports = allReports.filter((r) => r.date === selectedDate);
+      const sortedDates = Array.from(new Set(allReports.map((r) => r.date))).sort().reverse();
+
+      const badgeEl = document.getElementById(badgeId);
+      if (dayReports.length === 0) {
+        badgeEl.textContent = "No Entry";
+      } else if (dayReports.length === 1) {
+        badgeEl.textContent = dayReports[0].shift || "Recorded";
+      } else {
+        badgeEl.textContent = `${dayReports.length} Shifts`;
+      }
+
+      const jumpBtn = document.getElementById(jumpBtnId);
+      if (dayReports.length === 0 && sortedDates.length > 0 && sortedDates[0] !== selectedDate) {
+        const latestParts = parseDateParts(sortedDates[0]);
+        jumpBtn.textContent = `Latest Day (${latestParts.ddmmyyyy})`;
+        jumpBtn.dataset.latest = sortedDates[0];
+        jumpBtn.classList.remove("hidden");
+      } else {
+        jumpBtn.classList.add("hidden");
+      }
+
+      const kpisEl = document.getElementById(kpisId);
+      const remarksEl = document.getElementById(remarksId);
+
+      if (dayReports.length === 0) {
+        const jumpInlineHtml =
+          sortedDates.length > 0 && sortedDates[0] !== selectedDate
+            ? `<div style="margin-top:12px;">
+                 <button type="button" class="btn btn-primary btn-sm" data-action="${escHtml(jumpActionName)}" data-date="${escHtml(sortedDates[0])}">
+                   View Latest Recorded Day (${escHtml(parseDateParts(sortedDates[0]).ddmmyyyy)})
+                 </button>
+               </div>`
+            : "";
+        kpisEl.innerHTML = "";
+        remarksEl.innerHTML = `
+          <div class="card empty-state">
+            <p style="font-weight:700; font-size:0.98rem; color:var(--text-secondary); margin:0 0 4px;">
+              No sales record for ${escHtml(dayName)} ${escHtml(ddmmyyyy)}.
+            </p>
+            <p style="font-size:0.84rem; margin:0;">Use the date controls above to view another date.</p>
+            ${jumpInlineHtml}
+          </div>
+        `;
+        return;
+      }
+
+      const sums = dayReports.reduce(
+        (acc, r) => {
+          acc.totalSales += Number(r.totalSales) || 0;
+          acc.kumoSales += Number(r.kumoSales) || 0;
+          acc.panelSales += Number(r.panelSales) || 0;
+          acc.unifiedSales += Number(r.unifiedSales) || 0;
+          acc.kumoPt += Number(r.kumoPatient) || 0;
+          acc.unifiedPt += Number(r.unifiedPatient) || 0;
+          acc.collected += Number(r.collectedAmount) || 0;
+          return acc;
+        },
+        { totalSales: 0, kumoSales: 0, panelSales: 0, unifiedSales: 0, kumoPt: 0, unifiedPt: 0, collected: 0 }
+      );
+
+      const collectorsText = Array.from(new Set(dayReports.map((r) => r.collectedBy).filter(Boolean))).join(", ") || "—";
+
+      kpisEl.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Total Sales</div>
+          <div class="kpi-value" style="color:var(--primary);">RM ${fmtRM(sums.totalSales)}</div>
+          <div class="kpi-sub">Kumo + Unified/GPIS</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Kumo Sales</div>
+          <div class="kpi-value">RM ${fmtRM(sums.kumoSales)}</div>
+          <div class="kpi-sub">${sums.kumoPt} Kumo Patients</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Panel Sales</div>
+          <div class="kpi-value">RM ${fmtRM(sums.panelSales)}</div>
+          <div class="kpi-sub">Panel Billing</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Unified / GPIS</div>
+          <div class="kpi-value">RM ${fmtRM(sums.unifiedSales)}</div>
+          <div class="kpi-sub">${sums.unifiedPt} Unified Patients</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Collected Amount</div>
+          <div class="kpi-value">RM ${fmtRM(sums.collected)}</div>
+          <div class="kpi-sub">${escHtml(collectorsText)}</div>
+        </div>
+      `;
+
+      const notes = dayReports.map((r) => (r.remarks || "").trim()).filter(Boolean);
+      remarksEl.innerHTML = notes.length
+        ? `<div class="card" style="padding:12px 14px; font-size:0.86rem; color:var(--text-secondary);">
+             <strong style="color:var(--text-main);">Remarks:</strong> ${escHtml(notes.join(" • "))}
+           </div>`
+        : "";
+    }
+
+    /* ========================================================================
+       5. RENDERING LOGIC (STAFF & ADMIN INTERFACES)
        ======================================================================== */
     function renderAppShell() {
       const loginView = document.getElementById("loginView");
@@ -2700,13 +2330,7 @@
       }
 
       loginView.classList.add("hidden");
-      const roleLabel =
-        state.activeUser.role === "admin"
-          ? "Doctor / Admin"
-          : state.activeUser.role === "viewer"
-            ? "Collector Read-Only"
-            : "Staff";
-      badge.textContent = `${state.activeUser.name} (${roleLabel})`;
+      badge.textContent = state.activeUser.name;
       badge.classList.remove("hidden");
       logoutBtn.classList.remove("hidden");
 
@@ -2746,16 +2370,10 @@
     function updateStaffTotalDisplay() {
       const kumo = parseFloat(document.getElementById("staffKumoSales").value) || 0;
       const unified = parseFloat(document.getElementById("staffUnifiedSales").value) || 0;
-      const total = kumo + unified;
-      document.getElementById("staffTotalSalesDisplay").textContent = `RM ${fmtRM(total)}`;
+      document.getElementById("staffTotalSalesDisplay").textContent = `RM ${fmtRM(kumo + unified)}`;
     }
 
     function resetStaffForm() {
-      document.getElementById("staffEditingRecordId").value = "";
-      document.getElementById("staffFormHeading").textContent = "Key In Daily Sales";
-      document.getElementById("staffSubmitBtn").textContent = "Submit Daily Report";
-      document.getElementById("staffCancelEditBtn").classList.add("hidden");
-
       document.getElementById("staffDate").value = getLocalTodayISO();
       document.getElementById("staffShift").value = "9:00AM - 9:30PM";
       document.getElementById("staffKumoSales").value = "";
@@ -2772,29 +2390,26 @@
       updateStaffTotalDisplay();
     }
 
-    function loadRecordIntoStaffForm(rec) {
-      document.getElementById("staffEditingRecordId").value = rec.id;
-      document.getElementById("staffFormHeading").textContent = "Edit Submitted Entry";
-      document.getElementById("staffSubmitBtn").textContent = "Update Daily Report";
-      document.getElementById("staffCancelEditBtn").classList.remove("hidden");
-
-      document.getElementById("staffDate").value = rec.date;
-      document.getElementById("staffShift").value = rec.shift;
-      document.getElementById("staffKumoSales").value = rec.kumoSales;
-      document.getElementById("staffPanelSales").value = rec.panelSales;
-      document.getElementById("staffKumoPatient").value = rec.kumoPatient;
-      document.getElementById("staffUnifiedSales").value = rec.unifiedSales;
-      document.getElementById("staffUnifiedPatient").value = rec.unifiedPatient;
-      document.getElementById("staffCollectedBy").value = rec.collectedBy;
-      document.getElementById("staffCollectedAmount").value = rec.collectedAmount;
-      document.getElementById("staffRemarks").value = rec.remarks || "";
-
-      renderStaffCollectorButtons();
-      updateStaffTotalDisplay();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function renderStaffHistoryTab() {
+      renderCleanDayView({
+        selectedDate: state.staffSelectedDate,
+        datePickerId: "staffHistoryDatePicker",
+        headingId: "staffHistoryHeading",
+        badgeId: "staffHistoryShiftBadge",
+        jumpBtnId: "staffJumpLatestBtn",
+        kpisId: "staffHistoryKpis",
+        remarksId: "staffHistoryRemarks",
+        jumpActionName: "staff-jump-date"
+      });
     }
 
     function renderStaffInterface() {
+      document.querySelectorAll("[data-stafftab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.stafftab === state.staffTab);
+      });
+      document.getElementById("staffPaneEntry").classList.toggle("hidden", state.staffTab !== "entry");
+      document.getElementById("staffPaneHistory").classList.toggle("hidden", state.staffTab !== "history");
+
       document.getElementById("staffIdentityLabel").textContent = state.activeUser.name;
       if (!document.getElementById("staffDate").value) {
         document.getElementById("staffDate").value = getLocalTodayISO();
@@ -2802,47 +2417,18 @@
       renderStaffCollectorButtons();
       updateStaffTotalDisplay();
 
-      const todayISO = getLocalTodayISO();
-      const todaysEntries = dbModule.getReports().filter((r) => r.date === todayISO);
-      const listEl = document.getElementById("staffTodayList");
-
-      if (todaysEntries.length === 0) {
-        listEl.innerHTML = `<div class="empty-state" style="padding:18px 10px;">No report submitted for today (${parseDateParts(todayISO).ddmmyyyy}) yet.</div>`;
-        return;
+      if (state.staffTab === "history") {
+        renderStaffHistoryTab();
       }
-
-      listEl.innerHTML = todaysEntries
-        .map((rec) => {
-          const textBlock = buildClinicReportText(rec);
-          const timeStamp = rec.updatedAt
-            ? new Date(rec.updatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
-            : "";
-          return `
-            <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:12px; margin-bottom:10px;">
-              <div class="meta-row" style="margin-bottom:8px;">
-                <span class="tag tag-teal">Keyed by ${escHtml(rec.staffName)}${timeStamp ? ` at ${escHtml(timeStamp)}` : ""}</span>
-                <div style="display:flex; gap:6px;">
-                  <button type="button" class="btn btn-soft btn-sm" data-action="copy-report" data-id="${escHtml(rec.id)}">Copy WhatsApp Text</button>
-                  <button type="button" class="btn btn-secondary btn-sm" data-action="staff-edit" data-id="${escHtml(rec.id)}">Edit</button>
-                </div>
-              </div>
-              <pre class="report-pre">${escHtml(textBlock)}</pre>
-            </div>
-          `;
-        })
-        .join("");
     }
 
-    /* -------------------- ADMIN INTERFACE -------------------- */
+    /* -------------------- ADMIN & COLLECTOR INTERFACE -------------------- */
     function renderAdminInterface() {
       const isAdmin = state.activeUser && state.activeUser.role === "admin";
       const teamTabBtn = document.querySelector('.tab-btn[data-tab="team"]');
       if (teamTabBtn) teamTabBtn.classList.toggle("hidden", !isAdmin);
 
-      document.getElementById("adminNewEntryBtn")?.classList.toggle("hidden", !isAdmin);
-      document.getElementById("collectorReadonlyBanner")?.classList.toggle("hidden", isAdmin);
-
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
+      document.querySelectorAll("#adminView .tab-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === state.adminTab);
       });
 
@@ -2854,126 +2440,22 @@
         renderAdminDailyTab();
       } else if (state.adminTab === "sheet") {
         renderAdminSheetTab();
-      } else if (state.adminTab === "team") {
+      } else if (state.adminTab === "team" && isAdmin) {
         renderAdminTeamTab();
       }
     }
 
     function renderAdminDailyTab() {
-      const selDate = state.adminSelectedDate;
-      document.getElementById("adminDatePicker").value = selDate;
-
-      const { dayName, ddmmyyyy } = parseDateParts(selDate);
-      document.getElementById("adminDailyHeading").textContent = `${dayName} ${ddmmyyyy}`;
-
-      const allReports = dbModule.getReports();
-      const dayReports = allReports.filter((r) => r.date === selDate);
-
-      document.getElementById("adminDailyCountBadge").textContent =
-        `${dayReports.length} ${dayReports.length === 1 ? "Entry" : "Entries"}`;
-
-      const jumpBtn = document.getElementById("adminJumpLatestBtn");
-      const sortedDates = Array.from(new Set(allReports.map((r) => r.date))).sort().reverse();
-      if (dayReports.length === 0 && sortedDates.length > 0 && sortedDates[0] !== selDate) {
-        const latestParts = parseDateParts(sortedDates[0]);
-        jumpBtn.textContent = `Jump to Latest Recorded Day (${latestParts.ddmmyyyy})`;
-        jumpBtn.dataset.latest = sortedDates[0];
-        jumpBtn.classList.remove("hidden");
-      } else {
-        jumpBtn.classList.add("hidden");
-      }
-
-      const sums = dayReports.reduce(
-        (acc, r) => {
-          acc.totalSales += Number(r.totalSales) || 0;
-          acc.kumoSales += Number(r.kumoSales) || 0;
-          acc.panelSales += Number(r.panelSales) || 0;
-          acc.unifiedSales += Number(r.unifiedSales) || 0;
-          acc.kumoPt += Number(r.kumoPatient) || 0;
-          acc.unifiedPt += Number(r.unifiedPatient) || 0;
-          acc.collected += Number(r.collectedAmount) || 0;
-          return acc;
-        },
-        { totalSales: 0, kumoSales: 0, panelSales: 0, unifiedSales: 0, kumoPt: 0, unifiedPt: 0, collected: 0 }
-      );
-
-      document.getElementById("adminDailyKpis").innerHTML = `
-        <div class="kpi-card">
-          <div class="kpi-label">Total Sales</div>
-          <div class="kpi-value" style="color:var(--primary);">RM ${fmtRM(sums.totalSales)}</div>
-          <div class="kpi-sub">Kumo + Unified/GPIS</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Kumo Sales</div>
-          <div class="kpi-value">RM ${fmtRM(sums.kumoSales)}</div>
-          <div class="kpi-sub">${sums.kumoPt} Kumo Patients</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Panel Sales</div>
-          <div class="kpi-value">RM ${fmtRM(sums.panelSales)}</div>
-          <div class="kpi-sub">Panel Billing</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Unified / GPIS</div>
-          <div class="kpi-value">RM ${fmtRM(sums.unifiedSales)}</div>
-          <div class="kpi-sub">${sums.unifiedPt} Unified Patients</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Doctor Collected</div>
-          <div class="kpi-value">RM ${fmtRM(sums.collected)}</div>
-          <div class="kpi-sub">${dayReports.map((r) => r.collectedBy).filter(Boolean).join(", ") || "No collection"}</div>
-        </div>
-      `;
-
-      const container = document.getElementById("adminDailyCardsContainer");
-      if (dayReports.length === 0) {
-        const jumpInlineHtml =
-          sortedDates.length > 0 && sortedDates[0] !== selDate
-            ? `<div style="margin-top:14px;">
-                 <button type="button" class="btn btn-primary btn-sm" data-action="jump-date" data-date="${escHtml(sortedDates[0])}">
-                   Jump to Latest Recorded Day (${escHtml(parseDateParts(sortedDates[0]).ddmmyyyy)})
-                 </button>
-               </div>`
-            : "";
-        container.innerHTML = `
-          <div class="card empty-state">
-            <p style="font-weight:600; font-size:1rem; color:var(--text-secondary); margin:0 0 6px;">
-              No sales record keyed in for ${dayName} ${ddmmyyyy}.
-            </p>
-            <p style="font-size:0.86rem; margin:0;">Use the date arrows above to view another day, or tap "+ Add Entry".</p>
-            ${jumpInlineHtml}
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = dayReports
-        .map((rec) => {
-          const reportText = buildClinicReportText(rec);
-          const timeStamp = rec.updatedAt
-            ? new Date(rec.updatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
-            : "";
-          const canManage = state.activeUser && state.activeUser.role === "admin";
-          const actionButtons = canManage
-            ? `<button type="button" class="btn btn-secondary btn-sm" data-action="admin-edit" data-id="${escHtml(rec.id)}">Edit</button>
-               <button type="button" class="btn btn-danger btn-sm" data-action="admin-delete" data-id="${escHtml(rec.id)}">Delete</button>`
-            : "";
-          return `
-            <div class="card">
-              <div class="meta-row" style="margin-bottom:8px;">
-                <div>
-                  <span class="tag tag-teal">Keyed in by ${escHtml(rec.staffName)}${timeStamp ? ` at ${escHtml(timeStamp)}` : ""}</span>
-                </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-soft btn-sm" data-action="copy-report" data-id="${escHtml(rec.id)}">Copy Report Text</button>
-                  ${actionButtons}
-                </div>
-              </div>
-              <pre class="report-pre">${escHtml(reportText)}</pre>
-            </div>
-          `;
-        })
-        .join("");
+      renderCleanDayView({
+        selectedDate: state.adminSelectedDate,
+        datePickerId: "adminDatePicker",
+        headingId: "adminDailyHeading",
+        badgeId: "adminDailyCountBadge",
+        jumpBtnId: "adminJumpLatestBtn",
+        kpisId: "adminDailyKpis",
+        remarksId: "adminDailyRemarks",
+        jumpActionName: "jump-date"
+      });
     }
 
     function getFilteredSheetReports() {
@@ -2990,9 +2472,11 @@
     }
 
     function renderAdminSheetTab() {
+      const isAdmin = state.activeUser && state.activeUser.role === "admin";
       const settings = dbModule.getSettings();
-      const conn = dbModule.getCloudConnection();
       const allReports = dbModule.getReports();
+
+      document.getElementById("masterActionsHeader").classList.toggle("hidden", !isAdmin);
 
       const colSelect = document.getElementById("sheetFilterCollector");
       const prevCol = colSelect.value || "ALL";
@@ -3013,35 +2497,13 @@
         staffOptions.map((s) => `<option value="${escHtml(s)}">${escHtml(s)}</option>`).join("");
       staffSelect.value = staffOptions.includes(prevStaff) ? prevStaff : "ALL";
 
-      // Update Cloud Sync status card on Master Sheet tab
-      const modeBadge = document.getElementById("sheetSyncModeBadge");
-      const summaryEl = document.getElementById("sheetSyncStatusSummary");
-      const shareBtn = document.getElementById("adminCopyStaffSyncLinkBtn");
-      const pushBtn = document.getElementById("adminPushAllCloudBtn");
-
-      if (conn.mode === "gsheet" && conn.gsheetUrl) {
-        modeBadge.textContent = "Google Sheet 2-Way Active";
-        summaryEl.textContent = "Connected to your live Google Sheet backend. Every submission from staff phones updates your spreadsheet and syncs to your viewer.";
-        shareBtn.classList.remove("hidden");
-        pushBtn.classList.remove("hidden");
-      } else if (conn.mode === "firebase" && conn.firebaseConfig) {
-        modeBadge.textContent = `Firebase Live (${conn.firebaseAppId})`;
-        summaryEl.textContent = `Connected to external Firebase project "${conn.firebaseConfig.projectId}". Real-time sync is active across all connected devices.`;
-        shareBtn.classList.remove("hidden");
-        pushBtn.classList.add("hidden");
-      } else {
-        modeBadge.textContent = "Setup External Sync";
-        summaryEl.textContent = "Hosting on Netlify or external link? Connect the built-in Google Sheet script (free 2-way database + live spreadsheet) or custom Firebase config.";
-        shareBtn.classList.add("hidden");
-        pushBtn.classList.add("hidden");
-      }
-
       const rows = getFilteredSheetReports();
       const tbody = document.getElementById("masterSheetBody");
       const tfoot = document.getElementById("masterSheetFoot");
+      const colSpanCount = isAdmin ? 12 : 11;
 
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="12" class="empty-state">No records match the current filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${colSpanCount}" class="empty-state">No records match the current filter.</td></tr>`;
         tfoot.innerHTML = "";
         return;
       }
@@ -3058,6 +2520,15 @@
           totals.unifiedPt += Number(r.unifiedPatient) || 0;
           totals.total += Number(r.totalSales) || 0;
           totals.collected += Number(r.collectedAmount) || 0;
+
+          const actionsCell = isAdmin
+            ? `<td>
+                 <div style="display:flex; gap:5px;">
+                   <button type="button" class="btn btn-secondary btn-sm" style="min-height:28px; padding:2px 8px;" data-action="admin-edit" data-id="${escHtml(r.id)}">Edit</button>
+                   <button type="button" class="btn btn-danger btn-sm" style="min-height:28px; padding:2px 8px;" data-action="admin-delete" data-id="${escHtml(r.id)}">Delete</button>
+                 </div>
+               </td>`
+            : "";
 
           return `
             <tr>
@@ -3076,12 +2547,7 @@
               <td><span class="tag tag-slate">${escHtml(r.collectedBy)}</span></td>
               <td class="num" style="font-weight:700;">${fmtRM(r.collectedAmount)}</td>
               <td>${escHtml(r.staffName)}</td>
-              <td>
-                <div style="display:flex; gap:5px;">
-                  ${state.activeUser && state.activeUser.role === "admin" ? `<button type="button" class="btn btn-secondary btn-sm" style="min-height:28px; padding:2px 8px;" data-action="admin-edit" data-id="${escHtml(r.id)}">Edit</button>` : ""}
-                  <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:2px 8px;" data-action="copy-report" data-id="${escHtml(r.id)}">Copy</button>
-                </div>
-              </td>
+              ${actionsCell}
             </tr>
           `;
         })
@@ -3098,27 +2564,30 @@
           <td class="num">RM ${fmtRM(totals.total)}</td>
           <td>—</td>
           <td class="num">RM ${fmtRM(totals.collected)}</td>
-          <td colspan="2"></td>
+          <td colspan="${isAdmin ? 2 : 1}"></td>
         </tr>
       `;
     }
 
     function renderAdminTeamTab() {
       const settings = dbModule.getSettings();
-      const staffAccounts = (settings.accounts || []).filter((a) => a.role === "staff");
+      const conn = dbModule.getCloudConnection();
+      const teamAccounts = (settings.accounts || []).filter((a) => a.role === "staff" || a.role === "viewer");
       const adminAccount = (settings.accounts || []).find((a) => a.role === "admin");
 
       const staffListEl = document.getElementById("teamStaffList");
-      staffListEl.innerHTML = staffAccounts
+      staffListEl.innerHTML = teamAccounts
         .map((acc) => {
+          const roleTag = acc.role === "viewer" ? "Collector View" : "Staff";
           return `
             <div style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
               <div>
-                <div style="font-weight:800;">
-                  ${escHtml(acc.name)}
+                <div style="font-weight:800; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span>${escHtml(acc.name)}</span>
+                  <span class="tag tag-slate">${roleTag}</span>
                   ${acc.active === false ? `<span class="tag" style="background:var(--bg-danger-soft); color:var(--text-danger);">Disabled</span>` : `<span class="tag tag-teal">Active</span>`}
                 </div>
-                <div style="font-size:0.8rem; color:var(--text-muted);">
+                <div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">
                   Login ID: <strong>${escHtml(acc.loginId)}</strong> &bull; PIN: <strong>${escHtml(acc.pin)}</strong>
                 </div>
               </div>
@@ -3149,54 +2618,55 @@
         document.getElementById("adminProfileName").value = adminAccount.name;
         document.getElementById("adminProfilePin").value = adminAccount.pin;
       }
+
+      const modeBadge = document.getElementById("sheetSyncModeBadge");
+      const summaryEl = document.getElementById("sheetSyncStatusSummary");
+      const shareBtn = document.getElementById("adminCopyStaffSyncLinkBtn");
+      const pushBtn = document.getElementById("adminPushAllCloudBtn");
+
+      if (conn.mode === "gsheet" && conn.gsheetUrl) {
+        modeBadge.textContent = "Google Sheet Live";
+        summaryEl.textContent = "Connected to your live Google Sheet backend. All clinic phones share one central database.";
+        shareBtn.classList.remove("hidden");
+        pushBtn.classList.remove("hidden");
+      } else {
+        modeBadge.textContent = "Local Mode";
+        summaryEl.textContent = "Connect your Google Sheet Web App URL so staff submissions sync live across all phones.";
+        shareBtn.classList.add("hidden");
+        pushBtn.classList.add("hidden");
+      }
     }
 
-    /* -------------------- ADMIN ADD/EDIT MODAL -------------------- */
+    /* -------------------- ADMIN EDIT MODAL -------------------- */
     function updateAdminModalTotal() {
       const kumo = parseFloat(document.getElementById("adminModalKumoSales").value) || 0;
       const unified = parseFloat(document.getElementById("adminModalUnifiedSales").value) || 0;
       document.getElementById("adminModalTotalSales").value = fmtRM(kumo + unified);
     }
 
-    function openAdminRecordModal(existingRecord = null) {
+    function openAdminRecordModal(existingRecord) {
+      if (!existingRecord) return;
       const collectors = dbModule.getSettings().collectors || DEFAULT_SETTINGS.collectors;
       const selectEl = document.getElementById("adminModalCollectedBy");
       selectEl.innerHTML = collectors.map((c) => `<option value="${escHtml(c)}">${escHtml(c)}</option>`).join("");
 
-      if (existingRecord) {
-        document.getElementById("adminModalTitle").textContent = "Edit Daily Sales Record";
-        document.getElementById("adminModalSub").textContent = `Originally keyed in by ${existingRecord.staffName}`;
-        document.getElementById("adminModalRecordId").value = existingRecord.id;
-        document.getElementById("adminModalDate").value = existingRecord.date;
-        document.getElementById("adminModalShift").value = existingRecord.shift;
-        document.getElementById("adminModalKumoSales").value = existingRecord.kumoSales;
-        document.getElementById("adminModalPanelSales").value = existingRecord.panelSales;
-        document.getElementById("adminModalKumoPatient").value = existingRecord.kumoPatient;
-        document.getElementById("adminModalUnifiedSales").value = existingRecord.unifiedSales;
-        document.getElementById("adminModalUnifiedPatient").value = existingRecord.unifiedPatient;
-        document.getElementById("adminModalTotalSales").value = existingRecord.totalSales;
-        if (!collectors.includes(existingRecord.collectedBy)) {
-          selectEl.innerHTML += `<option value="${escHtml(existingRecord.collectedBy)}">${escHtml(existingRecord.collectedBy)}</option>`;
-        }
-        selectEl.value = existingRecord.collectedBy;
-        document.getElementById("adminModalCollectedAmount").value = existingRecord.collectedAmount;
-        document.getElementById("adminModalRemarks").value = existingRecord.remarks || "";
-      } else {
-        document.getElementById("adminModalTitle").textContent = "Add Daily Sales Record";
-        document.getElementById("adminModalSub").textContent = `Recording as ${state.activeUser.name}`;
-        document.getElementById("adminModalRecordId").value = "";
-        document.getElementById("adminModalDate").value = state.adminSelectedDate || getLocalTodayISO();
-        document.getElementById("adminModalShift").value = "9:00AM - 9:30PM";
-        document.getElementById("adminModalKumoSales").value = "";
-        document.getElementById("adminModalPanelSales").value = "";
-        document.getElementById("adminModalKumoPatient").value = "";
-        document.getElementById("adminModalUnifiedSales").value = "";
-        document.getElementById("adminModalUnifiedPatient").value = "";
-        document.getElementById("adminModalTotalSales").value = "0";
-        selectEl.value = collectors[0] || "DR AZIEHA";
-        document.getElementById("adminModalCollectedAmount").value = "";
-        document.getElementById("adminModalRemarks").value = "";
+      document.getElementById("adminModalTitle").textContent = "Edit Sales Record";
+      document.getElementById("adminModalSub").textContent = `Date: ${parseDateParts(existingRecord.date).ddmmyyyy}`;
+      document.getElementById("adminModalRecordId").value = existingRecord.id;
+      document.getElementById("adminModalDate").value = existingRecord.date;
+      document.getElementById("adminModalShift").value = existingRecord.shift;
+      document.getElementById("adminModalKumoSales").value = existingRecord.kumoSales;
+      document.getElementById("adminModalPanelSales").value = existingRecord.panelSales;
+      document.getElementById("adminModalKumoPatient").value = existingRecord.kumoPatient;
+      document.getElementById("adminModalUnifiedSales").value = existingRecord.unifiedSales;
+      document.getElementById("adminModalUnifiedPatient").value = existingRecord.unifiedPatient;
+      document.getElementById("adminModalTotalSales").value = existingRecord.totalSales;
+      if (!collectors.includes(existingRecord.collectedBy)) {
+        selectEl.innerHTML += `<option value="${escHtml(existingRecord.collectedBy)}">${escHtml(existingRecord.collectedBy)}</option>`;
       }
+      selectEl.value = existingRecord.collectedBy;
+      document.getElementById("adminModalCollectedAmount").value = existingRecord.collectedAmount;
+      document.getElementById("adminModalRemarks").value = existingRecord.remarks || "";
 
       document.getElementById("adminRecordModal").classList.remove("hidden");
     }
@@ -3206,9 +2676,10 @@
     }
 
     /* ========================================================================
-       5. EXPORT & SPREADSHEET HELPERS
+       6. EXPORT & SPREADSHEET HELPERS
        ======================================================================== */
-    function buildSpreadsheetMatrix(rows) {
+    function downloadCsvSheet() {
+      const rows = getFilteredSheetReports();
       const headers = [
         "Date",
         "Day",
@@ -3222,36 +2693,31 @@
         "Collected By",
         "Collected Amount (RM)",
         "Keyed In By",
-        "Remarks",
-        "Updated At"
+        "Remarks"
       ];
 
-      const dataRows = rows.map((r) => {
-        const { dayName, ddmmyyyy } = parseDateParts(r.date);
-        return [
-          ddmmyyyy,
-          dayName,
-          r.shift || "",
-          fmtRM(r.kumoSales),
-          fmtRM(r.panelSales),
-          String(Number(r.kumoPatient) || 0),
-          fmtRM(r.unifiedSales),
-          String(Number(r.unifiedPatient) || 0),
-          fmtRM(r.totalSales),
-          r.collectedBy || "",
-          fmtRM(r.collectedAmount),
-          r.staffName || "",
-          r.remarks || "",
-          r.updatedAt || ""
-        ];
-      });
+      const matrix = [
+        headers,
+        ...rows.map((r) => {
+          const { dayName, ddmmyyyy } = parseDateParts(r.date);
+          return [
+            ddmmyyyy,
+            dayName,
+            r.shift || "",
+            fmtRM(r.kumoSales),
+            fmtRM(r.panelSales),
+            String(Number(r.kumoPatient) || 0),
+            fmtRM(r.unifiedSales),
+            String(Number(r.unifiedPatient) || 0),
+            fmtRM(r.totalSales),
+            r.collectedBy || "",
+            fmtRM(r.collectedAmount),
+            r.staffName || "",
+            r.remarks || ""
+          ];
+        })
+      ];
 
-      return [headers, ...dataRows];
-    }
-
-    function downloadCsvSheet() {
-      const rows = getFilteredSheetReports();
-      const matrix = buildSpreadsheetMatrix(rows);
       const csvContent = matrix
         .map((row) =>
           row
@@ -3267,52 +2733,35 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `clinic_sales_sheet_${getLocalTodayISO()}.csv`;
+      a.download = `klinik_prime_medic_sales_${getLocalTodayISO()}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast("CSV downloaded — ready for Excel or Google Sheets!");
-    }
-
-    function copyTsvForGoogleSheets() {
-      const rows = getFilteredSheetReports();
-      const matrix = buildSpreadsheetMatrix(rows);
-      const tsv = matrix.map((r) => r.map((c) => String(c ?? "").replace(/\t|\n/g, " ")).join("\t")).join("\n");
-      copyTextToClipboard(tsv, "Rows copied! Open Google Sheets and press Ctrl+V / Paste.");
+      showToast("CSV downloaded!");
     }
 
     /* ========================================================================
-       6. EVENT LISTENERS
+       7. EVENT LISTENERS
        ======================================================================== */
     function bindEvents() {
-      // Cloud Sync & External Backend Setup Modal Triggers
-      document.getElementById("openCloudSyncTopBtn").addEventListener("click", openCloudSyncModal);
-      document.getElementById("loginCloudSetupBtn").addEventListener("click", openCloudSyncModal);
       document.getElementById("openCloudSyncAdminBtn").addEventListener("click", openCloudSyncModal);
       document.getElementById("cloudSyncCloseBtn").addEventListener("click", closeCloudSyncModal);
 
       document.getElementById("manualSyncNowBtn").addEventListener("click", async () => {
-        showToast("Syncing with Google Sheet...");
+        showToast("Refreshing from Google Sheet...");
         try {
           await dbModule.pullFromGoogleSheet(false);
-          showToast("Synced latest data from Google Sheet!");
+          showToast("Synced latest records!");
         } catch (_) {
-          showToast("Could not reach Google Sheet. Check URL or connection.");
+          showToast("Could not reach Google Sheet. Check connection.");
         }
-      });
-
-      document.querySelectorAll("[data-synctab]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.cloudSyncTab = btn.dataset.synctab;
-          renderCloudSyncModal();
-        });
       });
 
       document.getElementById("copyAppsScriptBtn").addEventListener("click", () => {
         copyTextToClipboard(
           GOOGLE_APPS_SCRIPT_CODE,
-          "Apps Script copied! Paste into Extensions > Apps Script in Google Sheets."
+          "Apps Script copied!"
         );
       });
 
@@ -3331,10 +2780,10 @@
           await dbModule.configureGoogleSheetSync(url);
           renderCloudSyncModal();
           renderAppShell();
-          showToast("Connected to Google Sheet 2-Way Backend!");
-        } catch (err) {
+          showToast("Connected to Google Sheet!");
+        } catch (_) {
           renderCloudSyncModal();
-          showToast("Saved URL, but test pull failed — ensure Web App access is set to 'Anyone'.");
+          showToast("Saved URL, but test pull failed — ensure Web App access is 'Anyone'.");
         } finally {
           btn.textContent = prevLabel;
           btn.disabled = false;
@@ -3343,11 +2792,11 @@
 
       async function handlePushAllRecordsToSheet() {
         try {
-          showToast("Pushing all records to Google Sheet...");
+          showToast("Pushing records to Google Sheet...");
           await dbModule.pushAllToGoogleSheet();
-          showToast("All records pushed to Daily_Sales_Sheet!");
+          showToast("All records synced to Google Sheet!");
         } catch (err) {
-          showToast(err.message || "Push failed — check Google Apps Script deployment.");
+          showToast(err.message || "Push failed.");
         }
       }
 
@@ -3358,42 +2807,20 @@
         await dbModule.disconnectExternalCloud();
         renderCloudSyncModal();
         renderAppShell();
-        showToast("Disconnected Google Sheet sync (local data preserved).");
+        showToast("Disconnected Google Sheet sync.");
       });
 
       function handleCopyStaffLink() {
         const link = buildStaffAutoConnectLink();
         if (!link) {
-          showToast("Connect Google Sheet or Firebase first.");
+          showToast("Connect Google Sheet first.");
           return;
         }
-        copyTextToClipboard(link, "Pre-connected Staff App Link copied! Share on WhatsApp.");
+        copyTextToClipboard(link, "Auto-Connect App Link copied!");
       }
 
       document.getElementById("copyGsheetStaffLinkBtn").addEventListener("click", handleCopyStaffLink);
-      document.getElementById("copyFirebaseStaffLinkBtn").addEventListener("click", handleCopyStaffLink);
       document.getElementById("adminCopyStaffSyncLinkBtn").addEventListener("click", handleCopyStaffLink);
-
-      document.getElementById("customFirebaseForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const rawConfig = document.getElementById("customFirebaseConfigInput").value;
-        const customAppId = document.getElementById("customFirebaseAppIdInput").value;
-        try {
-          await dbModule.configureCustomFirebase(rawConfig, customAppId);
-          renderCloudSyncModal();
-          renderAppShell();
-          showToast("Connected to Custom Firebase Cloud DB!");
-        } catch (err) {
-          showToast(err.message || "Invalid Firebase config — ensure Anonymous Auth & Firestore are enabled.");
-        }
-      });
-
-      document.getElementById("clearCustomFirebaseBtn").addEventListener("click", async () => {
-        await dbModule.disconnectExternalCloud();
-        renderCloudSyncModal();
-        renderAppShell();
-        showToast("Disconnected custom Firebase (local data preserved).");
-      });
 
       document.getElementById("togglePinBtn").addEventListener("click", (e) => {
         const pinIn = document.getElementById("loginPinInput");
@@ -3401,14 +2828,6 @@
         pinIn.type = isPw ? "text" : "password";
         pinIn.inputMode = isPw ? "text" : "numeric";
         e.currentTarget.textContent = isPw ? "Hide" : "Show";
-      });
-
-      document.querySelectorAll(".quick-login-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.getElementById("loginIdInput").value = btn.dataset.id || "";
-          document.getElementById("loginPinInput").value = btn.dataset.pin || "";
-          document.getElementById("loginPinInput").focus();
-        });
       });
 
       document.getElementById("loginForm").addEventListener("submit", (e) => {
@@ -3425,7 +2844,7 @@
         );
 
         if (!match) {
-          errEl.textContent = "Invalid Login ID or PIN. Please check and try again.";
+          errEl.textContent = "Invalid Login ID or PIN.";
           errEl.classList.remove("hidden");
           return;
         }
@@ -3445,10 +2864,12 @@
 
         document.getElementById("loginPinInput").value = "";
         if (match.role === "staff") {
+          state.staffTab = "entry";
+          state.staffSelectedDate = getLocalTodayISO();
           resetStaffForm();
         }
         renderAppShell();
-        showToast(`Signed in as ${match.name}`);
+        showToast(`Welcome, ${match.name}`);
       });
 
       document.getElementById("logoutBtn").addEventListener("click", () => {
@@ -3456,6 +2877,45 @@
         renderAppShell();
       });
 
+      /* Staff Tabs & History Date Navigation */
+      document.querySelectorAll("[data-stafftab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.staffTab = btn.dataset.stafftab;
+          renderStaffInterface();
+        });
+      });
+
+      document.getElementById("staffPrevDayBtn").addEventListener("click", () => {
+        state.staffSelectedDate = shiftISOByDays(state.staffSelectedDate, -1);
+        renderStaffHistoryTab();
+      });
+
+      document.getElementById("staffNextDayBtn").addEventListener("click", () => {
+        state.staffSelectedDate = shiftISOByDays(state.staffSelectedDate, 1);
+        renderStaffHistoryTab();
+      });
+
+      document.getElementById("staffTodayBtn").addEventListener("click", () => {
+        state.staffSelectedDate = getLocalTodayISO();
+        renderStaffHistoryTab();
+      });
+
+      document.getElementById("staffHistoryDatePicker").addEventListener("change", (e) => {
+        if (e.target.value) {
+          state.staffSelectedDate = e.target.value;
+          renderStaffHistoryTab();
+        }
+      });
+
+      document.getElementById("staffJumpLatestBtn").addEventListener("click", (e) => {
+        const latest = e.currentTarget.dataset.latest;
+        if (latest) {
+          state.staffSelectedDate = latest;
+          renderStaffHistoryTab();
+        }
+      });
+
+      /* Staff Entry Form */
       document.querySelectorAll(".shift-preset-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.getElementById("staffShift").value = btn.dataset.shift;
@@ -3477,19 +2937,10 @@
         document.getElementById("staffCollectedAmount").value = uVal || "0";
       });
 
-      document.getElementById("staffFocusAmountBtn").addEventListener("click", () => {
-        const amtInput = document.getElementById("staffCollectedAmount");
-        amtInput.value = "";
-        amtInput.focus();
-      });
-
-      document.getElementById("staffCancelEditBtn").addEventListener("click", resetStaffForm);
-
       document.getElementById("staffEntryForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!state.activeUser) return;
 
-        const editingId = document.getElementById("staffEditingRecordId").value;
         const date = document.getElementById("staffDate").value;
         const shift = document.getElementById("staffShift").value.trim() || "9:00AM - 9:30PM";
         const kumoSales = parseFloat(document.getElementById("staffKumoSales").value) || 0;
@@ -3503,10 +2954,8 @@
         const remarks = document.getElementById("staffRemarks").value.trim();
 
         const nowISO = new Date().toISOString();
-        const existing = editingId ? dbModule.getReports().find((r) => r.id === editingId) : null;
-
         const record = {
-          id: editingId || `rep_${date}_${Date.now()}`,
+          id: `rep_${date}_${Date.now()}`,
           date,
           shift,
           kumoSales,
@@ -3520,17 +2969,20 @@
           remarks,
           staffId: state.activeUser.loginId,
           staffName: state.activeUser.name,
-          createdAt: existing ? existing.createdAt : nowISO,
+          createdAt: nowISO,
           updatedAt: nowISO
         };
 
         await dbModule.saveReport(record);
+        state.staffSelectedDate = date;
+        state.staffTab = "history";
         resetStaffForm();
         renderStaffInterface();
-        showToast(editingId ? "Report updated!" : "Daily report submitted!");
+        showToast("Daily report submitted!");
       });
 
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
+      /* Admin Tabs & Date Navigation */
+      document.querySelectorAll("#adminView .tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.adminTab = btn.dataset.tab;
           renderAdminInterface();
@@ -3567,10 +3019,6 @@
         }
       });
 
-      document.getElementById("adminNewEntryBtn").addEventListener("click", () => {
-        openAdminRecordModal(null);
-      });
-
       document.getElementById("adminModalCloseBtn").addEventListener("click", closeAdminRecordModal);
       document.getElementById("adminModalCancelBtn").addEventListener("click", closeAdminRecordModal);
       document.getElementById("adminModalKumoSales").addEventListener("input", updateAdminModalTotal);
@@ -3578,8 +3026,11 @@
 
       document.getElementById("adminRecordForm").addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (!state.activeUser || state.activeUser.role !== "admin") return;
+
         const editingId = document.getElementById("adminModalRecordId").value;
         const existing = editingId ? dbModule.getReports().find((r) => r.id === editingId) : null;
+        if (!existing) return;
 
         const date = document.getElementById("adminModalDate").value;
         const shift = document.getElementById("adminModalShift").value.trim() || "9:00AM - 9:30PM";
@@ -3593,9 +3044,8 @@
         const collectedAmount = parseFloat(document.getElementById("adminModalCollectedAmount").value) || 0;
         const remarks = document.getElementById("adminModalRemarks").value.trim();
 
-        const nowISO = new Date().toISOString();
         const record = {
-          id: editingId || `rep_${date}_${Date.now()}`,
+          ...existing,
           date,
           shift,
           kumoSales,
@@ -3607,17 +3057,13 @@
           collectedBy,
           collectedAmount,
           remarks,
-          staffId: existing ? existing.staffId : state.activeUser.loginId,
-          staffName: existing ? existing.staffName : state.activeUser.name,
-          createdAt: existing ? existing.createdAt : nowISO,
-          updatedAt: nowISO
+          updatedAt: new Date().toISOString()
         };
 
         await dbModule.saveReport(record);
-        state.adminSelectedDate = date;
         closeAdminRecordModal();
         renderAdminInterface();
-        showToast("Sales record saved!");
+        showToast("Record updated!");
       });
 
       ["sheetFilterMonth", "sheetFilterCollector", "sheetFilterStaff"].forEach((id) => {
@@ -3632,7 +3078,6 @@
       });
 
       document.getElementById("exportCsvBtn").addEventListener("click", downloadCsvSheet);
-      document.getElementById("copySheetTsvBtn").addEventListener("click", copyTsvForGoogleSheets);
 
       document.getElementById("downloadJsonBackupBtn").addEventListener("click", () => {
         const jsonStr = dbModule.exportData();
@@ -3645,7 +3090,7 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast("Full JSON backup downloaded!");
+        showToast("Backup downloaded!");
       });
 
       document.getElementById("restoreJsonInput").addEventListener("change", async (e) => {
@@ -3655,8 +3100,8 @@
           const text = await file.text();
           await dbModule.importData(text);
           renderAdminInterface();
-          showToast("Backup restored cleanly!");
-        } catch (err) {
+          showToast("Backup restored!");
+        } catch (_) {
           showToast("Restore failed: invalid backup JSON file.");
         }
         e.target.value = "";
@@ -3665,6 +3110,7 @@
       document.getElementById("addStaffForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = document.getElementById("newStaffName").value.trim();
+        const role = document.getElementById("newStaffRole").value === "viewer" ? "viewer" : "staff";
         const loginId = document.getElementById("newStaffLoginId").value.trim().toLowerCase();
         const pin = document.getElementById("newStaffPin").value.trim();
         if (!name || !loginId || !pin) return;
@@ -3678,14 +3124,14 @@
 
         const updatedAccounts = [
           ...(cur.accounts || []),
-          { id: `acc_${loginId}_${Date.now()}`, name, loginId, pin, role: "staff", active: true }
+          { id: `acc_${loginId}_${Date.now()}`, name, loginId, pin, role, active: true }
         ];
 
         await dbModule.saveSettings({ ...cur, accounts: updatedAccounts });
         document.getElementById("newStaffName").value = "";
         document.getElementById("newStaffLoginId").value = "";
         document.getElementById("newStaffPin").value = "";
-        showToast(`Added staff account for ${name}!`);
+        showToast(`Added account for ${name}!`);
       });
 
       document.getElementById("addCollectorForm").addEventListener("submit", async (e) => {
@@ -3697,7 +3143,7 @@
           await dbModule.saveSettings({ ...cur, collectors: [...(cur.collectors || []), raw] });
         }
         document.getElementById("newCollectorName").value = "";
-        showToast(`Added ${raw} to collector list!`);
+        showToast(`Added ${raw}!`);
       });
 
       document.getElementById("adminSecurityForm").addEventListener("submit", async (e) => {
@@ -3732,14 +3178,17 @@
         const action = btn.dataset.action;
         const id = btn.dataset.id;
 
-        if (action === "copy-report") {
-          const rec = dbModule.getReports().find((r) => r.id === id);
-          if (rec) copyTextToClipboard(buildClinicReportText(rec), "Clinic report copied for WhatsApp!");
-        } else if (action === "jump-date") {
+        if (action === "jump-date") {
           const targetDate = btn.dataset.date;
           if (targetDate) {
             state.adminSelectedDate = targetDate;
             renderAdminDailyTab();
+          }
+        } else if (action === "staff-jump-date") {
+          const targetDate = btn.dataset.date;
+          if (targetDate) {
+            state.staffSelectedDate = targetDate;
+            renderStaffHistoryTab();
           }
         } else if (action === "open-day") {
           const targetDate = btn.dataset.date;
@@ -3748,19 +3197,18 @@
             state.adminTab = "daily";
             renderAdminInterface();
           }
-        } else if (action === "staff-edit") {
-          const rec = dbModule.getReports().find((r) => r.id === id);
-          if (rec) loadRecordIntoStaffForm(rec);
         } else if (action === "admin-edit") {
+          if (!state.activeUser || state.activeUser.role !== "admin") return;
           const rec = dbModule.getReports().find((r) => r.id === id);
           if (rec) openAdminRecordModal(rec);
         } else if (action === "admin-delete") {
+          if (!state.activeUser || state.activeUser.role !== "admin") return;
           const rec = dbModule.getReports().find((r) => r.id === id);
           if (!rec) return;
           const { ddmmyyyy } = parseDateParts(rec.date);
           openConfirmModal(
             "Delete Sales Record?",
-            `Remove the ${ddmmyyyy} entry (Total Sales RM ${fmtRM(rec.totalSales)}) keyed in by ${rec.staffName}?`,
+            `Remove the ${ddmmyyyy} entry (Total Sales RM ${fmtRM(rec.totalSales)})?`,
             async () => {
               await dbModule.removeReport(rec.id);
               showToast("Record deleted.");
@@ -3772,7 +3220,7 @@
             acc.id === id ? { ...acc, active: acc.active === false } : acc
           );
           await dbModule.saveSettings({ ...cur, accounts: updatedAccounts });
-          showToast("Staff status updated.");
+          showToast("Account status updated.");
         } else if (action === "remove-collector") {
           const colName = btn.dataset.name;
           const cur = dbModule.getSettings();
@@ -3788,28 +3236,15 @@
     }
 
     /* ========================================================================
-       7. BOOTSTRAP
+       8. PWA ICON & HOME-SCREEN MANIFEST
        ======================================================================== */
-    loadSavedSession();
-    bindEvents();
-    dbModule.init(() => {
-      renderAppShell();
-    });
-  </script>
-
-  <script>
-    /* ========================================================================
-       8. PWA ICON, MANIFEST & INSTALL PROMPT CONTROLLER
-       ======================================================================== */
-    (() => {
-      let deferredInstallPrompt = null;
-
+    (async () => {
       function generateClinicIconDataUrl(size) {
         const canvas = document.createElement("canvas");
         canvas.width = size;
         canvas.height = size;
         const ctx = canvas.getContext("2d");
-        if (!ctx) return "";
+        if (!ctx) return Promise.resolve("");
 
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, size, size);
@@ -3832,22 +3267,18 @@
         });
       }
 
-      async function setupPwaAssets() {
-        const icon192 = await generateClinicIconDataUrl(192);
-        const icon512 = await generateClinicIconDataUrl(512);
-        if (!icon192) return;
-
+      const icon192 = await generateClinicIconDataUrl(192);
+      const icon512 = await generateClinicIconDataUrl(512);
+      if (icon192) {
         const fav = document.getElementById("pwaFavicon");
         const apple = document.getElementById("pwaAppleIcon");
         if (fav) fav.href = icon192;
         if (apple) apple.href = icon192;
 
-        const startUrl = window.location.href.split("#")[0];
         const manifest = {
           name: "Klinik Prime Medic — Daily Sales & Collection",
           short_name: "Prime Medic",
-          description: "Daily Shift Sales & Doctor Collection Portal for Klinik Prime Medic",
-          start_url: startUrl,
+          start_url: window.location.href.split("#")[0],
           display: "standalone",
           orientation: "portrait",
           background_color: "#f1f5f9",
@@ -3857,56 +3288,22 @@
             { src: icon512 || icon192, sizes: "512x512", type: "image/png", purpose: "any maskable" }
           ]
         };
-
         const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
         const link = document.createElement("link");
         link.rel = "manifest";
         link.href = URL.createObjectURL(blob);
         document.head.appendChild(link);
       }
-
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        const box = document.getElementById("nativeInstallPromptBox");
-        if (box) box.classList.remove("hidden");
-      });
-
-      const installBtn = document.getElementById("installAppBtn");
-      const modal = document.getElementById("installAppModal");
-      const closeBtn = document.getElementById("installModalCloseBtn");
-      const nativeBtn = document.getElementById("triggerNativeInstallBtn");
-
-      if (installBtn && modal) {
-        installBtn.addEventListener("click", async () => {
-          if (deferredInstallPrompt) {
-            deferredInstallPrompt.prompt();
-            await deferredInstallPrompt.userChoice;
-            deferredInstallPrompt = null;
-            document.getElementById("nativeInstallPromptBox")?.classList.add("hidden");
-            return;
-          }
-          modal.classList.remove("hidden");
-        });
-      }
-
-      if (nativeBtn) {
-        nativeBtn.addEventListener("click", async () => {
-          if (!deferredInstallPrompt) return;
-          deferredInstallPrompt.prompt();
-          await deferredInstallPrompt.userChoice;
-          deferredInstallPrompt = null;
-          document.getElementById("nativeInstallPromptBox")?.classList.add("hidden");
-          modal.classList.add("hidden");
-        });
-      }
-
-      if (closeBtn && modal) {
-        closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
-      }
-
-      setupPwaAssets();
     })();
+
+    /* ========================================================================
+       9. BOOTSTRAP
+       ======================================================================== */
+    loadSavedSession();
+    bindEvents();
+    dbModule.init(() => {
+      renderAppShell();
+    });
   </script>
 </body>
 </html>
