@@ -517,37 +517,122 @@
       flex-wrap: wrap;
     }
 
-    /* Admin Tabs */
+    /* Navigation Tabs (Responsive & Non-Overlapping) */
     .tabs-bar {
-      display: flex;
-      gap: 6px;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 5px;
       background: #e2e8f0;
       padding: 5px;
       border-radius: var(--radius-md);
       margin-bottom: 18px;
-      overflow-x: auto;
     }
 
     .tab-btn {
-      flex: 1;
-      min-width: 120px;
+      min-width: 0;
+      width: 100%;
       min-height: 40px;
       border: none;
       border-radius: 10px;
       background: transparent;
       color: var(--text-secondary);
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       cursor: pointer;
-      padding: 8px 12px;
+      padding: 8px 6px;
       transition: all 0.15s;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
     }
 
     .tab-btn.active {
       background: #fff;
       color: var(--primary);
       box-shadow: var(--shadow-sm);
+    }
+
+    /* Interactive Browse Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cal-month-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .cal-weekdays,
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-dow {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 0;
+      text-transform: uppercase;
+    }
+
+    .cal-day {
+      position: relative;
+      min-height: 38px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 2px;
+      transition: all 0.12s ease;
+    }
+
+    .cal-day:hover {
+      border-color: var(--primary);
+    }
+
+    .cal-day.today {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cal-day.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: transparent;
+      margin-top: 2px;
+    }
+
+    .cal-day.has-record .cal-dot {
+      background: var(--primary);
+    }
+
+    .cal-day.selected.has-record .cal-dot {
+      background: #ffffff;
     }
 
     /* KPI Summary Grid */
@@ -820,22 +905,49 @@
   <main id="staffView" class="container-narrow hidden">
     <nav class="tabs-bar" aria-label="Staff sections">
       <button type="button" class="tab-btn active" data-stafftab="entry">Key In Sales</button>
-      <button type="button" class="tab-btn" data-stafftab="history">Daily View</button>
+      <button type="button" class="tab-btn" data-stafftab="history">Calendar &amp; View</button>
     </nav>
 
     <!-- STAFF TAB 1: KEY IN SALES -->
     <section id="staffPaneEntry">
+      <!-- Shown when Today already has a submitted entry (quick 1-tap edit) -->
+      <div
+        id="staffTodayExistingBanner"
+        class="card hidden"
+        style="background:var(--bg-primary-soft); border-color:#99f6e4; padding:12px 14px;"
+      ></div>
+
+      <!-- Shown while Staff is actively editing Today's record -->
+      <div
+        id="staffEditingBanner"
+        class="card hidden"
+        style="background:var(--bg-warning-soft); border-color:#fde68a; padding:12px 14px;"
+      >
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div style="font-size:0.84rem; font-weight:700; color:#92400e;">
+            Editing Today&rsquo;s Submitted Entry
+          </div>
+          <button type="button" id="staffCancelEditBtn" class="btn btn-secondary btn-sm" style="min-height:30px; padding:3px 10px;">
+            Cancel Edit
+          </button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Key In Daily Sales</h2>
+            <h2 id="staffFormTitle" class="card-title">Key In Daily Sales</h2>
             <p class="card-subtitle">
               Klinik Prime Medic &bull; Recording as <strong id="staffIdentityLabel" style="color:var(--primary);"></strong>
             </p>
           </div>
+          <button type="button" id="staffGoHistoryBtn" class="btn btn-soft btn-sm">
+            Browse Past Dates
+          </button>
         </div>
 
         <form id="staffEntryForm" class="form-grid">
+          <input type="hidden" id="staffEditingRecordId" value="" />
           <div class="grid-2">
             <div class="field">
               <label for="staffDate">Date</label>
@@ -942,23 +1054,48 @@
       </div>
     </section>
 
-    <!-- STAFF TAB 2: DAILY VIEW (READ-ONLY PREVIOUS DAYS & TODAY) -->
+    <!-- STAFF TAB 2: CALENDAR & DAILY VIEW (VIEW PAST DATES + EDIT TODAY) -->
     <section id="staffPaneHistory" class="hidden">
       <div class="card" style="padding: 14px 16px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <div class="cal-header">
+          <button type="button" id="staffCalPrevMonthBtn" class="btn btn-secondary btn-sm" aria-label="Previous month">&lsaquo;</button>
+          <div id="staffCalMonthLabel" class="cal-month-title"></div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="staffTodayBtn" class="btn btn-soft btn-sm">Today</button>
+            <button type="button" id="staffCalNextMonthBtn" class="btn btn-secondary btn-sm" aria-label="Next month">&rsaquo;</button>
+          </div>
+        </div>
+
+        <div class="cal-weekdays" aria-hidden="true">
+          <div class="cal-dow">Sun</div>
+          <div class="cal-dow">Mon</div>
+          <div class="cal-dow">Tue</div>
+          <div class="cal-dow">Wed</div>
+          <div class="cal-dow">Thu</div>
+          <div class="cal-dow">Fri</div>
+          <div class="cal-dow">Sat</div>
+        </div>
+        <div id="staffCalendarGrid" class="cal-grid"></div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <button type="button" id="staffPrevDayBtn" class="btn btn-secondary btn-sm">&larr; Prev</button>
-            <input id="staffHistoryDatePicker" type="date" class="input" style="width:auto; min-height:38px; padding:6px 10px; font-weight:700;" />
+            <input id="staffHistoryDatePicker" type="date" class="input" style="width:auto; min-height:36px; padding:5px 10px; font-weight:700;" />
             <button type="button" id="staffNextDayBtn" class="btn btn-secondary btn-sm">Next &rarr;</button>
-            <button type="button" id="staffTodayBtn" class="btn btn-soft btn-sm">Today</button>
           </div>
           <button type="button" id="staffJumpLatestBtn" class="btn btn-secondary btn-sm hidden"></button>
         </div>
       </div>
 
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-        <h2 id="staffHistoryHeading" style="margin:0; font-size:1.12rem; font-weight:800; color:var(--text-main);"></h2>
-        <span id="staffHistoryShiftBadge" class="tag tag-teal"></span>
+        <div>
+          <h2 id="staffHistoryHeading" style="margin:0; font-size:1.12rem; font-weight:800; color:var(--text-main);"></h2>
+          <div style="margin-top:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span id="staffHistoryShiftBadge" class="tag tag-teal"></span>
+            <span id="staffHistoryAccessBadge" class="tag tag-slate"></span>
+          </div>
+        </div>
+        <div id="staffEditTodayWrap" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
       </div>
 
       <div id="staffHistoryKpis" class="kpi-grid"></div>
@@ -974,7 +1111,7 @@
     <nav class="tabs-bar" aria-label="Admin sections">
       <button type="button" class="tab-btn active" data-tab="daily">Daily View</button>
       <button type="button" class="tab-btn" data-tab="sheet">Master View</button>
-      <button type="button" class="tab-btn" data-tab="team">Team &amp; Settings</button>
+      <button type="button" class="tab-btn" data-tab="team">Settings</button>
     </nav>
 
     <!-- TAB 1: PARTICULAR DAY VIEW -->
@@ -2079,11 +2216,18 @@
       activeUser: null,
       staffTab: "entry",
       staffSelectedDate: getLocalTodayISO(),
+      staffCalendarMonth: getLocalTodayISO().slice(0, 7),
       adminTab: "daily",
       adminSelectedDate: getLocalTodayISO(),
       confirmActionCallback: null,
       toastTimer: null
     };
+
+    function shiftMonthISO(yyyyMm, deltaMonths) {
+      const parts = (yyyyMm || getLocalTodayISO().slice(0, 7)).split("-").map(Number);
+      const dt = new Date(parts[0], parts[1] - 1 + deltaMonths, 1);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+    }
 
     function buildStaffAutoConnectLink() {
       const conn = dbModule.getCloudConnection();
@@ -2374,7 +2518,10 @@
     }
 
     function resetStaffForm() {
-      document.getElementById("staffDate").value = getLocalTodayISO();
+      document.getElementById("staffEditingRecordId").value = "";
+      const dateInput = document.getElementById("staffDate");
+      dateInput.readOnly = false;
+      dateInput.value = getLocalTodayISO();
       document.getElementById("staffShift").value = "9:00AM - 9:30PM";
       document.getElementById("staffKumoSales").value = "";
       document.getElementById("staffPanelSales").value = "";
@@ -2383,14 +2530,118 @@
       document.getElementById("staffUnifiedPatient").value = "";
       document.getElementById("staffCollectedAmount").value = "";
       document.getElementById("staffRemarks").value = "";
+      document.getElementById("staffFormTitle").textContent = "Key In Daily Sales";
+      document.getElementById("staffSubmitBtn").textContent = "Submit Daily Report";
+      document.getElementById("staffEditingBanner").classList.add("hidden");
 
       const collectors = dbModule.getSettings().collectors || DEFAULT_SETTINGS.collectors;
       document.getElementById("staffCollectedBy").value = collectors[0] || "DR AZIEHA";
       renderStaffCollectorButtons();
       updateStaffTotalDisplay();
+      renderStaffTodayNotice();
+    }
+
+    function startStaffEditTodayRecord(recordId) {
+      const todayISO = getLocalTodayISO();
+      const rec = dbModule.getReports().find((r) => r.id === recordId && r.date === todayISO);
+      if (!rec) {
+        showToast("Only today's entry can be edited by staff.");
+        return;
+      }
+
+      document.getElementById("staffEditingRecordId").value = rec.id;
+      const dateInput = document.getElementById("staffDate");
+      dateInput.value = rec.date;
+      dateInput.readOnly = true;
+      document.getElementById("staffShift").value = rec.shift || "9:00AM - 9:30PM";
+      document.getElementById("staffKumoSales").value = rec.kumoSales;
+      document.getElementById("staffPanelSales").value = rec.panelSales;
+      document.getElementById("staffKumoPatient").value = rec.kumoPatient;
+      document.getElementById("staffUnifiedSales").value = rec.unifiedSales;
+      document.getElementById("staffUnifiedPatient").value = rec.unifiedPatient;
+      document.getElementById("staffCollectedBy").value = rec.collectedBy || "DR AZIEHA";
+      document.getElementById("staffCollectedAmount").value = rec.collectedAmount;
+      document.getElementById("staffRemarks").value = rec.remarks || "";
+
+      document.getElementById("staffFormTitle").textContent = "Edit Today's Sales";
+      document.getElementById("staffSubmitBtn").textContent = "Update Today's Report";
+      document.getElementById("staffEditingBanner").classList.remove("hidden");
+      document.getElementById("staffTodayExistingBanner").classList.add("hidden");
+
+      state.staffTab = "entry";
+      renderStaffInterface();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderStaffTodayNotice() {
+      const banner = document.getElementById("staffTodayExistingBanner");
+      const editingId = document.getElementById("staffEditingRecordId").value;
+      const todayISO = getLocalTodayISO();
+      const todayReports = dbModule.getReports().filter((r) => r.date === todayISO);
+
+      if (editingId || todayReports.length === 0) {
+        banner.classList.add("hidden");
+        banner.innerHTML = "";
+        return;
+      }
+
+      const buttonsHtml = todayReports
+        .map((r) => {
+          const label = todayReports.length > 1 ? `Edit (${escHtml(r.shift)})` : "Edit Today's Entry";
+          return `<button type="button" class="btn btn-primary btn-sm" style="min-height:32px; padding:4px 10px;" data-action="staff-edit-today" data-id="${escHtml(r.id)}">${label}</button>`;
+        })
+        .join("");
+
+      banner.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div style="font-size:0.84rem; font-weight:700; color:var(--primary);">
+            Today&rsquo;s sales entry is recorded (RM ${fmtRM(todayReports.reduce((s, r) => s + (Number(r.totalSales) || 0), 0))}).
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">${buttonsHtml}</div>
+        </div>
+      `;
+      banner.classList.remove("hidden");
+    }
+
+    function renderStaffCalendar() {
+      const monthStr = state.staffCalendarMonth || state.staffSelectedDate.slice(0, 7);
+      const [year, month] = monthStr.split("-").map(Number);
+      const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      document.getElementById("staffCalMonthLabel").textContent = `${monthNames[month - 1] || ""} ${year}`;
+
+      const firstDayIndex = new Date(year, month - 1, 1).getDay();
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const todayISO = getLocalTodayISO();
+      const recordedSet = new Set(dbModule.getReports().map((r) => r.date));
+
+      const cells = [];
+      for (let i = 0; i < firstDayIndex; i++) {
+        cells.push(`<div></div>`);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const classes = ["cal-day"];
+        if (iso === todayISO) classes.push("today");
+        if (iso === state.staffSelectedDate) classes.push("selected");
+        if (recordedSet.has(iso)) classes.push("has-record");
+
+        cells.push(
+          `<button type="button" class="${classes.join(" ")}" data-caldate="${iso}">
+            <span>${d}</span>
+            <span class="cal-dot"></span>
+          </button>`
+        );
+      }
+
+      document.getElementById("staffCalendarGrid").innerHTML = cells.join("");
     }
 
     function renderStaffHistoryTab() {
+      renderStaffCalendar();
       renderCleanDayView({
         selectedDate: state.staffSelectedDate,
         datePickerId: "staffHistoryDatePicker",
@@ -2401,6 +2652,25 @@
         remarksId: "staffHistoryRemarks",
         jumpActionName: "staff-jump-date"
       });
+
+      const todayISO = getLocalTodayISO();
+      const isToday = state.staffSelectedDate === todayISO;
+      const dayReports = dbModule.getReports().filter((r) => r.date === state.staffSelectedDate);
+      const accessBadge = document.getElementById("staffHistoryAccessBadge");
+      const editWrap = document.getElementById("staffEditTodayWrap");
+
+      if (isToday) {
+        accessBadge.textContent = "Today (Editable)";
+        editWrap.innerHTML = dayReports
+          .map((r) => {
+            const label = dayReports.length > 1 ? `Edit (${escHtml(r.shift)})` : "Edit Today's Entry";
+            return `<button type="button" class="btn btn-primary btn-sm" data-action="staff-edit-today" data-id="${escHtml(r.id)}">${label}</button>`;
+          })
+          .join("");
+      } else {
+        accessBadge.textContent = "Past Date (View Only)";
+        editWrap.innerHTML = "";
+      }
     }
 
     function renderStaffInterface() {
@@ -2416,6 +2686,7 @@
       }
       renderStaffCollectorButtons();
       updateStaffTotalDisplay();
+      renderStaffTodayNotice();
 
       if (state.staffTab === "history") {
         renderStaffHistoryTab();
@@ -2866,6 +3137,7 @@
         if (match.role === "staff") {
           state.staffTab = "entry";
           state.staffSelectedDate = getLocalTodayISO();
+          state.staffCalendarMonth = state.staffSelectedDate.slice(0, 7);
           resetStaffForm();
         }
         renderAppShell();
@@ -2877,7 +3149,7 @@
         renderAppShell();
       });
 
-      /* Staff Tabs & History Date Navigation */
+      /* Staff Tabs, Browse Calendar & History Date Navigation */
       document.querySelectorAll("[data-stafftab]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.staffTab = btn.dataset.stafftab;
@@ -2885,24 +3157,56 @@
         });
       });
 
+      document.getElementById("staffGoHistoryBtn").addEventListener("click", () => {
+        state.staffTab = "history";
+        renderStaffInterface();
+      });
+
+      document.getElementById("staffCancelEditBtn").addEventListener("click", () => {
+        resetStaffForm();
+        showToast("Edit cancelled.");
+      });
+
+      document.getElementById("staffCalPrevMonthBtn").addEventListener("click", () => {
+        state.staffCalendarMonth = shiftMonthISO(state.staffCalendarMonth, -1);
+        renderStaffCalendar();
+      });
+
+      document.getElementById("staffCalNextMonthBtn").addEventListener("click", () => {
+        state.staffCalendarMonth = shiftMonthISO(state.staffCalendarMonth, 1);
+        renderStaffCalendar();
+      });
+
+      document.getElementById("staffCalendarGrid").addEventListener("click", (e) => {
+        const dayBtn = e.target.closest("[data-caldate]");
+        if (!dayBtn) return;
+        state.staffSelectedDate = dayBtn.dataset.caldate;
+        state.staffCalendarMonth = state.staffSelectedDate.slice(0, 7);
+        renderStaffHistoryTab();
+      });
+
       document.getElementById("staffPrevDayBtn").addEventListener("click", () => {
         state.staffSelectedDate = shiftISOByDays(state.staffSelectedDate, -1);
+        state.staffCalendarMonth = state.staffSelectedDate.slice(0, 7);
         renderStaffHistoryTab();
       });
 
       document.getElementById("staffNextDayBtn").addEventListener("click", () => {
         state.staffSelectedDate = shiftISOByDays(state.staffSelectedDate, 1);
+        state.staffCalendarMonth = state.staffSelectedDate.slice(0, 7);
         renderStaffHistoryTab();
       });
 
       document.getElementById("staffTodayBtn").addEventListener("click", () => {
         state.staffSelectedDate = getLocalTodayISO();
+        state.staffCalendarMonth = state.staffSelectedDate.slice(0, 7);
         renderStaffHistoryTab();
       });
 
       document.getElementById("staffHistoryDatePicker").addEventListener("change", (e) => {
         if (e.target.value) {
           state.staffSelectedDate = e.target.value;
+          state.staffCalendarMonth = state.staffSelectedDate.slice(0, 7);
           renderStaffHistoryTab();
         }
       });
@@ -2911,6 +3215,7 @@
         const latest = e.currentTarget.dataset.latest;
         if (latest) {
           state.staffSelectedDate = latest;
+          state.staffCalendarMonth = latest.slice(0, 7);
           renderStaffHistoryTab();
         }
       });
@@ -2941,7 +3246,13 @@
         e.preventDefault();
         if (!state.activeUser) return;
 
-        const date = document.getElementById("staffDate").value;
+        const editingId = document.getElementById("staffEditingRecordId").value.trim();
+        const todayISO = getLocalTodayISO();
+        const existingTodayRec = editingId
+          ? dbModule.getReports().find((r) => r.id === editingId && r.date === todayISO)
+          : null;
+
+        const date = existingTodayRec ? existingTodayRec.date : document.getElementById("staffDate").value;
         const shift = document.getElementById("staffShift").value.trim() || "9:00AM - 9:30PM";
         const kumoSales = parseFloat(document.getElementById("staffKumoSales").value) || 0;
         const panelSales = parseFloat(document.getElementById("staffPanelSales").value) || 0;
@@ -2954,31 +3265,49 @@
         const remarks = document.getElementById("staffRemarks").value.trim();
 
         const nowISO = new Date().toISOString();
-        const record = {
-          id: `rep_${date}_${Date.now()}`,
-          date,
-          shift,
-          kumoSales,
-          panelSales,
-          kumoPatient,
-          unifiedSales,
-          unifiedPatient,
-          totalSales,
-          collectedBy,
-          collectedAmount,
-          remarks,
-          staffId: state.activeUser.loginId,
-          staffName: state.activeUser.name,
-          createdAt: nowISO,
-          updatedAt: nowISO
-        };
+        const record = existingTodayRec
+          ? {
+              ...existingTodayRec,
+              shift,
+              kumoSales,
+              panelSales,
+              kumoPatient,
+              unifiedSales,
+              unifiedPatient,
+              totalSales,
+              collectedBy,
+              collectedAmount,
+              remarks,
+              staffId: state.activeUser.loginId,
+              staffName: state.activeUser.name,
+              updatedAt: nowISO
+            }
+          : {
+              id: `rep_${date}_${Date.now()}`,
+              date,
+              shift,
+              kumoSales,
+              panelSales,
+              kumoPatient,
+              unifiedSales,
+              unifiedPatient,
+              totalSales,
+              collectedBy,
+              collectedAmount,
+              remarks,
+              staffId: state.activeUser.loginId,
+              staffName: state.activeUser.name,
+              createdAt: nowISO,
+              updatedAt: nowISO
+            };
 
         await dbModule.saveReport(record);
         state.staffSelectedDate = date;
+        state.staffCalendarMonth = date.slice(0, 7);
         state.staffTab = "history";
         resetStaffForm();
         renderStaffInterface();
-        showToast("Daily report submitted!");
+        showToast(existingTodayRec ? "Today's report updated!" : "Daily report submitted!");
       });
 
       /* Admin Tabs & Date Navigation */
@@ -3188,8 +3517,12 @@
           const targetDate = btn.dataset.date;
           if (targetDate) {
             state.staffSelectedDate = targetDate;
+            state.staffCalendarMonth = targetDate.slice(0, 7);
             renderStaffHistoryTab();
           }
+        } else if (action === "staff-edit-today") {
+          if (!state.activeUser || state.activeUser.role !== "staff") return;
+          startStaffEditTodayRecord(id);
         } else if (action === "open-day") {
           const targetDate = btn.dataset.date;
           if (targetDate) {
