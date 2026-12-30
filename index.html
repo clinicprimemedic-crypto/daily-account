@@ -433,91 +433,7 @@
 
     @media (max-width: 440px) {
       .collector-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .collector-btn {
-      min-height: 44px;
-      padding: 9px 10px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-strong);
-      background: #fff;
-      color: var(--text-secondary);
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: all 0.15s;
-      text-align: center;
-    }
-
-    .collector-btn.active {
-      border-color: var(--primary);
-      background: var(--bg-primary-soft);
-      color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
-    }
-
-    /* Total Sales Banner */
-    .total-banner {
-      background: linear-gradient(135deg, #0f766e, #0d9488);
-      color: #fff;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .total-banner-label {
-      font-size: 0.8rem;
-      opacity: 0.9;
-      font-weight: 600;
-    }
-
-    .total-banner-formula {
-      font-size: 0.73rem;
-      opacity: 0.8;
-    }
-
-    .total-banner-value {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    /* Tags */
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .tag-teal {
-      background: var(--bg-primary-soft);
-      color: var(--primary);
-    }
-
-    .tag-slate {
-      background: #e2e8f0;
-      color: #334155;
-    }
-
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* Navigation Tabs (Responsive & Non-Overlapping) */
+    /* Admin & Staff Tabs */
     .tabs-bar {
       display: grid;
       grid-auto-flow: column;
@@ -531,7 +447,6 @@
 
     .tab-btn {
       min-width: 0;
-      width: 100%;
       min-height: 40px;
       border: none;
       border-radius: 10px;
@@ -554,7 +469,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Interactive Browse Calendar */
+    /* Browseable Monthly Calendar */
     .cal-header {
       display: flex;
       align-items: center;
@@ -563,9 +478,9 @@
       margin-bottom: 10px;
     }
 
-    .cal-month-title {
-      font-size: 0.95rem;
+    .cal-title {
       font-weight: 800;
+      font-size: 0.95rem;
       color: var(--text-main);
     }
 
@@ -576,10 +491,10 @@
       gap: 4px;
     }
 
-    .cal-dow {
+    .cal-weekday {
       text-align: center;
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.7rem;
+      font-weight: 800;
       color: var(--text-muted);
       padding: 4px 0;
       text-transform: uppercase;
@@ -588,12 +503,12 @@
     .cal-day {
       position: relative;
       min-height: 38px;
-      border-radius: 9px;
       border: 1px solid transparent;
+      border-radius: 9px;
       background: var(--bg-subtle);
       color: var(--text-main);
-      font-size: 0.84rem;
       font-weight: 700;
+      font-size: 0.83rem;
       font-family: inherit;
       cursor: pointer;
       display: flex;
@@ -601,11 +516,15 @@
       align-items: center;
       justify-content: center;
       padding: 4px 2px;
-      transition: all 0.12s ease;
+      transition: all 0.12s;
     }
 
     .cal-day:hover {
       border-color: var(--primary);
+    }
+
+    .cal-day.muted {
+      opacity: 0.35;
     }
 
     .cal-day.today {
@@ -615,7 +534,7 @@
 
     .cal-day.selected {
       background: var(--primary);
-      color: #ffffff;
+      color: #fff;
       border-color: var(--primary);
     }
 
@@ -623,15 +542,11 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: transparent;
+      background: #0d9488;
       margin-top: 2px;
     }
 
-    .cal-day.has-record .cal-dot {
-      background: var(--primary);
-    }
-
-    .cal-day.selected.has-record .cal-dot {
+    .cal-day.selected .cal-dot {
       background: #ffffff;
     }
 
@@ -910,40 +825,28 @@
 
     <!-- STAFF TAB 1: KEY IN SALES -->
     <section id="staffPaneEntry">
-      <!-- Shown when Today already has a submitted entry (quick 1-tap edit) -->
-      <div
-        id="staffTodayExistingBanner"
-        class="card hidden"
-        style="background:var(--bg-primary-soft); border-color:#99f6e4; padding:12px 14px;"
-      ></div>
-
-      <!-- Shown while Staff is actively editing Today's record -->
-      <div
-        id="staffEditingBanner"
-        class="card hidden"
-        style="background:var(--bg-warning-soft); border-color:#fde68a; padding:12px 14px;"
-      >
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <div style="font-size:0.84rem; font-weight:700; color:#92400e;">
-            Editing Today&rsquo;s Submitted Entry
+      <div id="staffTodayExistingBanner" class="card hidden" style="background:var(--bg-primary-soft); border-color:#99f6e4; padding:13px 16px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:800; font-size:0.88rem; color:var(--primary);">Today's Sales Already Submitted</div>
+            <div id="staffTodayExistingSub" style="font-size:0.79rem; color:var(--text-secondary);"></div>
           </div>
-          <button type="button" id="staffCancelEditBtn" class="btn btn-secondary btn-sm" style="min-height:30px; padding:3px 10px;">
-            Cancel Edit
-          </button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="staffLoadTodayEditBtn" class="btn btn-primary btn-sm">Edit Today's Entry</button>
+            <button type="button" id="staffGoCalendarBtn" class="btn btn-secondary btn-sm">Browse Past Dates</button>
+          </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 id="staffFormTitle" class="card-title">Key In Daily Sales</h2>
+            <h2 id="staffFormHeading" class="card-title">Key In Daily Sales</h2>
             <p class="card-subtitle">
               Klinik Prime Medic &bull; Recording as <strong id="staffIdentityLabel" style="color:var(--primary);"></strong>
             </p>
           </div>
-          <button type="button" id="staffGoHistoryBtn" class="btn btn-soft btn-sm">
-            Browse Past Dates
-          </button>
+          <button type="button" id="staffCancelEditBtn" class="btn btn-secondary btn-sm hidden">Cancel Edit</button>
         </div>
 
         <form id="staffEntryForm" class="form-grid">
@@ -1054,33 +957,32 @@
       </div>
     </section>
 
-    <!-- STAFF TAB 2: CALENDAR & DAILY VIEW (VIEW PAST DATES + EDIT TODAY) -->
+    <!-- STAFF TAB 2: CALENDAR & DAILY VIEW (PAST DATES READ-ONLY, TODAY EDITABLE) -->
     <section id="staffPaneHistory" class="hidden">
       <div class="card" style="padding: 14px 16px;">
         <div class="cal-header">
-          <button type="button" id="staffCalPrevMonthBtn" class="btn btn-secondary btn-sm" aria-label="Previous month">&lsaquo;</button>
-          <div id="staffCalMonthLabel" class="cal-month-title"></div>
+          <button type="button" id="staffCalPrevMonthBtn" class="btn btn-secondary btn-sm">&larr;</button>
+          <div id="staffCalMonthLabel" class="cal-title"></div>
           <div style="display:flex; gap:6px;">
             <button type="button" id="staffTodayBtn" class="btn btn-soft btn-sm">Today</button>
-            <button type="button" id="staffCalNextMonthBtn" class="btn btn-secondary btn-sm" aria-label="Next month">&rsaquo;</button>
+            <button type="button" id="staffCalNextMonthBtn" class="btn btn-secondary btn-sm">&rarr;</button>
           </div>
         </div>
-
-        <div class="cal-weekdays" aria-hidden="true">
-          <div class="cal-dow">Sun</div>
-          <div class="cal-dow">Mon</div>
-          <div class="cal-dow">Tue</div>
-          <div class="cal-dow">Wed</div>
-          <div class="cal-dow">Thu</div>
-          <div class="cal-dow">Fri</div>
-          <div class="cal-dow">Sat</div>
+        <div class="cal-weekdays">
+          <div class="cal-weekday">Sun</div>
+          <div class="cal-weekday">Mon</div>
+          <div class="cal-weekday">Tue</div>
+          <div class="cal-weekday">Wed</div>
+          <div class="cal-weekday">Thu</div>
+          <div class="cal-weekday">Fri</div>
+          <div class="cal-weekday">Sat</div>
         </div>
         <div id="staffCalendarGrid" class="cal-grid"></div>
 
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <button type="button" id="staffPrevDayBtn" class="btn btn-secondary btn-sm">&larr; Prev</button>
-            <input id="staffHistoryDatePicker" type="date" class="input" style="width:auto; min-height:36px; padding:5px 10px; font-weight:700;" />
+            <input id="staffHistoryDatePicker" type="date" class="input" style="width:auto; min-height:36px; padding:5px 9px; font-weight:700;" />
             <button type="button" id="staffNextDayBtn" class="btn btn-secondary btn-sm">Next &rarr;</button>
           </div>
           <button type="button" id="staffJumpLatestBtn" class="btn btn-secondary btn-sm hidden"></button>
@@ -1090,12 +992,11 @@
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
         <div>
           <h2 id="staffHistoryHeading" style="margin:0; font-size:1.12rem; font-weight:800; color:var(--text-main);"></h2>
-          <div style="margin-top:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span id="staffHistoryShiftBadge" class="tag tag-teal"></span>
-            <span id="staffHistoryAccessBadge" class="tag tag-slate"></span>
-          </div>
         </div>
-        <div id="staffEditTodayWrap" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span id="staffHistoryShiftBadge" class="tag tag-teal"></span>
+          <button type="button" id="staffEditTodayFromHistoryBtn" class="btn btn-primary btn-sm hidden">Edit Today's Entry</button>
+        </div>
       </div>
 
       <div id="staffHistoryKpis" class="kpi-grid"></div>
@@ -1506,11 +1407,13 @@
     const SCHEMA_VERSION = 3;
     const SESSION_KEY = "clinic_active_user_session_v1";
     const CLOUD_CONN_ID = "cloud_connection_v1";
+    const BUILT_IN_GSHEET_URL =
+      "https://script.google.com/macros/s/AKfycbxXHyZJoWXil1Uvly-DUGc-y9G0z-R1Ri_CQ8prZFO1mN1dEFcElnRZ0h1C1H0UpfngDw/exec";
 
     const DEFAULT_CLOUD_CONNECTION = {
       id: CLOUD_CONN_ID,
-      mode: "none",
-      gsheetUrl: ""
+      mode: "gsheet",
+      gsheetUrl: BUILT_IN_GSHEET_URL
     };
 
     const GOOGLE_APPS_SCRIPT_CODE = [
@@ -1925,24 +1828,57 @@
             await gsheetPost(url, { action: "save_settings", settings: settingsData });
           }
 
-          if (Array.isArray(data.reports) && data.reports.length > 0) {
-            const remoteIds = new Set();
-            for (const rec of data.reports) {
-              if (rec && rec.id && rec.date) {
-                remoteIds.add(rec.id);
-                const localExisting = reportsMap.get(rec.id);
-                if (!localExisting || String(rec.updatedAt || "") >= String(localExisting.updatedAt || "")) {
-                  reportsMap.set(rec.id, rec);
-                  await idbPut("reports", rec);
-                }
+          const remoteReports = Array.isArray(data.reports) ? data.reports : [];
+          const remoteMap = new Map();
+
+          for (const rec of remoteReports) {
+            if (rec && rec.id && rec.date) {
+              remoteMap.set(rec.id, rec);
+              const localExisting = reportsMap.get(rec.id);
+              const localIsUnsyncedNewer =
+                localExisting &&
+                localExisting.synced === false &&
+                String(localExisting.updatedAt || "") > String(rec.updatedAt || "");
+
+              if (!localIsUnsyncedNewer) {
+                const syncedRec = { ...rec, synced: true };
+                reportsMap.set(rec.id, syncedRec);
+                await idbPut("reports", syncedRec);
               }
             }
-          } else if (reportsMap.size > 0) {
+          }
+
+          // Rescue any local entries recorded while a phone was in Local/Offline mode,
+          // and clean up previously synced entries that were deleted remotely by Admin.
+          const strandedLocalRecords = [];
+          for (const [localId, localRec] of Array.from(reportsMap.entries())) {
+            const remoteMatch = remoteMap.get(localId);
+            if (!remoteMatch) {
+              if (localRec.synced === true) {
+                reportsMap.delete(localId);
+                await idbDelete("reports", localId);
+              } else {
+                strandedLocalRecords.push(localRec);
+              }
+            } else if (
+              localRec.synced === false &&
+              String(localRec.updatedAt || "") > String(remoteMatch.updatedAt || "")
+            ) {
+              strandedLocalRecords.push(localRec);
+            }
+          }
+
+          if (strandedLocalRecords.length > 0) {
             await gsheetPost(url, {
               action: "bulk_push",
               settings: settingsData,
-              reports: Array.from(reportsMap.values())
+              reports: strandedLocalRecords
             });
+            for (const rescued of strandedLocalRecords) {
+              const marked = { ...rescued, synced: true };
+              reportsMap.set(marked.id, marked);
+              await idbPut("reports", marked);
+            }
           }
 
           updateSyncIndicator(true, "Live");
@@ -1966,6 +1902,13 @@
           settings: settingsData,
           reports: Array.from(reportsMap.values())
         });
+        for (const [id, rec] of Array.from(reportsMap.entries())) {
+          if (rec.synced !== true) {
+            const marked = { ...rec, synced: true };
+            reportsMap.set(id, marked);
+            await idbPut("reports", marked);
+          }
+        }
         updateSyncIndicator(true, "Live");
         notifyListeners();
       }
@@ -2027,14 +1970,12 @@
             if (mig.migrated) await idbPut("settings", settingsData);
           }
           const foundConn = cachedSettings.find((s) => s.id === CLOUD_CONN_ID);
-          if (foundConn) {
+          if (foundConn && foundConn.mode === "gsheet" && foundConn.gsheetUrl) {
             cloudConn = { ...structuredClone(DEFAULT_CLOUD_CONNECTION), ...foundConn };
-          } else if (settingsData.webhookUrl && settingsData.webhookUrl.startsWith("https://script.google.com/")) {
-            cloudConn = {
-              id: CLOUD_CONN_ID,
-              mode: "gsheet",
-              gsheetUrl: settingsData.webhookUrl
-            };
+          } else {
+            // Auto-upgrade any device previously stuck in Local mode to the clinic's live Google Sheet
+            cloudConn = structuredClone(DEFAULT_CLOUD_CONNECTION);
+            await idbPut("settings", cloudConn);
           }
 
           const cachedReports = await idbGetAll("reports");
@@ -2082,20 +2023,28 @@
 
       async function disconnectExternalCloud() {
         stopPollTimer();
-        cloudConn = structuredClone(DEFAULT_CLOUD_CONNECTION);
+        cloudConn = {
+          id: CLOUD_CONN_ID,
+          mode: "none",
+          gsheetUrl: ""
+        };
         await idbPut("settings", cloudConn);
         updateSyncIndicator(false, "Local");
         notifyListeners();
       }
 
       async function saveReport(record) {
-        reportsMap.set(record.id, record);
-        await idbPut("reports", record);
+        const pendingRecord = { ...record, synced: false };
+        reportsMap.set(pendingRecord.id, pendingRecord);
+        await idbPut("reports", pendingRecord);
         notifyListeners();
 
         if (cloudConn.mode === "gsheet" && cloudConn.gsheetUrl) {
           try {
-            await gsheetPost(cloudConn.gsheetUrl, { action: "upsert_report", record });
+            await gsheetPost(cloudConn.gsheetUrl, { action: "upsert_report", record: pendingRecord });
+            const syncedRecord = { ...pendingRecord, synced: true };
+            reportsMap.set(syncedRecord.id, syncedRecord);
+            await idbPut("reports", syncedRecord);
             updateSyncIndicator(true, "Live");
           } catch (err) {
             console.warn("Google Sheet push queued locally:", err);
@@ -2222,12 +2171,6 @@
       confirmActionCallback: null,
       toastTimer: null
     };
-
-    function shiftMonthISO(yyyyMm, deltaMonths) {
-      const parts = (yyyyMm || getLocalTodayISO().slice(0, 7)).split("-").map(Number);
-      const dt = new Date(parts[0], parts[1] - 1 + deltaMonths, 1);
-      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
-    }
 
     function buildStaffAutoConnectLink() {
       const conn = dbModule.getCloudConnection();
@@ -2519,9 +2462,12 @@
 
     function resetStaffForm() {
       document.getElementById("staffEditingRecordId").value = "";
-      const dateInput = document.getElementById("staffDate");
-      dateInput.readOnly = false;
-      dateInput.value = getLocalTodayISO();
+      document.getElementById("staffFormHeading").textContent = "Key In Daily Sales";
+      document.getElementById("staffSubmitBtn").textContent = "Submit Daily Report";
+      document.getElementById("staffCancelEditBtn").classList.add("hidden");
+      document.getElementById("staffDate").disabled = false;
+
+      document.getElementById("staffDate").value = getLocalTodayISO();
       document.getElementById("staffShift").value = "9:00AM - 9:30PM";
       document.getElementById("staffKumoSales").value = "";
       document.getElementById("staffPanelSales").value = "";
@@ -2530,77 +2476,35 @@
       document.getElementById("staffUnifiedPatient").value = "";
       document.getElementById("staffCollectedAmount").value = "";
       document.getElementById("staffRemarks").value = "";
-      document.getElementById("staffFormTitle").textContent = "Key In Daily Sales";
-      document.getElementById("staffSubmitBtn").textContent = "Submit Daily Report";
-      document.getElementById("staffEditingBanner").classList.add("hidden");
 
       const collectors = dbModule.getSettings().collectors || DEFAULT_SETTINGS.collectors;
       document.getElementById("staffCollectedBy").value = collectors[0] || "DR AZIEHA";
       renderStaffCollectorButtons();
       updateStaffTotalDisplay();
-      renderStaffTodayNotice();
     }
 
-    function startStaffEditTodayRecord(recordId) {
-      const todayISO = getLocalTodayISO();
-      const rec = dbModule.getReports().find((r) => r.id === recordId && r.date === todayISO);
-      if (!rec) {
-        showToast("Only today's entry can be edited by staff.");
-        return;
-      }
-
-      document.getElementById("staffEditingRecordId").value = rec.id;
-      const dateInput = document.getElementById("staffDate");
-      dateInput.value = rec.date;
-      dateInput.readOnly = true;
-      document.getElementById("staffShift").value = rec.shift || "9:00AM - 9:30PM";
-      document.getElementById("staffKumoSales").value = rec.kumoSales;
-      document.getElementById("staffPanelSales").value = rec.panelSales;
-      document.getElementById("staffKumoPatient").value = rec.kumoPatient;
-      document.getElementById("staffUnifiedSales").value = rec.unifiedSales;
-      document.getElementById("staffUnifiedPatient").value = rec.unifiedPatient;
-      document.getElementById("staffCollectedBy").value = rec.collectedBy || "DR AZIEHA";
-      document.getElementById("staffCollectedAmount").value = rec.collectedAmount;
-      document.getElementById("staffRemarks").value = rec.remarks || "";
-
-      document.getElementById("staffFormTitle").textContent = "Edit Today's Sales";
-      document.getElementById("staffSubmitBtn").textContent = "Update Today's Report";
-      document.getElementById("staffEditingBanner").classList.remove("hidden");
-      document.getElementById("staffTodayExistingBanner").classList.add("hidden");
-
+    function loadTodayRecordIntoStaffForm(record) {
+      if (!record) return;
       state.staffTab = "entry";
+      document.getElementById("staffEditingRecordId").value = record.id;
+      document.getElementById("staffFormHeading").textContent = "Edit Today's Sales";
+      document.getElementById("staffSubmitBtn").textContent = "Update Today's Report";
+      document.getElementById("staffCancelEditBtn").classList.remove("hidden");
+
+      document.getElementById("staffDate").value = record.date;
+      document.getElementById("staffDate").disabled = true;
+      document.getElementById("staffShift").value = record.shift || "9:00AM - 9:30PM";
+      document.getElementById("staffKumoSales").value = record.kumoSales ?? 0;
+      document.getElementById("staffPanelSales").value = record.panelSales ?? 0;
+      document.getElementById("staffKumoPatient").value = record.kumoPatient ?? 0;
+      document.getElementById("staffUnifiedSales").value = record.unifiedSales ?? 0;
+      document.getElementById("staffUnifiedPatient").value = record.unifiedPatient ?? 0;
+      document.getElementById("staffCollectedBy").value = record.collectedBy || "DR AZIEHA";
+      document.getElementById("staffCollectedAmount").value = record.collectedAmount ?? 0;
+      document.getElementById("staffRemarks").value = record.remarks || "";
+
       renderStaffInterface();
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderStaffTodayNotice() {
-      const banner = document.getElementById("staffTodayExistingBanner");
-      const editingId = document.getElementById("staffEditingRecordId").value;
-      const todayISO = getLocalTodayISO();
-      const todayReports = dbModule.getReports().filter((r) => r.date === todayISO);
-
-      if (editingId || todayReports.length === 0) {
-        banner.classList.add("hidden");
-        banner.innerHTML = "";
-        return;
-      }
-
-      const buttonsHtml = todayReports
-        .map((r) => {
-          const label = todayReports.length > 1 ? `Edit (${escHtml(r.shift)})` : "Edit Today's Entry";
-          return `<button type="button" class="btn btn-primary btn-sm" style="min-height:32px; padding:4px 10px;" data-action="staff-edit-today" data-id="${escHtml(r.id)}">${label}</button>`;
-        })
-        .join("");
-
-      banner.innerHTML = `
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-          <div style="font-size:0.84rem; font-weight:700; color:var(--primary);">
-            Today&rsquo;s sales entry is recorded (RM ${fmtRM(todayReports.reduce((s, r) => s + (Number(r.totalSales) || 0), 0))}).
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">${buttonsHtml}</div>
-        </div>
-      `;
-      banner.classList.remove("hidden");
     }
 
     function renderStaffCalendar() {
@@ -2610,34 +2514,53 @@
         "January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December"
       ];
-      document.getElementById("staffCalMonthLabel").textContent = `${monthNames[month - 1] || ""} ${year}`;
+      document.getElementById("staffCalMonthLabel").textContent = `${monthNames[month - 1]} ${year}`;
 
-      const firstDayIndex = new Date(year, month - 1, 1).getDay();
-      const daysInMonth = new Date(year, month, 0).getDate();
+      const recordedDates = new Set(dbModule.getReports().map((r) => r.date));
       const todayISO = getLocalTodayISO();
-      const recordedSet = new Set(dbModule.getReports().map((r) => r.date));
+
+      const firstDayIdx = new Date(year, month - 1, 1).getDay();
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const prevMonthDays = new Date(year, month - 1, 0).getDate();
 
       const cells = [];
-      for (let i = 0; i < firstDayIndex; i++) {
-        cells.push(`<div></div>`);
+
+      for (let i = firstDayIdx - 1; i >= 0; i--) {
+        const d = prevMonthDays - i;
+        const pm = month === 1 ? 12 : month - 1;
+        const py = month === 1 ? year - 1 : year;
+        const iso = `${py}-${String(pm).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        cells.push({ day: d, iso, muted: true });
       }
 
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = `${year}-${String(month).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-        const classes = ["cal-day"];
-        if (iso === todayISO) classes.push("today");
-        if (iso === state.staffSelectedDate) classes.push("selected");
-        if (recordedSet.has(iso)) classes.push("has-record");
-
-        cells.push(
-          `<button type="button" class="${classes.join(" ")}" data-caldate="${iso}">
-            <span>${d}</span>
-            <span class="cal-dot"></span>
-          </button>`
-        );
+        cells.push({ day: d, iso, muted: false });
       }
 
-      document.getElementById("staffCalendarGrid").innerHTML = cells.join("");
+      const trailing = (7 - (cells.length % 7)) % 7;
+      for (let d = 1; d <= trailing; d++) {
+        const nm = month === 12 ? 1 : month + 1;
+        const ny = month === 12 ? year + 1 : year;
+        const iso = `${ny}-${String(nm).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        cells.push({ day: d, iso, muted: true });
+      }
+
+      document.getElementById("staffCalendarGrid").innerHTML = cells
+        .map((c) => {
+          const classes = ["cal-day"];
+          if (c.muted) classes.push("muted");
+          if (c.iso === todayISO) classes.push("today");
+          if (c.iso === state.staffSelectedDate) classes.push("selected");
+          const hasData = recordedDates.has(c.iso);
+          return `
+            <button type="button" class="${classes.join(" ")}" data-caldate="${c.iso}">
+              <span>${c.day}</span>
+              ${hasData ? `<span class="cal-dot"></span>` : ""}
+            </button>
+          `;
+        })
+        .join("");
     }
 
     function renderStaffHistoryTab() {
@@ -2654,23 +2577,12 @@
       });
 
       const todayISO = getLocalTodayISO();
-      const isToday = state.staffSelectedDate === todayISO;
-      const dayReports = dbModule.getReports().filter((r) => r.date === state.staffSelectedDate);
-      const accessBadge = document.getElementById("staffHistoryAccessBadge");
-      const editWrap = document.getElementById("staffEditTodayWrap");
-
-      if (isToday) {
-        accessBadge.textContent = "Today (Editable)";
-        editWrap.innerHTML = dayReports
-          .map((r) => {
-            const label = dayReports.length > 1 ? `Edit (${escHtml(r.shift)})` : "Edit Today's Entry";
-            return `<button type="button" class="btn btn-primary btn-sm" data-action="staff-edit-today" data-id="${escHtml(r.id)}">${label}</button>`;
-          })
-          .join("");
-      } else {
-        accessBadge.textContent = "Past Date (View Only)";
-        editWrap.innerHTML = "";
-      }
+      const todayReports = dbModule.getReports().filter((r) => r.date === todayISO);
+      const editTodayBtn = document.getElementById("staffEditTodayFromHistoryBtn");
+      editTodayBtn.classList.toggle(
+        "hidden",
+        !(state.staffSelectedDate === todayISO && todayReports.length > 0)
+      );
     }
 
     function renderStaffInterface() {
@@ -2684,9 +2596,22 @@
       if (!document.getElementById("staffDate").value) {
         document.getElementById("staffDate").value = getLocalTodayISO();
       }
+
+      const todayISO = getLocalTodayISO();
+      const todayReports = dbModule.getReports().filter((r) => r.date === todayISO);
+      const editingId = document.getElementById("staffEditingRecordId").value;
+      const existingBanner = document.getElementById("staffTodayExistingBanner");
+      if (todayReports.length > 0 && !editingId) {
+        const latestToday = todayReports[0];
+        document.getElementById("staffTodayExistingSub").textContent =
+          `Total Sales RM ${fmtRM(latestToday.totalSales)} • Collected by ${latestToday.collectedBy}`;
+        existingBanner.classList.remove("hidden");
+      } else {
+        existingBanner.classList.add("hidden");
+      }
+
       renderStaffCollectorButtons();
       updateStaffTotalDisplay();
-      renderStaffTodayNotice();
 
       if (state.staffTab === "history") {
         renderStaffHistoryTab();
@@ -3137,7 +3062,6 @@
         if (match.role === "staff") {
           state.staffTab = "entry";
           state.staffSelectedDate = getLocalTodayISO();
-          state.staffCalendarMonth = state.staffSelectedDate.slice(0, 7);
           resetStaffForm();
         }
         renderAppShell();
@@ -3149,40 +3073,61 @@
         renderAppShell();
       });
 
-      /* Staff Tabs, Browse Calendar & History Date Navigation */
+      /* Staff Tabs & History Date Navigation */
       document.querySelectorAll("[data-stafftab]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.staffTab = btn.dataset.stafftab;
+          if (state.staffTab === "history") {
+            state.staffCalendarMonth = state.staffSelectedDate.slice(0, 7);
+          }
           renderStaffInterface();
         });
       });
 
-      document.getElementById("staffGoHistoryBtn").addEventListener("click", () => {
-        state.staffTab = "history";
-        renderStaffInterface();
-      });
-
-      document.getElementById("staffCancelEditBtn").addEventListener("click", () => {
-        resetStaffForm();
-        showToast("Edit cancelled.");
-      });
+      function shiftYearMonth(ymStr, deltaMonths) {
+        const [y, m] = ymStr.split("-").map(Number);
+        const dt = new Date(y, m - 1 + deltaMonths, 1);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+      }
 
       document.getElementById("staffCalPrevMonthBtn").addEventListener("click", () => {
-        state.staffCalendarMonth = shiftMonthISO(state.staffCalendarMonth, -1);
+        state.staffCalendarMonth = shiftYearMonth(state.staffCalendarMonth, -1);
         renderStaffCalendar();
       });
 
       document.getElementById("staffCalNextMonthBtn").addEventListener("click", () => {
-        state.staffCalendarMonth = shiftMonthISO(state.staffCalendarMonth, 1);
+        state.staffCalendarMonth = shiftYearMonth(state.staffCalendarMonth, 1);
         renderStaffCalendar();
       });
 
       document.getElementById("staffCalendarGrid").addEventListener("click", (e) => {
-        const dayBtn = e.target.closest("[data-caldate]");
-        if (!dayBtn) return;
-        state.staffSelectedDate = dayBtn.dataset.caldate;
+        const cell = e.target.closest("[data-caldate]");
+        if (!cell) return;
+        state.staffSelectedDate = cell.dataset.caldate;
         state.staffCalendarMonth = state.staffSelectedDate.slice(0, 7);
         renderStaffHistoryTab();
+      });
+
+      document.getElementById("staffGoCalendarBtn").addEventListener("click", () => {
+        state.staffTab = "history";
+        state.staffCalendarMonth = state.staffSelectedDate.slice(0, 7);
+        renderStaffInterface();
+      });
+
+      function triggerEditTodayForStaff() {
+        const todayISO = getLocalTodayISO();
+        const todayRec = dbModule.getReports().find((r) => r.date === todayISO);
+        if (todayRec) {
+          loadTodayRecordIntoStaffForm(todayRec);
+        }
+      }
+
+      document.getElementById("staffLoadTodayEditBtn").addEventListener("click", triggerEditTodayForStaff);
+      document.getElementById("staffEditTodayFromHistoryBtn").addEventListener("click", triggerEditTodayForStaff);
+
+      document.getElementById("staffCancelEditBtn").addEventListener("click", () => {
+        resetStaffForm();
+        renderStaffInterface();
       });
 
       document.getElementById("staffPrevDayBtn").addEventListener("click", () => {
@@ -3220,6 +3165,14 @@
         }
       });
 
+      document.getElementById("staffJumpLatestBtn").addEventListener("click", (e) => {
+        const latest = e.currentTarget.dataset.latest;
+        if (latest) {
+          state.staffSelectedDate = latest;
+          renderStaffHistoryTab();
+        }
+      });
+
       /* Staff Entry Form */
       document.querySelectorAll(".shift-preset-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -3246,13 +3199,10 @@
         e.preventDefault();
         if (!state.activeUser) return;
 
-        const editingId = document.getElementById("staffEditingRecordId").value.trim();
-        const todayISO = getLocalTodayISO();
-        const existingTodayRec = editingId
-          ? dbModule.getReports().find((r) => r.id === editingId && r.date === todayISO)
-          : null;
+        const editingId = document.getElementById("staffEditingRecordId").value;
+        const existingRec = editingId ? dbModule.getReports().find((r) => r.id === editingId) : null;
 
-        const date = existingTodayRec ? existingTodayRec.date : document.getElementById("staffDate").value;
+        const date = existingRec ? existingRec.date : document.getElementById("staffDate").value;
         const shift = document.getElementById("staffShift").value.trim() || "9:00AM - 9:30PM";
         const kumoSales = parseFloat(document.getElementById("staffKumoSales").value) || 0;
         const panelSales = parseFloat(document.getElementById("staffPanelSales").value) || 0;
@@ -3265,41 +3215,24 @@
         const remarks = document.getElementById("staffRemarks").value.trim();
 
         const nowISO = new Date().toISOString();
-        const record = existingTodayRec
-          ? {
-              ...existingTodayRec,
-              shift,
-              kumoSales,
-              panelSales,
-              kumoPatient,
-              unifiedSales,
-              unifiedPatient,
-              totalSales,
-              collectedBy,
-              collectedAmount,
-              remarks,
-              staffId: state.activeUser.loginId,
-              staffName: state.activeUser.name,
-              updatedAt: nowISO
-            }
-          : {
-              id: `rep_${date}_${Date.now()}`,
-              date,
-              shift,
-              kumoSales,
-              panelSales,
-              kumoPatient,
-              unifiedSales,
-              unifiedPatient,
-              totalSales,
-              collectedBy,
-              collectedAmount,
-              remarks,
-              staffId: state.activeUser.loginId,
-              staffName: state.activeUser.name,
-              createdAt: nowISO,
-              updatedAt: nowISO
-            };
+        const record = {
+          id: existingRec ? existingRec.id : `rep_${date}_${Date.now()}`,
+          date,
+          shift,
+          kumoSales,
+          panelSales,
+          kumoPatient,
+          unifiedSales,
+          unifiedPatient,
+          totalSales,
+          collectedBy,
+          collectedAmount,
+          remarks,
+          staffId: state.activeUser.loginId,
+          staffName: state.activeUser.name,
+          createdAt: existingRec ? existingRec.createdAt : nowISO,
+          updatedAt: nowISO
+        };
 
         await dbModule.saveReport(record);
         state.staffSelectedDate = date;
@@ -3307,7 +3240,7 @@
         state.staffTab = "history";
         resetStaffForm();
         renderStaffInterface();
-        showToast(existingTodayRec ? "Today's report updated!" : "Daily report submitted!");
+        showToast(existingRec ? "Today's report updated!" : "Daily report submitted!");
       });
 
       /* Admin Tabs & Date Navigation */
@@ -3520,9 +3453,6 @@
             state.staffCalendarMonth = targetDate.slice(0, 7);
             renderStaffHistoryTab();
           }
-        } else if (action === "staff-edit-today") {
-          if (!state.activeUser || state.activeUser.role !== "staff") return;
-          startStaffEditTodayRecord(id);
         } else if (action === "open-day") {
           const targetDate = btn.dataset.date;
           if (targetDate) {
